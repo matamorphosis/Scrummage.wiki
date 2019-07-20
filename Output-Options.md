@@ -10,8 +10,6 @@ When Scrummage creates a result it creates refences to the result link, domain, 
 
 On top of this Scrummage provides an additional 5 ways of alerting the user when a result is created. Please note each alert you enable will create an alert for each result. For example if you have slack channel notifications and email enabled. An email will be sent alongside a Slack channel notification for every result found by a plugin.
 
-*Note: Unlike the APIs no verification has been put in place for output, if the output data is incorrect or incomplete they will silently fail. All output is enabled by default, but relies on the user to add information to config.json for it to work. Therefore, please take extra care when entering details for the output options.*
-
 **Scumblr Database Output**  
 The Scrummage team is well aware another open-source tool called Scumblr, developed by Netflix, performs some of the same functionality as Scrummage; furthermore, those who follow Scumblr know it currently is deprecated, and has been looking for a new developer for the last 6 months. The github repo can be found at https://github.com/Netflix-Skunkworks/Scumblr. Scrummage provides this functionality to current users of Scumblr by providing results to the Scumblr database so they dont have to view results in two different web applications, but can still benefit from both. To enable this, enter Scumblr’s backend postgresql database details to the config.json file, under “scumblr”:
 
@@ -113,3 +111,8 @@ Slack channel notifications work by having a message sent to a slack channel . T
             "channel": ""
         }
     ],
+
+
+All output functions can be verified by using the "Verify Output" button at the bottom of the tasks page, which will perform a series of checks for all output options available:  
+
+![](https://github.com/matamorphosis/Scrummage/blob/master/installation/verify_output.png)
