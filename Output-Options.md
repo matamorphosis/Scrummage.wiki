@@ -5,8 +5,9 @@ By default, Scrummage plugins individually store their output data in 1 of 4 mai
 * .csv
 * .txt (Not used by current plugins)
 
-When Scrummage creates a result it creates refences to the result link, domain, and output file; furthermore, functionality is provided to create a screenshot for a result, through the link. So essentially you will most of the time end up with an output file and a screenshot which act as evidence.
-!! Warning !!  -  Deleting a result will delete the output and screenshot files too.
+When Scrummage creates a result it creates refences to the result link, domain, and output file; furthermore, functionality is provided to create a screenshot for a result, through the link. So essentially you will most of the time end up with an output file and a screenshot which act as evidence.  
+
+**WARNING** :  Deleting a result will delete the output and screenshot files too.
 
 On top of this Scrummage provides an additional 5 ways of alerting the user when a result is created. Please note each alert you enable will create an alert for each result. For example if you have slack channel notifications and email enabled. An email will be sent alongside a Slack channel notification for every result found by a plugin.
 
