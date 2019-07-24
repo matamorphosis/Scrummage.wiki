@@ -100,6 +100,7 @@ This task requires an API key, and works by performing an API search against the
         }
     ],
 
+Queries can either be a Flickr username or a user's email address.
 *Test query: tomquirkphoto*  
 
 *API Link: https://www.flickr.com/services/api/*
