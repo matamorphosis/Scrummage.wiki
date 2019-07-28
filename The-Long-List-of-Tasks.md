@@ -1,10 +1,10 @@
 # Tasks and APIs  
 Here is listed the currently supported tasks and the requirements for each task:
-Note: All provided input is santised by the server-side code, please create an issue if you can find anyway to bypass it :).
+Note: All provided input is sanitised by the server-side code, please create an issue if you can find anyway to bypass it :).
 Each task has been provided with a test query to verify the plugin is working. All test queries are case-sensitive, or reference something you can use to test. While the provided test queries may appear random, they are queries that will generate a bounty of results.
 Tasks are provided to allow users to search various corners of the web for a given query.
 Multiple queries can be provided when creating a task, simply use a comma to separate the values.
-Any files that need to be editted, can be found in the “bin/plugins/common/configuration” directory.
+Any files that need to be edited, can be found in the “bin/plugins/common/configuration” directory.
 
 **GENERAL:**  
 Several of the plugins use location to assist in providing more relevant results, please ensure you set this in the config.json file, under “general”:
