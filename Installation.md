@@ -4,6 +4,7 @@
 **PLEASE FOLLOW CAREFULLY AS THERE IS INFORMATION PRINTED IN THE TERMINAL THAT WILL NEED TO BE RETAINED**
 
 **This tool currently supports Debian, RHEL, and SUSE based linux distributions.**
+**Ubuntu 18.04 + is recommended.**
 
 1. Clone this repository to the location where you want to run the web application from.  
 ```console
