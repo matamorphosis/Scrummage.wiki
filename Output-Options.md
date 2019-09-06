@@ -35,9 +35,9 @@ This option is provided as a lightweight data store, for all results. To enable 
     ],
 
 **DOCX Output**  
-This option is provided as an easy way to export results into a document that can be used as part of a report. To enable this output mode, change the "use-docx" switch to true, under "docx" in the config.json file:
+This option is provided as an easy way to export results into a document that can be used as part of a report. To enable this output mode, change the "use-docx" switch to true, under "docx-report" in the config.json file:
 
-    "docx": [
+    "docx-report": [
         {
             "use-docx": true
         }
