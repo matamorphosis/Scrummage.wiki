@@ -3,6 +3,7 @@ By default, Scrummage plugins individually store their output data in 1 of 4 mai
 * .html
 * .json
 * .csv
+* .docx
 * .txt (Not used by current plugins)
 
 When Scrummage creates a result it creates refences to the result link, domain, and output file; furthermore, functionality is provided to create a screenshot for a result, through the link. So essentially you will most of the time end up with an output file and a screenshot which act as evidence.  
@@ -25,7 +26,16 @@ The Scrummage team is well aware another open-source tool called Scumblr, develo
     ],
 
 **CSV Output**  
-This option is provided as a lightweight data store, for all results. Each result, regardless of the plugin is stored in a central Output.csv file in the output directory. To enable this output mode, change the "use-csv" switch to true, under "csv" in the config.json file:
+This option is provided as a lightweight data store, for all results. To enable this output mode, change the "use-csv" switch to true, under "csv" in the config.json file:
+
+    "csv": [
+        {
+            "use-csv": true
+        }
+    ],
+
+**DOCX Output**  
+This option is provided as an easy way to export results into a document that can be used as part of a report. To enable this output mode, change the "use-docx" switch to true, under "docx" in the config.json file:
 
     "csv": [
         {
@@ -39,7 +49,7 @@ Scrummage supports integration with the DefectDojo API to create findings. To en
     "defectdojo": [
         {
             "api_key": "",
-            "host": "https://defectdojo.herokuapp.com",
+            "host": "",
             "user": "admin",
             "engagement-id": 1,
             "product-id": 1,
