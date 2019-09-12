@@ -17,4 +17,9 @@ user@linux:<SCRUMMAGE DIRECTORY>/installation$ python3 Generate_JSON_Config.py -
 
 4. Open the new config.json file, and migrate all your API keys to your new config.json file.
 
-5. You should be good to go...
+5. Finally install all python requirements, incase any have been added in the latest upgrade:
+```
+user@linux:<SCRUMMAGE DIRECTORY>/installation$ pip3 install -r python_requirements.txt
+```
+
+6. You should be good to go...
