@@ -36,3 +36,4 @@ user@linux:~$ python3 Create_User.py --username/-u Username --password/-p Passwo
 ```console
 user@linux:~$ cd ../bin
 user@linux:~$ python3 main.py
+```
