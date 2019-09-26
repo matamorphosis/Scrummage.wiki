@@ -57,3 +57,7 @@ user@linux:~$ openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyou
 user@linux:~$ cd ../bin
 user@linux:~$ python3 main.py
 ```
+10. If you would like a binary instead of running main.py. Use the Compile_Main.sh script in the /lib directory to generate a main binary file, which can be executed as per below:
+```console
+user@linux:~$ ./main.py
+```
