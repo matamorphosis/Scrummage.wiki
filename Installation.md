@@ -57,7 +57,3 @@ user@linux:~$ openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyou
 user@linux:~$ cd ../bin
 user@linux:~$ python3 main.py
 ```
-**Or to run the compiled binary:**
-```console
-user@linux:~$ ./main
-```
