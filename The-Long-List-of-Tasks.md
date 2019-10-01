@@ -88,6 +88,11 @@ This task doesn’t require an API key, and works by performing a search against
 *Test query: love*
 
 
+**DNS Reconnaissance Search**
+This task doesn't require an API key, and works by obtaining DNS records for a provided domain, as well as a lot of other information, and returns it in a .json file.
+
+*Test query: google.com*
+
 **Domain Fuzzer**  
 This task doesn’t require an API key, and works by attempting to resolve a provided list of domains. There are 4 different domain fuzzer tasks within this tool:
 * *Character Switcher* – This a unique tool works by calling a custom library called “Rotor.py” and uses it to generate every possible combination of the given domain’s body using phoenetic, greek, and cyrillic alphabets. For example of your domain contains the letter “a”, it will itertate through the word using each of the following characters in the letters place:
