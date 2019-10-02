@@ -1,7 +1,7 @@
 # Setting up Your First Task
 
 **Limits**  
-All tasks have a limit option available except for the following:
+Most tasks have a limit option available, except for the following:
 * Certificate Transparency
 * Domain Fuzzer - All Extensions
 * Domain Fuzzer - Alpha-Linguistic Character Switcher
