@@ -7,6 +7,7 @@ All tasks have a limit option available except for the following:
 * Domain Fuzzer - Alpha-Linguistic Character Switcher
 * Domain Fuzzer - Global Domain Suffixes
 * Domain Fuzzer - Regular Domain Suffixes
+* DNS Reconnaissance Search
 * Have I Been Pwned - Email Search
 * Have I Been Pwned - Breach Search
 * Have I Been Pwned - Password Search
