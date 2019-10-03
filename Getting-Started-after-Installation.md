@@ -2,6 +2,7 @@
 
 **Limits**  
 Most tasks have a limit option available, except for the following:
+* Blockchain Monero Transaction Search
 * Certificate Transparency
 * Domain Fuzzer - All Extensions
 * Domain Fuzzer - Alpha-Linguistic Character Switcher
