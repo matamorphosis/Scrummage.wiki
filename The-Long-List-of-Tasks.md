@@ -54,6 +54,7 @@ This task doesn’t require an API key, and contains 2 subtasks, 1 for searching
 * Blockchain Bitcoin Transaction Search
 * Blockchain Bitcoin Cash Transaction Search
 * Blockchain Ethereum Transaction Search
+* Blockchain Monero Transaction Search
 
 **BSB Search**  
 *Note: Australian Bank Account BSBs only.*
