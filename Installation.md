@@ -49,15 +49,16 @@ user@linux:~$ openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyou
         "port": 5000,
         "certificate-file": "../certs/certificate.crt",
         "key-file": "../certs/privateKey.key"
+        "api-secret": "API-SECRET"
     }
 ],
 ```
 9. Lastly, navigate to the parent directory and then to the bin directory and start the server. You should be able to access it on https://[HOST]:[PORT], [HOST] and [PORT] should match the JSON attributes above.
 ```console
 user@linux:~$ cd ../bin
-user@linux:~$ python3 main.py
+user@linux:~$ python3 Scrummage.py
 ```
 10. If you would like a binary instead of running main.py. Use the Compile_Main.sh script in the /lib directory to generate a main binary file, which can be executed as per below:
 ```console
-user@linux:~$ ./main.py
+user@linux:~$ ./Compile_Scrummage.sh
 ```
