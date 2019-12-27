@@ -30,11 +30,11 @@ Authorization: Bearer YOUR.JWT.TOKEN
 * /api/v1/result_details
 * /api/v1/account_details (**_Admin users only._**)
 
-Security:
+**Security:**  
 API Security is a fairly young field; however, a few measures have been implemented by design.
 
-1. JWTs can easily be decoded online without the verification signature (Or API Secret used in the config.json file). Therefore if the information in the JWT is easily exposed this present two issues:
-a. If sensitive data is stored in the JWT this can be easily stolen. Etc. Passwords
+JWTs can easily be decoded online without the verification signature (Or API Secret used in the config.json file). Therefore if the information in the JWT is easily exposed this present two issues:  
+a. If sensitive data is stored in the JWT this can be easily stolen. i.e. Passwords  
 b. If nothing is added to stop enumeration, i.e. a random and unique field, fields such as user_id could be enumerated allowing end users to enumerate other JWTs simply by changing their user_id.  
   
 Therefore all JWT payloads have been structured in the following way.
