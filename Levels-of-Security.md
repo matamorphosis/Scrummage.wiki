@@ -4,6 +4,8 @@ Currently Scrummage supports 2 simple levels of security using boolean values wh
 * Generate screenshots for results
 * Verify output options.
 
+_**Note:** This applies to both regular web application usage and API calls._
+
 Creating an admin user versus a non-admin user:
 
 *Admin User Creation:*
