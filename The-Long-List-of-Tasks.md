@@ -1,7 +1,7 @@
 # Tasks and APIs  
 Here is listed the currently supported tasks and the requirements for each task:
-Note: All provided input is sanitised by the server-side code, please create an issue if you can find anyway to bypass it :).
-Each task has been provided with a test query to verify the plugin is working. All test queries are case-sensitive, or reference something you can use to test. While the provided test queries may appear random, they are queries that will generate a bounty of results.
+Note: All provided input is sanitised by the server-side code, please create an issue if you can find any way to bypass it :).
+Each task has been provided with a test query to verify the plugin is working. All test queries are case-sensitive or reference something you can use to test. While the provided test queries may appear random, they are queries that will generate a bounty of results.
 Tasks are provided to allow users to search various corners of the web for a given query.
 Multiple queries can be provided when creating a task, simply use a comma to separate the values.
 Any files that need to be edited, can be found in the “bin/plugins/common/configuration” directory.
@@ -17,12 +17,12 @@ Several of the plugins use location to assist in providing more relevant results
   
 
 **Ahmia Darkweb Search**  
-This task requires no API keys, and works by performing a search for both Tor and I2P sites on the provided query.
+This task requires no API keys and works by performing a search for both Tor and I2P sites on the provided query.
 
 *Test query: test*
 
 **Business Search**  
-This is a compilation of 5 tasks, each with 2 options. Four of the five tasks don't require any API keys, but one does. They all work similarly by performing a search against a public database for Business Numbers (Central Index Key for USA) and Company Names. In total there are 10 options:
+This is a compilation of 5 tasks, each with 2 options. Four of the five tasks don't require any API keys, but one does. They all work similarly by performing a search against a public database for Business Numbers (Central Index Key for the USA) and Company Names. In total there are 10 options:
 * Business Search - American Central Index Key
 * Business Search - American Company Name
 * Business Search - Australian Business Number
@@ -58,12 +58,12 @@ This task doesn’t require an API key, and contains 2 subtasks, 1 for searching
 
 **BSB Search**  
 *Note: Australian Bank Account BSBs only.*
-This task doesn't require an API, and works by performing a search for a BSB against a database.
+This task doesn't require an API and works by performing a search for a BSB against a database.
 
 *Test Query: Your BSB.*
 
 **Certificate Transparency**  
-This task requires an API key, and works by performing an API search against the sslmate.com website. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under “sslmate”:
+This task requires an API key and works by performing an API search against the sslmate.com website. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under “sslmate”:
 
   	"sslmate": [
 		{
@@ -78,7 +78,7 @@ This task requires an API key, and works by performing an API search against the
 
 
 **Craigslist Search**  
-This task doesn’t require an API key, and works by performing a search against the craigslist website. However, because Craigslist works based on a city location this will need to be prespecified in the configuration file.
+This task doesn’t require an API key and works by performing a search against the craigslist website. However, because Craigslist works based on a city location this will need to be prespecified in the configuration file.
 
   	"craigslist": [
 		{
@@ -95,19 +95,19 @@ This task doesn't require an API key, and works by obtaining DNS records for a p
 *Test query: google.com*
 
 **Domain Fuzzer**  
-This task doesn’t require an API key, and works by attempting to resolve a provided list of domains. There are 4 different domain fuzzer tasks within this tool:
-* *Character Switcher* – This a unique tool works by calling a custom library called “Rotor.py” and uses it to generate every possible combination of the given domain’s body using phoenetic, greek, and cyrillic alphabets. For example of your domain contains the letter “a”, it will itertate through the word using each of the following characters in the letters place:
-  * a, а, à, á, â, ã, ä, å, ā, ă, ą - While the first 2 characters look the same, they have different unicode values and therefore you could have 2 facebook.com domains with 2 different unicode characters that look like a, which to anyone would make the domain look legitimate. While the other characters are a lot more obvious, the program takes the liberty to check for them anyway. A practical example can be seen in the following screenshot:
+This task doesn’t require an API key and works by attempting to resolve a provided list of domains. There are 4 different domain fuzzer tasks within this tool:
+* *Character Switcher* – This a unique tool works by calling a custom library called “Rotor.py” and uses it to generate every possible combination of the given domain’s body using phonetic, greek, and Cyrillic alphabets. For example, if your domain contains the letter “a”, it will iterate through the word using each of the following characters in the place of the letters:
+  * a, а, à, á, â, ã, ä, å, ā, ă, ą - While the first 2 characters look the same, they have different Unicode values and therefore you could have 2 facebook.com domains with 2 different Unicode characters that look like a, which to anyone would make the domain look legitimate. While the other characters are a lot more obvious, the program takes the liberty to check for them anyway. A practical example can be seen in the following screenshot:
 ![](https://github.com/matamorphosis/Scrummage/blob/master/installation/char_switch.png)
-  * After each combination has been generated this tool iterates through each one and attempts to resolve it to an IP address, if it does a result is created for that domain.
+  * After each combination has been generated this tool iterates through each one and attempts to resolve it to an IP address if it does a result is created for that domain.
   * The ultimate use case of this would be to identity domain spoofs which use domains similar to your domain or identical to the naked eye.
-  * FYI this can be a slow plugin depending on the length and the amount of domains it attempts to resolve. 1 short domain such as google.com shouldn’t take too long – around 1-2 minutes. Furthermore, to maintain stability of the program a limit of 15 characters is placed on the domain body. An example of a domain body is "google" from google.com. If your domain exceeds 15 characters you may attempt to add options to Rotor.py to allow larger domain bodies, but don't be surprised if it fails.
+  * FYI this can be a slow plugin depending on the length and the number of domains it attempts to resolve. 1 short domain such as google.com shouldn’t take too long – around 1-2 minutes. Furthermore, to maintain the stability of the program a limit of 15 characters is placed on the domain body. An example of a domain body is "google" from google.com. If your domain exceeds 15 characters you may attempt to add options to Rotor.py to allow larger domain bodies, but don't be surprised if it fails.
 
-* *Regular Extensions / Suffixes* – This tool works by simply switching out the domain extension with other common extensions. Such as .com, .net, .gov. After this the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain.
+* *Regular Extensions / Suffixes* – This tool works by simply switching out the domain extension with other common extensions. Such as .com, .net, .gov. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain.
 
-* *Global Extensions / Suffixes* – This tool works by simply switching out the domain extension with the extension of every country. Such as .com.au, .co.nz, etc. After this the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain.
+* *Global Extensions / Suffixes* – This tool works by simply switching out the domain extension with the extension of every country. Such as .com.au, .co.nz, etc. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain.
 
-* *All Extensions / Suffixes* – This tool works by simply switching out the domain extension with the extension of every country for each regular extension. Such as .com.au, .net.au, .gov.au, etc. After this the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain. FYI this is a slow plugin due to the amount of domains it attempts to resolve.
+* *All Extensions / Suffixes* – This tool works by simply switching out the domain extension with the extension of every country for each regular extension. Such as .com.au, .net.au, .gov.au, etc. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain. FYI this is a slow plugin due to the number of domains it attempts to resolve.
 
 *Test query: google.com*  
 
@@ -126,7 +126,7 @@ This task requires an API key, and works by performing an API search against the
 *API Link: https://developer.ebay.com/*
 
 **Flickr Search**
-This task requires an API key, and works by performing an API search against the flickr.com website. Registration for this API is free and easy. After obtaining the API key and secret, and the details to the relevant fields in the config.json file, under “flickr”:
+This task requires an API key and works by performing an API search against the flickr.com website. Registration for this API is free and easy. After obtaining the API key and secret, and the details to the relevant fields in the config.json file, under “flickr”:
 
     "flickr": [
         {
@@ -142,13 +142,13 @@ Queries can either be a Flickr username or a user's email address.
 *API Link: https://www.flickr.com/services/api/*
 
 **Google Play Store Search**  
-This task requires no API keys, and works by querying the play.google.com site.
+This task requires no API keys and works by querying the play.google.com site.
 
 *Test query: whatsapp*
 
 
 **Google Search**  
-This task requires an API key, and works by performing an API search against the google.com website. Registration is free and easy. After obtaining the API key and Custom Search Engine (CSE) details, please add it to the config.json file, under “google”:
+This task requires an API key and works by performing an API search against the google.com website. Registration is free and easy. After obtaining the API key and Custom Search Engine (CSE) details, please add it to the config.json file, under “google”:
 
   	"google": [
 		{
@@ -165,7 +165,7 @@ This task requires an API key, and works by performing an API search against the
 
 
 **Have I Been Pwned Search (VERSION 2 - NOW REQUIRES API)**  
-This task requires used to not require any API keys but now does, and works by performing an API search against the haveibeenpwned.com site. There are 4 kinds of search options represented by four options in the web application:
+This task did not originally require any API keys but now does. It now works by performing an API search against the haveibeenpwned.com site. There are 4 kinds of search options represented by four options in the web application:
 * Email Search – Gets pastes affecting a given email address.
 * Breach Search – Use this to search for a public data breach.
 *Test query: Adobe*
@@ -184,19 +184,19 @@ Please configure the API key in the config.json file, under "haveibeenpwned".
 
 
 **Instagram Search**  
-This task requires no API keys, and works by performing a search against the instagram.com site. There are 4 kinds of search options represented by four options in the web application:
-* User Search – Use this to search for an instagram user.
+This task requires no API keys and works by performing a search against the instagram.com site. There are 4 kinds of search options represented by four options in the web application:
+* User Search – Use this to search for an Instagram user.
 *Test query: [Your username]*
-* Tag Search – Use this to search for an instagram tag.
+* Tag Search – Use this to search for an Instagram tag.
 *Test query: cat*
 * Location Search – Use this to search for email addresses in data breaches.
 *Test query: 7226110 (This number represents Tokyo, Japan.)*
 * Media Search – Use this to see if your password has been found in any data breaches.
-*Test query: BFRO_5WBQfc (This is just a random instagram promo video from a few years back)*
+*Test query: BFRO_5WBQfc (This is just a random Instagram promo video from a few years back)*
 
 
 **iTunes Store Search**  
-This task requires no API keys, and works by performing a search against the itunes.apple.com site.
+This task requires no API keys and works by performing a search against the itunes.apple.com site.
 
 *Test query: jack johnson*
 
@@ -206,7 +206,7 @@ Library Genesis is a website where people can download textbooks and other publi
 *Test query: python*
 
 **Pinterest Search**  
-This task requires an API key, and works by performing a search against the pinterest.com site. There are 2 kinds of search options available, represented by 2 options in the web application:
+This task requires an API key and works by performing a search against the pinterest.com site. There are 2 kinds of search options available, represented by 2 options in the web application:
 * Pin Search - Searches for a pin based on a given pin id.
 *Test query: 509258670361306287*
 * Board Search - Searches for pins on a board based on a given board id.
@@ -225,13 +225,13 @@ After obtaining the API details and oauth token, please add the appropriate deta
 
 
 **Phishtank Search**  
-This task requires no API keys, and works by performing a search against the phishtank.com site for known phishing attacks against a company, this search has a predefined list and won’t search for just any domain. However, a lot of well-known companies are in the list whether you work for one or one is a client of your companies, this search may come in handy.
+This task requires no API keys, and works by performing a search against the phishtank.com site for known phishing attacks against a company, this search has a predefined list and won’t search for just any domain. However, a lot of well-known companies are on the list whether you work for one or one is a client of your companies, this search may come in handy.
 
 *Test query: [Refer to the predefined list in the web app.]*
 
 
 **Reddit Search**  
-This task requires an API key, and works by performing an API search against the reddit.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under “reddit”:
+This task requires an API key and works by performing an API search against the reddit.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under “reddit”:
   
   	"reddit": [
 		{
@@ -260,7 +260,7 @@ This task requires no API keys; however, it does work by performing an API searc
 *Test query: Modern Family*
 
 **Twitter Search**  
-This task requires an API key, and works by performing an API search against the twitter.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under “twitter”:
+This task requires an API key and works by performing an API search against the twitter.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under “twitter”:
 
 	"twitter": [
 		{
@@ -279,12 +279,12 @@ This task requires an API key, and works by performing an API search against the
   
 *Note: This search only supports Australian registration numbers.*  
   
-This task doesn't require any API keys, and works by performing an API search against a publicly available car insurance site to obtain the details of the vehicle that matches the query provided which should be a valid registration plate number. The API requires a state to be provided; however, this plugin iterates through all 8 Australian States and Territories to avoid having to specify a state each search.
+This task doesn't require any API keys and works by performing an API search against a publicly available car insurance site to obtain the details of the vehicle that matches the query provided which should be a valid registration plate number. The API requires a state to be provided; however, this plugin iterates through all 8 Australian States and Territories to avoid having to specify a state each search.
 
-*Test query: [any australian license plate]*
+*Test query: [any Australian license plate]*
 
 **Vulners Search**  
-This task requires an API, and works by performing an API search against the vulners.com site, which uses the vulners database that contains exploits and vulnerabilities, to find such items that are similar to the provided query. After obtaining the API key and other details, please add it to the config.json file, under “vulners”:
+This task requires an API and works by performing an API search against the vulners.com site, which uses the vulners database that contains exploits and vulnerabilities, to find such items that are similar to the provided query. After obtaining the API key and other details, please add it to the config.json file, under “vulners”:
 
 	"vulners": [
 		{
@@ -297,13 +297,13 @@ This task requires an API, and works by performing an API search against the vul
 *API Link: https://vulners.com*
 
 **Windows Store Search**  
-This task requires no API keys, and works by querying the microsoft.com site.
+This task requires no API keys and works by querying the microsoft.com site.
 
 *Test query: david*
 
 
 **YouTube Search**  
-This task requires an API key, and works by performing an API search against the youtube.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under “youtube”:
+This task requires an API key and works by performing an API search against the youtube.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under “youtube”:
 
 	"youtube": [
 		{
