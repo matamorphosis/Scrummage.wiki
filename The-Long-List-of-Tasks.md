@@ -262,7 +262,6 @@ This task requires an API key and works by performing an API search against the 
 **RSS Feed Search**  
 This task requires no API keys, and works by performing a search against a pre-specified list of RSS feeds for a given query. To add or remove RSS feeds from this list you will need to edit the “RSS_Feeds.txt” file. The file by default contains 34 common, well-known RSS feeds.
 
-*For a test query, refer to the predefined list in the web app.]*
 
 **Torrent Search**  
 This task requires no API keys; however, it does work by performing an API search against a replica of thepiratebay.org website. Therefore, no details need to be added to the config.json file.
