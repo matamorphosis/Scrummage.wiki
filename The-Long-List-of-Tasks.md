@@ -1,13 +1,17 @@
-# Tasks and APIs  
-Here is listed the currently supported tasks and the requirements for each task:
-Note: All provided input is sanitised by the server-side code, please create an issue if you can find any way to bypass it :).
-Each task has been provided with a test query to verify the plugin is working. All test queries are case-sensitive or reference something you can use to test. While the provided test queries may appear random, they are queries that will generate a bounty of results.
+# Tasks and their APIs  
+Here all currently supported tasks are listed with their associated requirements:
+Note: All provided input is sanitised by the server-side code, please create an issue if you can find any way to bypass it :).  
+
+Some of the tasks below require API keys to function. For the tasks that require an API key, you must add the relevant details to the appropriate area in the config.json. As for the ones that don't, they can be run as soon as the application is set up.
+
+Each task has been provided with a test query to verify the plugin is working. All test queries are case-sensitive or reference something you can use to test that will return results for your verification needs. While the provided test queries may appear random, they are queries that will generate a bounty of results.  
+
 Tasks are provided to allow users to search various corners of the web for a given query.
 Multiple queries can be provided when creating a task, simply use a comma to separate the values.
-Any files that need to be edited, can be found in the “bin/plugins/common/configuration” directory.
+Any files, such as the config.json file referred to in this document, that need to be edited, can be found in the “lib/plugins/common/config” directory within the root Scrummage directory.
 
 **GENERAL:**  
-Several of the plugins use location to assist in providing more relevant results, please ensure you set this in the config.json file, under “general”:
+Some of the plugins use location to assist in providing more relevant results, please ensure you set this in the config.json file, under “general”:
 
   	"general": [
 		{
@@ -17,12 +21,14 @@ Several of the plugins use location to assist in providing more relevant results
   
 
 **Ahmia Darkweb Search**  
-This task requires no API keys and works by performing a search for both Tor and I2P sites on the provided query.
+This task requires no API keys and works by performing a search for both Tor and I2P sites on the provided query. This task will return .onion sites based on the query submitted.
 
 *Test query: test*
 
 **Business Search**  
-This is a compilation of 5 tasks, each with 2 options. Four of the five tasks don't require any API keys, but one does. They all work similarly by performing a search against a public database for Business Numbers (Central Index Key for the USA) and Company Names. In total there are 10 options:
+This is a compilation of 5 tasks, each with 2 different options. Four of the five tasks don't require any API keys, but one does (Business Tasks for the UK). They all work similarly by performing a search against a public database for Business Numbers, or Business Central Index Keys (CIK) for businesses in the USA, as well as Company Names.  
+
+In total there are 10 options:
 * Business Search - American Central Index Key
 * Business Search - American Company Name
 * Business Search - Australian Business Number
@@ -32,12 +38,14 @@ This is a compilation of 5 tasks, each with 2 options. Four of the five tasks do
 * Business Search - New Zealand Business Number
 * Business Search - New Zealand Company Name
 * Business Search - United Kingdom Business Number
-* Business Search - United Kingdom Company Name:
+* Business Search - United Kingdom Company Name:  
+
+Searching for Business Numbers will almost always provide details of a single result if the business number is valid. Searching for Business Names, or components of business names can potentially provide details of multiple businesses based on what is returned.
 
 ~~~~
 "ukbusiness": [
 	{
-	    "api_key": ""
+	    "api_key": "KEY GOES HERE"
 	}
 ],
 ~~~~
@@ -46,8 +54,8 @@ The format of the api_key field is the unencoded api_key followed by a colon (:)
 
 *API Link: https://developer.companieshouse.gov.uk*
 
-**Blockchain Search**  
-This task doesn’t require an API key, and contains 2 subtasks, 1 for searching blockchain addresses and the other for search tasks. Furthermore, these tasks currently search for Bitcoin, Bitcoin Cash, and Ethereum. Therefore, in the web app there are 6 options:
+**Cryptocurrency Blockchain Search**  
+This task doesn’t require an API key and contains 2 subtasks, 1 for searching blockchain addresses, and the other for searching tasks. These tasks currently search for details for Bitcoin, Bitcoin Cash, and Ethereum cryptocurrencies. In addition, Monero is supported only for transaction searches as address searches are not available to the public. Therefore, there are 7 options for this search:
 * Blockchain Bitcoin Address Search
 * Blockchain Bitcoin Cash Address Search
 * Blockchain Ethereum Address Search
@@ -63,11 +71,11 @@ This task doesn't require an API and works by performing a search for a BSB agai
 *Test Query: Your BSB.*
 
 **Certificate Transparency**  
-This task requires an API key and works by performing an API search against the sslmate.com website. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under “sslmate”:
+This task requires an API key and works by performing an API search against the sslmate.com website. Registration is free and easy. After obtaining the API key, please add it to the config.json file under “sslmate”:
 
   	"sslmate": [
 		{
-		      "api_key": "",
+		      "api_key": "KEY GOES HERE",
 		      "search_subdomain": "true or false"
 		}
 	],
@@ -90,34 +98,34 @@ This task doesn’t require an API key and works by performing a search against 
 
 
 **DNS Reconnaissance Search**
-This task doesn't require an API key, and works by obtaining DNS records for a provided domain, as well as a lot of other information, and returns it in a .json file.
+This task doesn't require an API key and works by obtaining DNS records for a provided domain, as well as lots of other information, and then returns it in a .json file which can be accessed via the returned result(s).
 
 *Test query: google.com*
 
 **Domain Fuzzer**  
 This task doesn’t require an API key and works by attempting to resolve a provided list of domains. There are 4 different domain fuzzer tasks within this tool:
-* *Character Switcher* – This a unique tool works by calling a custom library called “Rotor.py” and uses it to generate every possible combination of the given domain’s body using phonetic, greek, and Cyrillic alphabets. For example, if your domain contains the letter “a”, it will iterate through the word using each of the following characters in the place of the letters:
-  * a, а, à, á, â, ã, ä, å, ā, ă, ą - While the first 2 characters look the same, they have different Unicode values and therefore you could have 2 facebook.com domains with 2 different Unicode characters that look like a, which to anyone would make the domain look legitimate. While the other characters are a lot more obvious, the program takes the liberty to check for them anyway. A practical example can be seen in the following screenshot:
+* *Domain Fuzzer - Punycode* – This unique plugin works by calling a custom library called “Rotor.py” and uses it to generate every possible combination of the given domain’s body using strings with mixed phonetic, greek, and Cyrillic alphabets. For example, if your domain contains the letter “a”, it will iterate through the word using a huge array of characters from the above alphabets that look like an “a” in the place of that letter:
+  * a, а, à, á, â, ã, ä, å, ā, ă, ą - While the first 2 characters look the same, they have different Unicode values. Therefore a practical example of this is that you could have 2 domains that to the naked eye look like "facebook.com". However, one domain would have a different Unicode character that looks like an "a", which to anyone would make the domain look legitimate. While some of the other character examples are a lot more obvious, the program takes the liberty to check for them anyway. A practical example can be seen in the following screenshot:
 ![](https://github.com/matamorphosis/Scrummage/blob/master/installation/char_switch.png)
   * After each combination has been generated this tool iterates through each one and attempts to resolve it to an IP address if it does a result is created for that domain.
-  * The ultimate use case of this would be to identity domain spoofs which use domains similar to your domain or identical to the naked eye.
-  * FYI this can be a slow plugin depending on the length and the number of domains it attempts to resolve. 1 short domain such as google.com shouldn’t take too long – around 1-2 minutes. Furthermore, to maintain the stability of the program a limit of 15 characters is placed on the domain body. An example of a domain body is "google" from google.com. If your domain exceeds 15 characters you may attempt to add options to Rotor.py to allow larger domain bodies, but don't be surprised if it fails.
+  * The practical use case of this would be to identity domain spoofs which use domains either similar or identical to your domain to the naked eye.
+  * FYI this can be a slow plugin depending on the length and the number of domains it attempts to resolve. Short domains such as google.com don’t take too long – around 1-2 minutes each. Furthermore, to maintain the stability of the program a limit of 15 characters is placed on the length of the domain body. An example of a domain body is the string "google" from the google.com domain. If your domain exceeds 15 characters you may attempt to add the necessary options to the Rotor.py library to allow larger domain bodies, but don't be surprised if it fails.
 
-* *Regular Extensions / Suffixes* – This tool works by simply switching out the domain extension with other common extensions. Such as .com, .net, .gov. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain.
+* *Domain Fuzzer - Regular Suffixes* – This tool works by simply switching out the domain extension, or suffix, with other common extensions. Such as .com, .net, .gov. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain.
 
-* *Global Extensions / Suffixes* – This tool works by simply switching out the domain extension with the extension of every country. Such as .com.au, .co.nz, etc. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain.
+* *Domain Fuzzer - Global Suffixes* – This tool works by simply switching out the domain extension, or suffix, with the extension of every country. Such as .com.au, .co.nz, etc. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain.
 
-* *All Extensions / Suffixes* – This tool works by simply switching out the domain extension with the extension of every country for each regular extension. Such as .com.au, .net.au, .gov.au, etc. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain. FYI this is a slow plugin due to the number of domains it attempts to resolve.
+* *Domain Fuzzer - All Suffixes* – This tool works by simply switching out the domain extension, or suffix, with the extension of every country for each regular extension. Such as .com.au, .net.au, .gov.au, etc. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain. FYI this is a slow plugin due to the number of domains it attempts to resolve.
 
-*Test query: google.com*  
+*Test query for any domain fuzzing plugin: google.com*  
 
 
 **Ebay Search**  
-This task requires an API key, and works by performing an API search against the ebay.com website. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under “ebay”:
+This task requires an API key and works by performing an API search against the ebay.com website. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under “ebay”:
 
 	"ebay": [
 		{
-		      "access_key": ""
+		      "access_key": "KEY GOES HERE"
 		}
 	],
 
@@ -130,12 +138,12 @@ This task requires an API key and works by performing an API search against the 
 
     "flickr": [
         {
-            "api_key": "",
-            "api_secret": ""
+            "api_key": "KEY GOES HERE",
+            "api_secret": "SECRET GOES HERE"
         }
     ],
 
-Queries can either be a Flickr username or a user's email address.  
+Queries can either be a Flickr username or a user's email address and if the search is successful, it will return any found profile(s).  
 
 *Test query: tomquirkphoto*  
 
@@ -152,10 +160,10 @@ This task requires an API key and works by performing an API search against the 
 
   	"google": [
 		{
-		      "cx": "",
-		      "application_name": "",
-		      "application_version": "",
-		      "developer_key": ""
+		      "cx": "CX GOES HERE",
+		      "application_name": "APP NAME GOES HERE",
+		      "application_version": "APP VERSION GOES HERE",
+		      "developer_key": "DEV KEY GOES HERE"
 		}
 	],
 
@@ -165,12 +173,14 @@ This task requires an API key and works by performing an API search against the 
 
 
 **Have I Been Pwned Search (VERSION 2 - NOW REQUIRES API)**  
-This task did not originally require any API keys but now does. It now works by performing an API search against the haveibeenpwned.com site. There are 4 kinds of search options represented by four options in the web application:
+When Scrummage was first developed, this task did not originally require any API keys, but unfortunately now does. It now works by performing an API search against the haveibeenpwned.com site.  
+
+There are 4 kinds of search options represented by four options in the web application:
 * Email Search – Gets pastes affecting a given email address.
 * Breach Search – Use this to search for a public data breach.
 *Test query: Adobe*
 * Account Search – Use this to search for email addresses in data breaches.
-*Test query: [YOUR EMAIL]*
+*Test query: YOUR EMAIL*
 * Password Search – Use this to see if your password has been found in any data breaches.
 *Test query: password*
 
@@ -178,7 +188,7 @@ Please configure the API key in the config.json file, under "haveibeenpwned".
 
     "haveibeenpwned": [
         {
-            "api_key": ""
+            "api_key": "KEY GOES HERE"
         }
     ],
 
@@ -212,11 +222,11 @@ This task requires an API key and works by performing a search against the pinte
 * Board Search - Searches for pins on a board based on a given board id.
 *Test query: 509258739053404977*
 
-After obtaining the API details and oauth token, please add the appropriate details to the config.json file, under "pinterest":
+After obtaining the API details and OAuth token, please add the appropriate details to the config.json file, under "pinterest":
   
   	"pinterest": [
 		{
-		      "oauth_token": ""
+		      "oauth_token": "OAUTH TOKEN GOES HERE"
 		}
 	],
 
@@ -227,7 +237,7 @@ After obtaining the API details and oauth token, please add the appropriate deta
 **Phishtank Search**  
 This task requires no API keys, and works by performing a search against the phishtank.com site for known phishing attacks against a company, this search has a predefined list and won’t search for just any domain. However, a lot of well-known companies are on the list whether you work for one or one is a client of your companies, this search may come in handy.
 
-*Test query: [Refer to the predefined list in the web app.]*
+*For a test query, refer to the predefined list in the web app.]*
 
 
 **Reddit Search**  
@@ -235,11 +245,11 @@ This task requires an API key and works by performing an API search against the 
   
   	"reddit": [
 		{
-		      "client_id": "",
-		      "client_secret": "",
-		      "user_agent": "",
-		      "username": "",
-		      "password": "",
+		      "client_id": "ID GOES HERE",
+		      "client_secret": "SECRET GOES HERE",
+		      "user_agent": "USER AGENT  GOES HERE",
+		      "username": "USERNAME GOES HERE",
+		      "password": "PASSWORD GOES HERE",
 		      "subreddits": "all"
 		}
 	],
@@ -252,7 +262,7 @@ This task requires an API key and works by performing an API search against the 
 **RSS Feed Search**  
 This task requires no API keys, and works by performing a search against a pre-specified list of RSS feeds for a given query. To add or remove RSS feeds from this list you will need to edit the “RSS_Feeds.txt” file. The file by default contains 34 common, well-known RSS feeds.
 
-*Test query: [Refer to the predefined list in the web app.]*
+*For a test query, refer to the predefined list in the web app.]*
 
 **Torrent Search**  
 This task requires no API keys; however, it does work by performing an API search against a replica of thepiratebay.org website. Therefore, no details need to be added to the config.json file.
@@ -264,10 +274,10 @@ This task requires an API key and works by performing an API search against the 
 
 	"twitter": [
 		{
-			"CONSUMER_KEY": "",
-			"CONSUMER_SECRET": "",
-			"ACCESS_KEY": "",
-			"ACCESS_SECRET": ""
+			"CONSUMER_KEY": "KEY GOES HERE",
+			"CONSUMER_SECRET": "SECRET GOES HERE",
+			"ACCESS_KEY": "KEY GOES HERE",
+			"ACCESS_SECRET": "SECRET GOES HERE"
 		}
 	],
 
@@ -288,7 +298,7 @@ This task requires an API and works by performing an API search against the vuln
 
 	"vulners": [
 		{
-			"api_key": ""
+			"api_key": "KEY GOES HERE"
 		}
 	]
 
@@ -307,9 +317,9 @@ This task requires an API key and works by performing an API search against the 
 
 	"youtube": [
 		{
-			"developer_key": "",
-			"application_name": "",
-			"application_version": "",
+			"developer_key": "KEY GOES HERE",
+			"application_name": "APP NAME GOES HERE",
+			"application_version": "APP VERSION GOES HERE",
 			"location": "37.42307,-122.08427",
 			"location_radius": "5km"
 		}
@@ -319,4 +329,4 @@ This task requires an API key and works by performing an API search against the 
 
 *API Link: https://developers.google.com/youtube/v3/*
 
-FYI: Please use google maps or similar to get your location in a format similar to the location above; furthermore, feel free to change location_radius, but please remember to use kilometres (km) after the integer.
+FYI: Please use google maps or similar to get your location in a format similar to the location above; furthermore, feel free to change location_radius, but please remember to specify kilometres (km) after the supplied integer.
