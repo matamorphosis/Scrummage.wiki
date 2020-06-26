@@ -13,11 +13,9 @@ Any files, such as the config.json file referred to in this document, that need 
 **GENERAL:**  
 Some of the plugins use location to assist in providing more relevant results, please ensure you set this in the config.json file, under “general”:
 
-  	"general": [
-		{
-		      "location": "au"
-		}
-	],
+    "general": {
+          "location": "au"
+    },
   
 
 **Ahmia Darkweb Search**  
@@ -44,9 +42,9 @@ Searching for Business Numbers will almost always provide details of a single re
 
 ~~~~
 "ukbusiness": [
-	{
-	    "api_key": "KEY GOES HERE"
-	}
+    {
+        "api_key": "KEY GOES HERE"
+    }
 ],
 ~~~~
 
@@ -73,12 +71,10 @@ This task doesn't require an API and works by performing a search for a BSB agai
 **Certificate Transparency**  
 This task requires an API key and works by performing an API search against the sslmate.com website. Registration is free and easy. After obtaining the API key, please add it to the config.json file under “sslmate”:
 
-  	"sslmate": [
-		{
-		      "api_key": "KEY GOES HERE",
-		      "search_subdomain": "true or false"
-		}
-	],
+    "sslmate": {
+          "api_key": "KEY GOES HERE",
+          "search_subdomain": "true or false"
+    },
 
 *Test query: google.com*
 
@@ -88,11 +84,9 @@ This task requires an API key and works by performing an API search against the 
 **Craigslist Search**  
 This task doesn’t require an API key and works by performing a search against the craigslist website. However, because Craigslist works based on a city location this will need to be prespecified in the configuration file.
 
-  	"craigslist": [
-		{
-		      "city": "Sydney"
-		}
-	],
+    "craigslist": {
+          "city": "Sydney"
+    },
 
 *Test query: love*
 
@@ -123,11 +117,9 @@ This task doesn’t require an API key and works by attempting to resolve a prov
 **Ebay Search**  
 This task requires an API key and works by performing an API search against the ebay.com website. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under “ebay”:
 
-	"ebay": [
-		{
-		      "access_key": "KEY GOES HERE"
-		}
-	],
+    "ebay": {
+          "access_key": "KEY GOES HERE"
+    },
 
 *Test query: computer*
 
@@ -136,12 +128,10 @@ This task requires an API key and works by performing an API search against the 
 **Flickr Search**
 This task requires an API key and works by performing an API search against the flickr.com website. Registration for this API is free and easy. After obtaining the API key and secret, and the details to the relevant fields in the config.json file, under “flickr”:
 
-    "flickr": [
-        {
-            "api_key": "KEY GOES HERE",
-            "api_secret": "SECRET GOES HERE"
-        }
-    ],
+    "flickr": {
+        "api_key": "KEY GOES HERE",
+        "api_secret": "SECRET GOES HERE"
+    },
 
 Queries can either be a Flickr username or a user's email address and if the search is successful, it will return any found profile(s).  
 
@@ -158,14 +148,12 @@ This task requires no API keys and works by querying the play.google.com site.
 **Google Search**  
 This task requires an API key and works by performing an API search against the google.com website. Registration is free and easy. After obtaining the API key and Custom Search Engine (CSE) details, please add it to the config.json file, under “google”:
 
-  	"google": [
-		{
-		      "cx": "CX GOES HERE",
-		      "application_name": "APP NAME GOES HERE",
-		      "application_version": "APP VERSION GOES HERE",
-		      "developer_key": "DEV KEY GOES HERE"
-		}
-	],
+    "google": {
+          "cx": "CX GOES HERE",
+          "application_name": "APP NAME GOES HERE",
+          "application_version": "APP VERSION GOES HERE",
+          "developer_key": "DEV KEY GOES HERE"
+    },
 
 *Test query: chrome*
 
@@ -186,11 +174,9 @@ There are 4 kinds of search options represented by four options in the web appli
 
 Please configure the API key in the config.json file, under "haveibeenpwned".
 
-    "haveibeenpwned": [
-        {
-            "api_key": "KEY GOES HERE"
-        }
-    ],
+    "haveibeenpwned": {
+        "api_key": "KEY GOES HERE"
+    },
 
 
 **Instagram Search**  
@@ -224,11 +210,9 @@ This task requires an API key and works by performing a search against the pinte
 
 After obtaining the API details and OAuth token, please add the appropriate details to the config.json file, under "pinterest":
   
-  	"pinterest": [
-		{
-		      "oauth_token": "OAUTH TOKEN GOES HERE"
-		}
-	],
+    "pinterest": {
+          "oauth_token": "OAUTH TOKEN GOES HERE"
+    },
 
 
 *API Link: https://developers.pinterest.com/docs/api/overview/?*
@@ -243,16 +227,14 @@ This task requires no API keys, and works by performing a search against the phi
 **Reddit Search**  
 This task requires an API key and works by performing an API search against the reddit.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under “reddit”:
   
-  	"reddit": [
-		{
-		      "client_id": "ID GOES HERE",
-		      "client_secret": "SECRET GOES HERE",
-		      "user_agent": "USER AGENT  GOES HERE",
-		      "username": "USERNAME GOES HERE",
-		      "password": "PASSWORD GOES HERE",
-		      "subreddits": "all"
-		}
-	],
+    "reddit": {
+          "client_id": "ID GOES HERE",
+          "client_secret": "SECRET GOES HERE",
+          "user_agent": "USER AGENT  GOES HERE",
+          "username": "USERNAME GOES HERE",
+          "password": "PASSWORD GOES HERE",
+          "subreddits": "all"
+    },
 
 *Test query: cooking*
 
@@ -271,14 +253,12 @@ This task requires no API keys; however, it does work by performing an API searc
 **Twitter Search**  
 This task requires an API key and works by performing an API search against the twitter.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under “twitter”:
 
-	"twitter": [
-		{
-			"CONSUMER_KEY": "KEY GOES HERE",
-			"CONSUMER_SECRET": "SECRET GOES HERE",
-			"ACCESS_KEY": "KEY GOES HERE",
-			"ACCESS_SECRET": "SECRET GOES HERE"
-		}
-	],
+    "twitter": {
+        "CONSUMER_KEY": "KEY GOES HERE",
+        "CONSUMER_SECRET": "SECRET GOES HERE",
+        "ACCESS_KEY": "KEY GOES HERE",
+        "ACCESS_SECRET": "SECRET GOES HERE"
+    },
 
 *Test query: BarackObama*
 
@@ -295,11 +275,10 @@ This task doesn't require any API keys and works by performing an API search aga
 **Vulners Search**  
 This task requires an API and works by performing an API search against the vulners.com site, which uses the vulners database that contains exploits and vulnerabilities, to find such items that are similar to the provided query. After obtaining the API key and other details, please add it to the config.json file, under “vulners”:
 
-	"vulners": [
-		{
-			"api_key": "KEY GOES HERE"
-		}
-	]
+    "vulners": {
+        "api_key": "KEY GOES HERE"
+        }
+    ]
 
 *Test query: hikvision*
 
@@ -314,15 +293,13 @@ This task requires no API keys and works by querying the microsoft.com site.
 **YouTube Search**  
 This task requires an API key and works by performing an API search against the youtube.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under “youtube”:
 
-	"youtube": [
-		{
-			"developer_key": "KEY GOES HERE",
-			"application_name": "APP NAME GOES HERE",
-			"application_version": "APP VERSION GOES HERE",
-			"location": "37.42307,-122.08427",
-			"location_radius": "5km"
-		}
-	],
+    "youtube": {
+        "developer_key": "KEY GOES HERE",
+        "application_name": "APP NAME GOES HERE",
+        "application_version": "APP VERSION GOES HERE",
+        "location": "37.42307,-122.08427",
+        "location_radius": "5km"
+    },
   
 *Test query: beauty*
 
