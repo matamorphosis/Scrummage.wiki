@@ -4,7 +4,6 @@ By default, Scrummage plugins individually store their output data in 1 of 4 mai
 * .json
 * .csv
 * .docx
-* .txt (Not used by current plugins)
 
 When Scrummage creates a result it creates references to the result link, domain, and output file; furthermore, functionality is provided to create a screenshot for a result, through the link. So essentially you will most of the time end up with an output file and a screenshot that acts as evidence.  
 
@@ -76,7 +75,7 @@ While JIRA is typically used for software development projects, for tracking bug
     },
 
 **Elasticsearch Output**  
-Currently Elasticsearch is rapidly growing in popularity and therefore is included as an output option. To enable this mode, please enter the details in config.json under “elasticsearch”:
+Currently, Elasticsearch is rapidly growing in popularity and therefore is included as an output option. To enable this mode, please enter the details in config.json under “elasticsearch”:
 
     "elasticsearch": {
         "service": "http://",
