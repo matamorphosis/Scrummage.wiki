@@ -69,16 +69,13 @@ This task doesn't require an API and works by performing a search for a BSB agai
 *Test Query: Your BSB.*
 
 **Certificate Transparency**  
-This task requires an API key and works by performing an API search against the sslmate.com website. Registration is free and easy. After obtaining the API key, please add it to the config.json file under “sslmate”:
+This task doesn’t require an API key and works by performing a search against the sslmate.com website. Registration is free and easy. Please configure whether or not to search for subdomains in the config.json file under “sslmate”:
 
     "sslmate": {
-          "api_key": "KEY GOES HERE",
-          "search_subdomain": "true or false"
+          "search_subdomain": false
     },
 
 *Test query: google.com*
-
-*API Link: https://sslmate.com/help/api/rest*
 
 
 **Craigslist Search**  
