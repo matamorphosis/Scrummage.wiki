@@ -334,15 +334,15 @@ Both the timestamps and the nonce provide randomness to these tokens. Only the e
 API expiry can be configured under the "web-app" section in the config.json file, under the "api-validity-minutes" field. Rate limiting can be controlled with the last two options. In the below case, rate-limiting will only allow 10 calls per/minute:
 
 ```
-    "web-app": {
-        "debug": false,
-        "host": "127.0.0.1",
-        "port": 5000,
-        "certificate-file": "../certs/certificate.crt",
-        "key-file": "../certs/privateKey.key",
-        "api-secret": "SECRET",
-        "api-validity-minutes": 60,
-        "api-max-calls": 10,
-        "api-period-in-seconds": 60
-    },
+"web-app": {
+    "debug": false,
+    "host": "127.0.0.1",
+    "port": 5000,
+    "certificate-file": "../certs/certificate.crt",
+    "key-file": "../certs/privateKey.key",
+    "api-secret": "SECRET",
+    "api-validity-minutes": 60,
+    "api-max-calls": 10,
+    "api-period-in-seconds": 60
+},
 ```
