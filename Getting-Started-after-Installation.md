@@ -2,10 +2,12 @@
 
 **Limits**  
 Most tasks have a limit option available, except for the following:
+* BSB Search
 * Blockchain Monero Transaction Search
 * Certificate Transparency
 * Domain Fuzzer - All Extensions
-* Domain Fuzzer - Alpha-Linguistic Character Switcher
+* Domain Fuzzer - Punycode (Condensed)
+* Domain Fuzzer - Punycode (Comprehensive)
 * Domain Fuzzer - Global Domain Suffixes
 * Domain Fuzzer - Regular Domain Suffixes
 * DNS Reconnaissance Search
