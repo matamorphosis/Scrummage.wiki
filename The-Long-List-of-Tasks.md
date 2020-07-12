@@ -215,10 +215,10 @@ After obtaining the API details and OAuth token, please add the appropriate deta
 *API Link: https://developers.pinterest.com/docs/api/overview/?*
 
 
-**Phishtank Search**  
-This task requires no API keys, and works by performing a search against the phishtank.com site for known phishing attacks against a company, this search has a predefined list and won’t search for just any domain. However, a lot of well-known companies are on the list whether you work for one or one is a client of your companies, this search may come in handy.
+**Phishstats Search**  
+This task requires no API keys, and works by performing a search against the phishstats.info site for known phishing attacks against a company.
 
-*For a test query, refer to the predefined list in the web app.]*
+*Test query: apple*
 
 
 **Reddit Search**  
