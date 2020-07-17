@@ -5,6 +5,7 @@ Most tasks have a limit option available, except for the following:
 * BSB Search
 * Blockchain Monero Transaction Search
 * Certificate Transparency
+* Doing Business Search
 * Domain Fuzzer - All Extensions
 * Domain Fuzzer - Punycode (Condensed)
 * Domain Fuzzer - Punycode (Comprehensive)
