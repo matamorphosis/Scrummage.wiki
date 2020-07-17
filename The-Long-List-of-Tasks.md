@@ -89,9 +89,16 @@ This task doesn’t require an API key and works by performing a search against 
 
 
 **DNS Reconnaissance Search**
-This task doesn't require an API key and works by obtaining DNS records for a provided domain, as well as lots of other information, and then returns it in a .json file which can be accessed via the returned result(s).
+This task doesn't require an API key and works by obtaining DNS records for a provided domain, as well as lots of other information, and then returns both a .json and .html file which can be accessed via the returned result.
 
 *Test query: google.com*
+
+
+**Doing Business Search**
+This task doesn't require an API key and works by obtaining data related to a given economy in terms of doing business in that country. Both a .json and .html file are returned which can be accessed via the returned result.
+
+*Test query: united-states*
+
 
 **Domain Fuzzer**  
 This task doesn’t require an API key and works by attempting to resolve a provided list of domains. There are 4 different domain fuzzer tasks within this tool:
@@ -109,6 +116,12 @@ This task doesn’t require an API key and works by attempting to resolve a prov
 * *Domain Fuzzer - All Suffixes* – This tool works by simply switching out the domain extension, or suffix, with the extension of every country for each regular extension. Such as .com.au, .net.au, .gov.au, etc. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain. FYI this is a slow plugin due to the number of domains it attempts to resolve.
 
 *Test query for any domain fuzzing plugin: google.com*  
+
+
+**DuckDuckGo Search**
+This task requires no API keys and works by performing a search against the publicly available duckduckgo.com API.
+
+*Test query: test*
 
 
 **Ebay Search**  
@@ -198,6 +211,18 @@ Library Genesis is a website where people can download textbooks and other publi
 
 *Test query: python*
 
+
+**Naver Search**
+This task requires an API key and works by performing an API search against the Korean search engine naver.com. Registration is free, but if you don't speak Korean, install the google translate extension to help. After obtaining the API key and other details, please add it to the config.json file, under “naver”:
+
+    "naver": {
+        "client_id": "",
+        "client_secret": ""
+    },
+
+*Test query: test*
+
+
 **Pinterest Search**  
 This task requires an API key and works by performing a search against the pinterest.com site. There are 2 kinds of search options available, represented by 2 options in the web application:
 * Pin Search - Searches for a pin based on a given pin id.
@@ -261,6 +286,13 @@ This task requires an API key and works by performing an API search against the 
 
 *API Link: https://developer.twitter.com/en/docs.html*
 
+
+**Username Search**
+This task doesn't require any API keys and works by performing a search against the usersearch.org site to determine whether the given username is in use across a series of different social media sites.
+
+*Test query: [Your Username]*
+
+
 **Vehicle Registration Search**  
   
 *Note: This search only supports Australian registration numbers.*  
@@ -269,13 +301,24 @@ This task doesn't require any API keys and works by performing an API search aga
 
 *Test query: [any Australian license plate]*
 
+
+**VKontakte Search**
+This task requires an API key and works by performing an API search against the Russian social media site vk.com. Registration is free, but if you don't speak Russian, install the google translate extension to help. After obtaining the API key and other details, please add it to the config.json file, under “vkontakte”:
+
+    "vkontakte": {
+        "access_token": "access_token",
+    },
+
+This search is split into two searchers, users and groups.  
+*Test user query: Vasya Babich*
+
+
 **Vulners Search**  
 This task requires an API and works by performing an API search against the vulners.com site, which uses the vulners database that contains exploits and vulnerabilities, to find such items that are similar to the provided query. After obtaining the API key and other details, please add it to the config.json file, under “vulners”:
 
     "vulners": {
         "api_key": "KEY GOES HERE"
-        }
-    ]
+    }
 
 *Test query: hikvision*
 
@@ -285,6 +328,17 @@ This task requires an API and works by performing an API search against the vuln
 This task requires no API keys and works by querying the microsoft.com site.
 
 *Test query: david*
+
+
+**Yandex Search**
+This task requires an API key and works by performing an API search against the Russian search engine yandex.ru. Registration is free, but if you don't speak Russian, install the google translate extension to help. After obtaining the API key and other details, please add it to the config.json file, under “yandex”:
+
+    "yandex": {
+        "username": "username",
+        "api_key": "api-key"
+    },
+
+*Test query: test*
 
 
 **YouTube Search**  
@@ -301,5 +355,6 @@ This task requires an API key and works by performing an API search against the 
 *Test query: beauty*
 
 *API Link: https://developers.google.com/youtube/v3/*
+
 
 FYI: Please use google maps or similar to get your location in a format similar to the location above; furthermore, feel free to change location_radius, but please remember to specify kilometres (km) after the supplied integer.
