@@ -14,18 +14,18 @@ user@linux:~$ git clone https://github.com/matamorphosis/Scrummage
 ```console
 user@linux:~$ cd installation
 ```
-3. Run the dependencies.sh bash script with root privileges, to install all necessary dependencies. As part of this script it will install all python dependencies in the **"python_requirements.txt"** file and run the **"Create_Tables.py"** script to create all necessary tables in the back-end database. If you want to change the default username and database, which are both set to “scrummage” by default, change the following lines in the "dependencies.sh" script:  
+3. Run the install.sh bash script with root privileges, to install all necessary dependencies. As part of this script it will install all python dependencies in the **"python_requirements.txt"** file and run the **"Create_Tables.py"** script to create all necessary tables in the back-end database. If you want to change the default username and database, which are both set to “scrummage” by default, change the following lines in the "install.sh" script:  
 ```console
 DATABASE="scrummage"  
 USER="scrummage"  
 ```
-Furthermore, by default, an environment variable called "FLASK_ENV" is set to "development" as this variable is used by the web application to understand which environment it is running in. If the server is production change this variable to "production". To do this change the below line in the "dependencies.sh" script:  
+Furthermore, by default, an environment variable called "FLASK_ENV" is set to "development" as this variable is used by the web application to understand which environment it is running in. If the server is production change this variable to "production". To do this change the below line in the "install.sh" script:  
 ```console
 FLASK_ENVIRONMENT="development"
 ```
 Command to run:
 ```console
-user@linux:~$ sudo bash dependencies.sh
+user@linux:~$ sudo bash install.sh
 ```
 
 4. When the script finishes, it should **print out the username and database it has created; furthermore, a randomly generated password will also be printed to the screen**. While the script creates a new config.json file, located in the lib/plugins/common/configuration/ directory, please retain this information. Provide the details under **"postgresql"**. If you would like to create a new user, use the **"Create_User.py"** script located in the installation directory. The command is as follows:
