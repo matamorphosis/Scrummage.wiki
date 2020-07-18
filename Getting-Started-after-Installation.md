@@ -23,7 +23,7 @@ All tasks that have a limit have their default limit set to 10; therefore, if yo
 
 
 **Frequency / Cron Jobs**  
-Frequency has been provided as an option when creating a task. The syntax for frequency is exactly the same as linux cron jobs and this is verified on input. When a frequency is added or updated, a cronjob will appear when you check crontab. Furthermore, it will be removed if the user updates the task to not use a frequency or deletes the task. Obviously the cron service will need to be running for these tasks to be executed according to the schedule.
+Frequency has been provided as an option when creating a task. The syntax for frequency is exactly the same as Linux cron jobs and this is verified on input. When a frequency is added or updated, a cronjob will appear when you check crontab. Furthermore, it will be removed if the user updates the task to not use a frequency or deletes the task. ***The cron service will need to be running for these tasks to be executed according to the schedule.***
 Creating a task with a frequency:  
   
 ![](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/task_1.png)
