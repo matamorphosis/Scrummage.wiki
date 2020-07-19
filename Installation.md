@@ -12,7 +12,7 @@ user@linux:~$ git clone https://github.com/matamorphosis/Scrummage
 ```
 2. Navigate to the installation directory.
 ```console
-user@linux:/<PATH-TO-SCRUMMAGE>$ cd installation
+user@linux:~$ cd Scrummage/installation
 ```
 3. Run the install.sh bash script with root privileges, to install all necessary dependencies. As part of this script, it will install all python dependencies in the **"python_requirements.txt"** file and run the **"Create_Tables.py"** script to create all necessary tables in the back-end database. If you want to change the default username and database, which are both set to “scrummage” by default, change the following lines in the "install.sh" script:  
 ```console
@@ -32,9 +32,10 @@ user@linux:/<PATH-TO-SCRUMMAGE>/installation$ sudo bash install.sh
 ```console
 user@linux:/<PATH-TO-SCRUMMAGE>/installation$ python3 Create_User.py --username/-u Username --password/-p Password --admin/-a [True | False] --blocked/-b [True | False]
 ```
-5. Next, you will either need to provide certificates **or** generate a self-signed certificate to use. In either case you will need to create a directory called "certs" in the root Scrummage directory:
+5. Next, you will either need to provide certificates **or** generate a self-signed certificate to use. In either case, you will need to create a directory called "certs" in the root Scrummage directory:
 ```console
-user@linux:/<PATH-TO-SCRUMMAGE>/lib$ mkdir certs && cd certs
+user@linux:/<PATH-TO-SCRUMMAGE>/installation$ cd ../
+user@linux:/<PATH-TO-SCRUMMAGE>$ mkdir certs && cd certs
 ```
 6. After which, you will then need to either provide a .key and .crt file to that directory **or** create the certificates with the command below:
 ```console
