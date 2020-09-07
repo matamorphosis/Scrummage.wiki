@@ -102,12 +102,29 @@ This task doesn't require an API key and works by obtaining data related to a gi
 
 **Domain Fuzzer**  
 This task doesn’t require an API key and works by attempting to resolve a provided list of domains. There are 4 different domain fuzzer tasks within this tool:
-* *Domain Fuzzer - Punycode* – This unique plugin works by calling a custom library called “Rotor.py” and uses it to generate every possible combination of the given domain’s body using strings with mixed phonetic, greek, and Cyrillic alphabets. For example, if your domain contains the letter “a”, it will iterate through the word using a huge array of characters from the above alphabets that look like an “a” in the place of that letter:
+* *Domain Fuzzer - Punycode* – This unique plugin works by calling a custom library called “Rotor.py” and uses it to generate every possible combination of the given domain’s body using strings with mixed alphabets. For example, if your domain contains the letter “a”, it will iterate through the word using a huge array of characters from the above alphabets that look like an “a” in the place of that letter. More details on this:  
   * a, а, à, á, â, ã, ä, å, ā, ă, ą - While the first 2 characters look the same, they have different Unicode values. Therefore a practical example of this is that you could have 2 domains that to the naked eye look like "facebook.com". However, one domain would have a different Unicode character that looks like an "a", which to anyone would make the domain look legitimate. While some of the other character examples are a lot more obvious, the program takes the liberty to check for them anyway. A practical example can be seen in the following screenshot:
 ![](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/char_switch.png)
   * After each combination has been generated this tool iterates through each one and attempts to resolve it to an IP address if it does a result is created for that domain.
   * The practical use case of this would be to identity domain spoofs which use domains either similar or identical to your domain to the naked eye.
   * FYI this can be a slow plugin depending on the length and the number of domains it attempts to resolve. Short domains such as google.com don’t take too long – around 1-2 minutes each. Furthermore, to maintain the stability of the program a limit of 15 characters is placed on the length of the domain body. An example of a domain body is the string "google" from the google.com domain. If your domain exceeds 15 characters you may attempt to add the necessary options to the Rotor.py library to allow larger domain bodies, but don't be surprised if it fails.
+
+  * This plugin has **4 different** options:
+    * Latin Comprehensive: This option uses letters that look like English letters from the Greek and Cyrillic alphabets. In addition, there are a plethora of European Languages that use letters from the Latin alphabet with accents, umlauts, etc. The comprehensive option uses **all** letters that look similar to their English counterparts, even if they are less subtle. This also includes letters from the Vietnamese alphabet.
+    * Latin Condensed: This option works the same way as Latin Comprehensive, with the exception of letters, where if a victim were to look at, they could easily determine the character was definitely different. This includes alphabetic characters that have very large accents, umlauts, etc. This also excludes all characters in the Vietnamese alphabet, unless those letters are included in other alphabets.
+    * Asian: This option uses letters that look like English letters from the following alphabets (__Please note that characters from Chinese and Japanese alphabets contain no characters that resemble English letters.__):
+      * Burmese
+      * Khmer (Cambodian)
+      * Hangul (Korean)
+      * Lao
+      * Thai
+      * Vietnamese
+    * Middle Eastern: This option uses letters that look like English letters from the following alphabets (__While Georgia and Ethiopia are not technically part of the middle east, their alphabets are included in this due to geographical relativity.__):
+      * Amharic (Ethiopian)
+      * Arabic
+      * Armenian
+      * Georgian
+      * Hebrew
 
 * *Domain Fuzzer - Regular Suffixes* – This tool works by simply switching out the domain extension, or suffix, with other common extensions. Such as .com, .net, .gov. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain.
 
