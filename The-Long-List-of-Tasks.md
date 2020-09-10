@@ -119,12 +119,21 @@ This task doesn’t require an API key and works by attempting to resolve a prov
       * Lao
       * Thai
       * Vietnamese
+      * Lisu
     * Middle Eastern: This option uses letters that look like English letters from the following alphabets (__While Georgia and Ethiopia are not technically part of the middle east, their alphabets are included in this due to geographical relativity.__):
       * Amharic (Ethiopian)
       * Arabic
       * Armenian
       * Georgian
       * Hebrew
+    * North African: This option uses letters that look like English letters from the following alphabets:
+      * Tifinagh
+      * Vai
+      * N'Ko
+      * Osmanya
+    * Native American: This option uses letters that look like English letters from the following alphabets:
+      * Cherokee
+      * Inuktitut
 
 * *Domain Fuzzer - Regular Suffixes* – This tool works by simply switching out the domain extension, or suffix, with other common extensions. Such as .com, .net, .gov. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain.
 
