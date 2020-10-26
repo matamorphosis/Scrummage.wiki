@@ -1,0 +1,21 @@
+# Web Scraping in Scrummage and Associated Risk
+_Please note there is absolutely no warranty for this software, developers cannot be held accountable for any issues or risks that arise out of using this application. While methods are taken to help this process, this responsibility falls upon the user._
+
+**Overview:**  
+Web scraping usually refers to the process of recursively copying web pages within a web application locally. This provides a local copy of the client-side code at the time of creation, which can be useful as evidence for findings. In Scrummage this is a little different, where results are linked to a single web page and not a whole web application; therefore, web scraping is limited to the single, affected web page. This presents a challenge as many of these web pages use relative links, meaning they won't render properly in a browser when hosted elsewhere. Scrummage handles this by providing a function that automatically converts all relative links to absolute links, referencing the live host. (Example src="/js/javascript.min.js" becomes src="https://findingdomain.com/js/javascript.min.js"). These files are stored as .HTML files and can be opened from each result page whose plugin supports this feature. (The Red Paper Icon).
+
+**Security and Risk:**  
+This functionality obviously comes with the risk that when a user opens a scraped page on a web server, it will automatically load any associated JavaScript files. As a general rule of thumb, these pages are scraped so that users can **view** their contents, not interact with the page _in any way_. However, after version 2.7 of Scrummage, functionality was introduced to help organisations mitigate risk caused by such scraped web pages. This can be achieved by setting the "risk-level" attribute within the "web-scraping" section in the config.json file. Which looks like:
+```
+"web-scraping": {
+    "risk-level": 3
+},
+```
+
+The risk levels are as follows:
+| Risk Level | Explanation  |
+|------------|--------------|
+| 0 | This option does not prevent the scraping of web pages, but it prevents **all** users from accessing them from within the web application |
+| 1 | Allows users to access the **exact** scraped page, where Scrummage's automatic function is disabled for any page created while this setting is set |
+| 2 | Permits Scrummage's automatic function for all plugins, except plugins that return scraped web pages considered to be high-risk, this includes domain spoof and phishing site detection plugins **This is the default option when Scrummage is installed** |
+| 3 | This option permits Scrummage's automatic function for all plugins with no restrictions |
