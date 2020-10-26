@@ -10,7 +10,7 @@ Therefore, rolling upgrades are pretty easy, you can either pull the latest code
 
 2. Copy your "protected" folder from your old directory to your new one. This folder is located at "<YOUR SCRUMMAGE DIRECTORY>/lib/static/protected" and contains all output data from running the plugins, including screenshots and local copies of discovered data.
 
-3. Ensure any new plugins that require API keys or other configurations have an entry in the config.json file. The list of plugins and requirements can be seen [here](https://github.com/matamorphosis/Scrummage/wiki/The-Long-List-of-Tasks)
+3. Ensure any new plugins that require API keys or other configurations have an entry in the config.json file. The list of plugins and requirements can be seen [here](https://github.com/matamorphosis/Scrummage/wiki/The-Long-List-of-Tasks).
 
 4. Open the new config.json file, and migrate all your API keys to your new config.json file.
 
