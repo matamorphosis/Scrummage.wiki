@@ -10,10 +10,7 @@ Therefore, rolling upgrades are pretty easy, you can either pull the latest code
 
 2. Copy your "protected" folder from your old directory to your new one. This folder is located at "<YOUR SCRUMMAGE DIRECTORY>/lib/static/protected" and contains all output data from running the plugins, including screenshots and local copies of discovered data.
 
-3. Navigate to the "installation" directory from your main Scrummage directory, and run the following command to generate a new config.json file (Please take a copy of your current config details, such as the database details. These can be found in your current config.json file, which can be found at <SCRUMMAGE DIRECTORY>/lib/plugins/common/config/config.json.) The Generate_JSON_Config.py script resets everything to default, but will add any new configuration not added by the previous release:
-```
-user@linux:<SCRUMMAGE DIRECTORY>/installation$ python3 Generate_JSON_Config.py -d <DATABASE NAME> -u <DB USERNAME> -p <DB PASSWORD>
-```
+3. Ensure any new plugins that require API keys or other configurations have an entry in the config.json file. The list of plugins and requirements can be seen [here](https://github.com/matamorphosis/Scrummage/wiki/The-Long-List-of-Tasks)
 
 4. Open the new config.json file, and migrate all your API keys to your new config.json file.
 
