@@ -19,3 +19,5 @@ The risk levels are as follows:
 | 1 | Allows users to access the **exact** scraped page, where Scrummage's automatic function is disabled for any page created while this setting is set |
 | 2 | Permits Scrummage's automatic function for all plugins, except plugins that return scraped web pages considered to be high-risk, this includes domain spoof and phishing site detection plugins **This is the default option when Scrummage is installed** |
 | 3 | This option permits Scrummage's automatic function for all plugins with no restrictions |
+
+_There is no option to disable this functionality altogether as it is an essential part of creating a result for all plugins in Scrummage._
