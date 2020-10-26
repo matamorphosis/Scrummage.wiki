@@ -66,10 +66,15 @@ This task doesn’t require an API key and contains 2 subtasks, 1 for searching 
 *Note: Australian Bank Account BSBs only.*
 This task doesn't require an API and works by performing a search for a BSB against a database.
 
-*Test Query: Your BSB.*
+*Test Query: An Australian BSB.*
 
-**Certificate Transparency**  
-This task doesn’t require an API key and works by performing a search against the sslmate.com website. Registration is free and easy. Please configure whether or not to search for subdomains in the config.json file under “sslmate”:
+**Built With Search**  
+This task doesn't require an API and works by performing a search against builtwith.com for a given URL.
+
+*Test Query: http://wordpress.com*
+
+**Certificate Transparency - SSLMate**  
+This task doesn’t require an API key and works by performing a search against the sslmate.com website. Please configure whether or not to search for subdomains in the config.json file under “sslmate”:
 
     "sslmate": {
           "search_subdomain": false
@@ -77,6 +82,10 @@ This task doesn’t require an API key and works by performing a search against 
 
 *Test query: google.com*
 
+**Certificate Transparency - CRT.sh**  
+This task doesn’t require an API key and works by performing a search against the crt.sh website:
+
+*Test query: google.com*
 
 **Craigslist Search**  
 This task doesn’t require an API key and works by performing a search against the craigslist website. However, because Craigslist works based on a city location this will need to be prespecified in the configuration file.
@@ -215,6 +224,13 @@ Please configure the API key in the config.json file, under "haveibeenpwned".
     },
 
 
+**Hunter Search**  
+This task requires an API key and works by performing an API search against the hunter.io website. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under “hunter”:
+
+    "hunter": {
+        "api_key": "KEY GOES HERE"
+    },
+
 **Instagram Search**  
 This task requires no API keys and works by performing a search against the instagram.com site. There are 4 kinds of search options represented by four options in the web application:
 * User Search – Use this to search for an Instagram user.
@@ -226,6 +242,13 @@ This task requires no API keys and works by performing a search against the inst
 * Media Search – Use this to see if your password has been found in any data breaches.
 *Test query: BFRO_5WBQfc (This is just a random Instagram promo video from a few years back)*
 
+
+**IP Stack Search**  
+This task requires an API key and works by performing an API search against the ipstack.com website. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under “ipstack”:
+
+    "ipstack": {
+        "api_key": "KEY GOES HERE"
+    },
 
 **iTunes Store Search**  
 This task requires no API keys and works by performing a search against the itunes.apple.com site.
@@ -291,6 +314,20 @@ This task requires an API key and works by performing an API search against the 
 
 **RSS Feed Search**  
 This task requires no API keys, and works by performing a search against a pre-specified list of RSS feeds for a given query. To add or remove RSS feeds from this list you will need to edit the “RSS_Feeds.txt” file. The file by default contains 34 common, well-known RSS feeds.
+
+
+**Shodan Search**  
+This task requires an API key and works by performing an API search against the shodan.io website. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under “shodan”:
+
+    "shodan": {
+        "api_key": "KEY GOES HERE"
+    },
+
+Queries for Shodan search can either be a general query or a specific host.
+
+**Threat Crowd Search**  
+This task doesn't require an API key and works by performing a search against the threatcrowd.org website:
+Queries for Threat Crowd search can either be an Email, Host, IP Address, Antivirus, or Virus Report.
 
 
 **Torrent Search**  
