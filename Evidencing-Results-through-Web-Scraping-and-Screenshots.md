@@ -8,6 +8,7 @@ Web scraping usually refers to the process of recursively copying web pages with
 This functionality obviously comes with the risk that when a user opens a scraped page on a web server, it will automatically load any associated JavaScript files. As a general rule of thumb, these pages are scraped so that users can **view** their contents, not interact with the page _in any way_. However, after version 2.7 of Scrummage, functionality was introduced to help organisations mitigate risk caused by such scraped web pages. This can be achieved by setting the "risk-level" attribute within the "web-scraping" section in the config.json file. Which looks like:
 ```
 "web-scraping": {
+    "automated-screenshots: false,
     "risk-level": 3
 },
 ```
@@ -24,3 +25,13 @@ The below response is provided when a user tries to access a scraped page when t
 ![Restricted](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Restricted.png)
 
 _There is no option to disable this functionality altogether as it is an essential part of creating a result for all plugins in Scrummage._
+
+**Automated Screenshots:**
+Since its origin, Scrummage has always incorporated screenshot functionality where the user is able to manually generate a screenshot for a result by navigating to the details of a result and clicking "Generate". Since version 3.2 of Scrummage an option to automatically generate screenshots was added. This benefits users who are concerned about the associated web page changing after the result is created as the screenshot is taken moments after the result is created. The con of this is plugins take much longer to complete as each screenshot takes 5-10 seconds to be generated. So for 10's of results this delay is multiplied and can increase run time by several minutes. This automated functionality can be enabled by setting the "automated-screenshots" attribute in the config.json file to the value of true:
+
+```
+"web-scraping": {
+    "automated-screenshots: true,
+    "risk-level": 3
+},
+```
