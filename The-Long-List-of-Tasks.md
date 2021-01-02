@@ -23,6 +23,11 @@ This task requires no API keys and works by performing a search for both Tor and
 
 *Test query: test*
 
+**Apple Store Search**  
+This task requires no API keys and works by performing a search against the itunes.apple.com site.
+
+*Test query: jack johnson*
+
 **Business Search**  
 This is a compilation of 5 tasks, each with 2 different options. Four of the five tasks don't require any API keys, but one does (Business Tasks for the UK). They all work similarly by performing a search against a public database for Business Numbers, or Business Central Index Keys (CIK) for businesses in the USA, as well as Company Names.  
 
@@ -249,11 +254,6 @@ This task requires an API key and works by performing an API search against the 
     "ipstack": {
         "api_key": "KEY GOES HERE"
     },
-
-**iTunes Store Search**  
-This task requires no API keys and works by performing a search against the itunes.apple.com site.
-
-*Test query: jack johnson*
 
 **Library Genesis Search**  
 Library Genesis is a website where people can download textbooks and other publications that normally cost money for free. This plugin requires no API keys and works by performing a search against the http://gen.lib.rus.ec site.
