@@ -242,10 +242,7 @@ This task requires no API keys and works by performing a search against the inst
 *Test query: [Your username]*
 * Tag Search – Use this to search for an Instagram tag.
 *Test query: cat*
-* Location Search – Use this to search for email addresses in data breaches.
-*Test query: 7226110 (This number represents Tokyo, Japan.)*
-* Media Search – Use this to see if your password has been found in any data breaches.
-*Test query: BFRO_5WBQfc (This is just a random Instagram promo video from a few years back)*
+* Post Search – Use this to search for a specific Instagram post.
 
 
 **IP Stack Search**  
