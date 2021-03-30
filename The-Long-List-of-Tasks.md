@@ -209,6 +209,16 @@ This task requires an API key and works by performing an API search against the 
 
 *API Links: https://console.developers.google.com/apis/dashboard, https://developers.google.com/apis-explorer/#p/*
 
+**Greynoise IP Search**
+This task performs an API query against the greynoise website to determine whether or not IP addresses are malicious or benign. There is currently a community API which doesn't require any authentication whatsoever; however, if you have an API key you would like to use add it to the config.json file, in the section under "greynoisesearch"
+
+    "greynoise": {
+          "api_key": "API KEY GOES HERE"
+    },
+
+*Test query: 8.8.8.8"
+
+*API Link: https://developer.greynoise.io/reference/community-api*
 
 **Have I Been Pwned Search (VERSION 2 - NOW REQUIRES API)**  
 When Scrummage was first developed, this task did not originally require any API keys, but unfortunately now does. It now works by performing an API search against the haveibeenpwned.com site.  
