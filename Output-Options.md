@@ -40,6 +40,7 @@ This option is provided as an easy way to export results into a document that ca
 Scrummage supports integration with the DefectDojo API to create findings. To enable this you will need to create a project, engagement, and test and retrieve the id for each. After obtaining these, please enter them in the appropriate fields in the config.json file, under “defectdojo”, as well as the rest of the needed information:
 
     "defectdojo": {
+        "ssl": false,
         "api_key": "",
         "host": "",
         "user": "admin",
@@ -53,7 +54,7 @@ Scrummage supports integration with the DefectDojo API to create findings. To en
 In the world of Incident Response, RTIR is a bit of a veteran program; therefore, functionality has been provided for RTIR. Currently, this method only supports Cookie-Based authentication, while there is a python library for RTIR, the library is old and doesn’t support python3. Rather than attempting to rewrite it, the Scrummage developers decided to go with the cookie-based authentication option as it is very common and uses the requests library to handle it. To enable this mode, enter the RTIR details into the config.json file, under “RTIR”:
 
     "rtir": {
-        "service": "http",
+        "ssl": false,
         "host": "",
         "port": 80,
         "user": "",
@@ -78,9 +79,11 @@ While JIRA is typically used for software development projects, for tracking bug
 Currently, Elasticsearch is rapidly growing in popularity and therefore is included as an output option. To enable this mode, please enter the details in config.json under “elasticsearch”:
 
     "elasticsearch": {
-        "service": "http://",
+        "ssl": false,
         "host": "",
-        "port": 9200
+        "port": 9200,
+        "index": "Scrummage",
+        "use_timestamp": true
     },
 
 **Email Alerts**  
