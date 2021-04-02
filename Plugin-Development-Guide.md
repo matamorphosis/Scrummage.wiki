@@ -112,7 +112,7 @@ This class removes the need for plugins and libraries to each import and manage 
 - [Inner Function] To_JSON_Loads(): Loads JSON to a Python Dict using the .loads method.
 - [Inner Function] Dump_JSON(Indentation=2, Sort=True): Uses the .dumps method used for outputting data in a JSON format. By default it beautifies the JSON with an indentation of two, and sorts keys in alphabetical and numerical order. (Indentation set to 0, will result in no indentation at all)
 
-**Request_Handler(URL, Method="GET", User_Agent=True, Application_JSON_CT=False, Accept_XML=False, Accept_Language_EN_US=False, Filter=False, Risky_Plugin=False, Full_Response=False, Host="", Data={}, **kwargs)**
+**Request_Handler(URL, Method="GET", User_Agent=True, Application_JSON_CT=False, Accept_XML=False, Accept_Language_EN_US=False, Filter=False, Risky_Plugin=False, Full_Response=False, Host="", Data={}, \*\*kwargs)**
 This function removes the need for plugins and libraries to each import and manage the requests module. Additionally, this help with standardisation as the class has defaults that reflect Scrummage standards.
 - URL: This is a string with the URL to send the request to.
 - Method: Default Method is GET, but also supports POST. (Other methods can be added as required, with verification of the Scrummage team)
