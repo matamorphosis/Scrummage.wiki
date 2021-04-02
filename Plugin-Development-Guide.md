@@ -94,7 +94,51 @@ Once initialised, the Output(self, Complete_File_List, Link, DB_Title, Directory
 
 ***
 ### Common.py
+**Set_Configuration_File()**
+This function, returns the absolute path of the config.json file, used to access API secrets, as well as other configuration information.
 
+**Date(Additional_Last_Days=0, Date_Only=False, Elastic=False, Full_Timestamp=False)**
+By default this function returns the current date and time in the format (YYYY-MM-DD H:M:S), which is used mostly for logging.
+- Additional_Last_Days: Used to return a list of Dates, starting from the current date and working back the amount of dates specified in this parameter. For example, if it is set to 5, the function would return the dates of the last 5 days. This is mainly used by the Dashboard to get records from the last 5 days to show successful and unsuccessful logins. So not very relevant to plugin development.
+- Date_Only: As the name suggests only returns the date and not the time.
+- Elastic: Returns the timestamp in the format for the Elasticsearch output option.
+- Full_Timestamp: Returns the raw, unformatted, current timestamp.
+
+**[CLASS] JSON_Handler()**
+This class removes the need for plugins and libraries to each import and manage the json module. Additionally, this help with standardisation as the class has defaults that reflect Scrummage standards.
+- [Inner Function] __init__(raw_data): The initialisation function sets the input value as the objects core value.
+- [Inner Function] Is_JSON(): Returns true if the core value is valid JSON.
+- [Inner Function] To_JSON_Load(): Loads JSON to a Python Dict using the .load method.
+- [Inner Function] To_JSON_Loads(): Loads JSON to a Python Dict using the .loads method.
+- [Inner Function] Dump_JSON(Indentation=2, Sort=True): Uses the .dumps method used for outputting data in a JSON format. By default it beautifies the JSON with an indentation of two, and sorts keys in alphabetical and numerical order. (Indentation set to 0, will result in no indentation at all)
+
+**Request_Handler(URL, Method="GET", User_Agent=True, Application_JSON_CT=False, Accept_XML=False, Accept_Language_EN_US=False, Filter=False, Risky_Plugin=False, Full_Response=False, Host="", Data={}, **kwargs)**
+This function removes the need for plugins and libraries to each import and manage the requests module. Additionally, this help with standardisation as the class has defaults that reflect Scrummage standards.
+- URL: This is a string with the URL to send the request to.
+- Method: Default Method is GET, but also supports POST. (Other methods can be added as required, with verification of the Scrummage team)
+- User_Agent: Default is True, which means Scrummage sets the User_Agent header to the latest Firefox User_Agent, this helps make the requests appear to be normal.
+- Application_JSON_CT: When True, sets a Content-Type header with a value of "application/json"
+- Accept_XML: When True, sets an Accept header with a value of "ext/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+- Accept_Language_EN_US: When True, sets and Accept-Language header with a value of "en-US,en;q=0.5"
+- Filter: When True, and must be used in conjunction with a valid value provided to the Host parameter, this calls the response filter function mentioned below.
+- Host: Only set this when using the Filter parameter.
+- Risky_Plugin: When True, this indicates that data returned in the response can contain malicious JavaScript code. Also to only be used in conjunction when the Filter parameter is set to True.
+- Full_Response: When True returns the full response, as by default this function normally only returns the response data.
+- Data: Optional field, to provide data to the HTTP request.
+- \*\*kwargs: Only supports two options:
+    - One is called Optional_Headers, which allows the user to set custom headers. If the headers conflict with defaults, the custom headers will override the defaults.
+    - The other is called Scrape_Regex_URL, which is used to Scrape URLs from the response data and returns them.
+
+**Response_Filter(Response, Host, Risky_Plugin=False)**
+This function goes through the Response data and converts any relative links to absolute links using the Host parameter's value. If Risky_Plugin is set to True, depending on the security settings you have configured in config.json for web scraping \([refer to the guide here](https://github.com/matamorphosis/Scrummage/wiki/Levels-of-Security)\), this may prevent the function from doing this, incase the data can be potentially malicious.
+
+**Load_Web_Scrape_Risk_Configuration()**
+This function loads web scraping configuration settings used by the Response_Filter() function above.
+
+**Regex_Handler(Query, Type="", Custom_Regex="", Findall=False, Get_URL_Components=False)**
+This function performs regular expressions against a given Query. Type can be used to select a pre-defined regex pattern. Otherwise Custom_Regex can be used to supply your own. Findall, when set to True, returns a list of matches, vs the default search, that finds the first match. Get_URL_Components can only be used when Type is used and set to "URL". This breaks any discovered URLs into three components (Prefix, Body, and Extension) which can be used to extract domains from URLs, and much more.
+
+***
 ## Breakdown of a Standard Plugin
 
 Almost all plugins follow a standard procedure which performs the following:
