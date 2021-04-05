@@ -13,8 +13,8 @@ Both General.py and Common.py are a collection of classes and functions for broa
 **[CLASS] Screenshot()**  
 This class is only called by the General.py Output class and the main Scrummage.py file, so it will not be covered in this document as it doesn't impact plugin development.  
   
-**Get_Limit(kwargs)**  
-This function receives the kwargs argument fed into the plugin, which is mainly used to parse the limit for a created task. This function checks if a limit has been provided and is in the correct format. If any of these conditions is not met, it reverts to default limit of 10, and returns that value. Otherwise, it returns the limit in the filtered format, required by the plugin.  
+**Get_Limit(Limit)**  
+This function receives the Limit argument fed into the plugin. This function checks if a limit has been provided and is in the correct format. If any of these conditions is not met, it uses the default limit of 10, and returns that value. Otherwise, it returns the limit in the filtered format, required by the plugin.  
   
 **Logging(Directory, Plugin_Name)**  
 Unfortunately, logging has to be done in the plugin file itself, otherwise, the log file would reflect actions in the General.py library. This function receives a given directory, and the plugin's name. It uses this to construct the name of a log file in a location specific to the plugin. This file name is returned and used as the location to log events from the plugin.  
@@ -85,12 +85,12 @@ Finding_Types = ["Darkweb Link", "Company Details", "Blockchain - Address", "Blo
                          "Economic Details", "Virus", "Virus Report", "Web Application Architecture", "IP Address Information"]
 ```
 If you require this list to be extended a separate request would need to be made to the Scrummage team, otherwise altering this can cause issues for the Scrummage Dashboard.  
-Once initialised, the Output(self, Complete_File_List, Link, DB_Title, Directory_Plugin_Name, **kwargs) function can be called.
+Once initialised, the Output(self, Complete_File_List, Link, DB_Title, Directory_Plugin_Name, Dump_Types=[]) function can be called.
 - Complete_File_List: A list of the location of all output files. So the value will mostly look like [Main_File, Output_File], with as many output file names as you like. (The actual file data is not stored in the database).
 - Link: The link for the individual result
 - DB_Title: Don't be thrown off by the DB part of the name, this is just the Title of your result.
 - Directory_Plugin_Name: Just the Plugin Name, or Concat_Plugin_Name is there are both.
-- \*\*kwargs: This option allows for any other arguments to be parsed. The only one that is accepted is Dump_Types, if your plugin uses the Data_Type_Discovery() function, listed above.
+- Dump_Types: This option is only used if your plugin uses the Data_Type_Discovery() function, listed above.
 
 ***
 ### Common.py
@@ -112,7 +112,7 @@ This class removes the need for plugins and libraries to each import and manage 
 - [Inner Function] To_JSON_Loads(): Loads JSON to a Python Dict using the .loads method.
 - [Inner Function] Dump_JSON(Indentation=2, Sort=True): Uses the .dumps method used for outputting data in a JSON format. By default it beautifies the JSON with an indentation of two, and sorts keys in alphabetical and numerical order. (Indentation set to 0, will result in no indentation at all)
 
-**Request_Handler(URL, Method="GET", User_Agent=True, Application_JSON_CT=False, Accept_XML=False, Accept_Language_EN_US=False, Filter=False, Risky_Plugin=False, Full_Response=False, Host="", Data={}, \*\*kwargs)**
+**Request_Handler(URL, Method="GET", User_Agent=True, Application_JSON_CT=False, Accept_XML=False, Accept_Language_EN_US=False, Filter=False, Risky_Plugin=False, Full_Response=False, Host="", Data={}, Optional_Headers={}, Scrape_Regex_URL={})**
 This function removes the need for plugins and libraries to each import and manage the requests module. Additionally, this help with standardisation as the class has defaults that reflect Scrummage standards.
 - URL: This is a string with the URL to send the request to.
 - Method: Default Method is GET, but also supports POST. (Other methods can be added as required, with verification of the Scrummage team)
@@ -125,9 +125,8 @@ This function removes the need for plugins and libraries to each import and mana
 - Risky_Plugin: When True, this indicates that data returned in the response can contain malicious JavaScript code. Also to only be used in conjunction when the Filter parameter is set to True.
 - Full_Response: When True returns the full response, as by default this function normally only returns the response data.
 - Data: Optional field, to provide data to the HTTP request.
-- \*\*kwargs: Only supports two options:
-    - One is called Optional_Headers, which allows the user to set custom headers. If the headers conflict with defaults, the custom headers will override the defaults.
-    - The other is called Scrape_Regex_URL, which is used to Scrape URLs from the response data and returns them.
+- Optional_Headers: Allows the user to set custom headers. If the headers conflict with defaults, the custom headers will override the defaults.
+- Scrape_Regex_URL: Used to Scrape URLs from the response data and returns them.
 
 **Response_Filter(Response, Host, Risky_Plugin=False)**
 This function goes through the Response data and converts any relative links to absolute links using the Host parameter's value. If Risky_Plugin is set to True, depending on the security settings you have configured in config.json for web scraping \([refer to the guide here](https://github.com/matamorphosis/Scrummage/wiki/Levels-of-Security)\), this may prevent the function from doing this, incase the data can be potentially malicious.
@@ -141,58 +140,113 @@ This function performs regular expressions against a given Query. Type can be us
 ***
 ## Breakdown of a Standard Plugin
 
-Almost all plugins follow a standard procedure which performs the following:
-1. Set a few global variables including the name of the Plugin and the name of the file extension you want to export the results to. E.g. .html:
+All plugins start with a standardised base template, which only ever needs to be slightly customised. It is even not too common to need to extend the imported modules. This is only needed if you require a custom library for accessing your plugins API, or the API returns data in a weird format that can only be converted with the help of another module.
 ```
-Plugin_Name = "Rand_Plugin"
+import plugins.common.General as General, plugins.common.Common as Common, os, logging
+
 The_File_Extension = ".html"
+# If your main file and your output files use different file extensions, the above would end up looking something more like:
+# The_File_Extensions = {"Main": ".json", "Query": ".html"}
+Plugin_Name = "Fake_Search_Engine"
+# When your Plugin_Name is longer than one word and uses _ to separate the words, a second variable needs to be set.
+Concat_Plugin_Name = "fakesearchengine"
+Domain = "fakesearchengine.com"
+
+def Search(Query_List, Task_ID):
+    # If like most plugins, you will be returning more than one result related to the provided query you must add the argument Limit=10.
+    # Additionally, if your plugin has multiple tasks, such as the Instagram plugin having four separate tasks, you must add an argument for Type, and use conditional programming to behave according to the provided Type.
+
+    try:
+        # In the following code, the term Simplified_Plugin_Name is a placeholder for Concat_Plugin_Name if available, otherwise Plugin_Name.lower().
+        Data_to_Cache = []
+        Directory = General.Make_Directory(Simplified_Plugin_Name)
+        logger = logging.getLogger()
+        logger.setLevel(logging.INFO)
+        Log_File = General.Logging(Directory, Simplified_Plugin_Name)
+        handler = logging.FileHandler(os.path.join(Directory, Log_File), "w")
+        handler.setLevel(logging.DEBUG)
+        formatter = logging.Formatter("%(levelname)s - %(message)s")
+        handler.setFormatter(formatter)
+        logger.addHandler(handler)
+        Cached_Data_Object = General.Cache(Directory, Plugin_Name)
+        Cached_Data = Cached_Data_Object.Get_Cache()
+        Query_List = General.Convert_to_List(Query_List)
+        # The below line of code only needs to be added when using the Limit argument:
+        Limit = General.Get_Limit(Limit)
+
+        for Query in Query_List:
+            <CUSTOMISED_CODE_GOES_HERE>
+
+        Cached_Data_Object.Write_Cache(Data_to_Cache)
+
+    except Exception as e:
+        logging.warning(f"{Common.Date()} - {__name__.strip('plugins.')} - {str(e)}")
 ```
-2. Implement a Limit function which allows users to specify the number of results, this will be continued later on. This function is centralised in the General library. This step can be skipped if and only if you are sure that there will only be one result when the plugin is run for each query made. If this is the case you will also need to add the plugin name to the "Plugins_without_Limit" list towards the top of the main.py file.
+
+At this point, you are ready to begin the fun. Depending on if your plugin uses an API or not, you may be required to add a Load_Configuration option to import the details from the config.json file. This would look similar to the below example from the Twitter_Search plugin:
 ```
-Limit = General.Get_Limit(kwargs)
+def Load_Configuration():
+    logging.info(f"{Common.Date()} - {__name__.strip('plugins.')} - Loading configuration data.")
+
+    try:
+
+        with open(Common.Set_Configuration_File()) as JSON_File:  
+            JSON_Object = Common.JSON_Handler(JSON_File)
+            Configuration_Data = JSON_Object.To_JSON_Load()
+            Twitter_Details = Configuration_Data[Plugin_Name.lower()]
+            Consumer_Key = Twitter_Details['CONSUMER_KEY']
+            Consumer_Secret = Twitter_Details['CONSUMER_SECRET']
+            Access_Key = Twitter_Details['ACCESS_KEY']
+            Access_Secret = Twitter_Details['ACCESS_SECRET']
+
+            if Consumer_Key and Consumer_Secret and Access_Key and Access_Secret:
+                return [Consumer_Key, Consumer_Secret, Access_Key, Access_Secret]
+
+            else:
+                return None
+
+    except:
+        logging.warning(f"{Common.Date()} - {__name__.strip('plugins.')} - Failed to load Twitter details.")
 ```
-3. Recursively creates a directory structure to store results. Code example:
+
+After developing the plugin there will be additional steps required if this is the case. Please configure this function exactly the same as other plugins. This will be reviewed and corrected if submitted incorrectly. From here use the details, if required, to perform the necessary search against the desired target, and from the result obtain a unique URL for the result, even if it means you have to craft it from something else, as well as a unique identifier such as a title. If the request is made via POST, where the response is the stored result, it is acceptable to create a bogus URL to get around the unique link constraint; however, at the very least the bogus URL should contain the domain. Something such as: https://www.domain.com?UID. Please note this only occurs in rare circumstances.
+
+If a Limit has been implemented, unless your API allows you to set a limit field in the request to control the amount of results. Current_Step variables will need to be implemented to help count how many requests are being made; furthermore, a for loop should be used to iterate through results; furthermore, the for loop should verify whether the Current_Step is less than the Limit. If only one result is generated the for loop and limit parts can be omitted. Twitter_Search is an example where limit can be included, so the plugin permits the use of this in the line shown below
 ```
-Directory = General.Make_Directory(Plugin_Name.lower())
+[Line 38] Latest_Tweets = API.user_timeline(screen_name=Handle, count=Limit)
 ```
-4. Creates a log file and sets the logging level. Code example:  
+For other example the Current_Step iterator is used around the for loop controlling result output. For this take the following lines from Ahmia_Darkweb_Search as an example:
 ```
-logger = logging.getLogger()
-logger.setLevel(logging.INFO)
-Log_File = General.Logging(Directory, Plugin_Name.lower())
-handler = logging.FileHandler(os.path.join(Directory, Log_File), "w")
-handler.setLevel(logging.DEBUG)
-formatter = logging.Formatter("%(levelname)s - %(message)s")
-handler.setFormatter(formatter)
-logger.addHandler(handler)
+[Line 43] Current_Step = 0
+[Line 44] Output_Connections = General.Connections(Query, Tor_Plugin_Name, Domain, "Darkweb Link", Task_ID, Plugin_Name.lower())
+[Line 45]
+[Line 46] for URL in Tor_Scrape_URLs:
+[Line 47]
+[Line 48]     if URL not in Cached_Data and URL not in Data_to_Cache and Current_Step < int(Limit):
+[Line 49]         Title = f"Ahmia Tor | {URL}" 
+[Line 50]         Output_Connections.Output([Output_file], URL, Title, Plugin_Name.lower())
+[Line 51]         Data_to_Cache.append(URL)
+[Line 52]         Current_Step += 1
 ```
-5. Attempts to import cache from previous runs. Code example:
+
+9. Almost any result link should be requested and the response stored in an output file using the Common.Request_Handler function, unless you are sure the HTML is going to rendered perfectly, a filtered response should be requested for best reporting. This is also used as a verification. If we refer back to Twitter_Search again for the below example (Note if the website contains www., be sure to have https://www. before the Domain variable in the Host parameter.):
 ```
-Cached_Data = General.Get_Cache(Directory, Plugin_Name)
+[Line 69] Item_Responses = Common.Request_Handler(Link, Filter=True, Host=f"https://{Domain}")
+[Line 70] Item_Response = Item_Responses["Filtered"]
 ```
-6. Converts the imported Query string, set by the web application into a list, if the string contains commas it will split the string into multiple list items split by either a comma followed by a space ", " or just a comma ",".
+10. The response should be outputted to a local file to create a local copy of the link. This function will return the output file, which will be used later on. Unique_Result_Identifier can be any text that makes your result unique that is not a Link.
 ```
-Query_List = General.Convert_to_List(Query_List)
-```
-7. At this point, you are ready to begin the fun. Depending on if your plugin uses an API or not, you may be required to add a Load_Configuration option to import the details from the config.json file. Please refer to other plugins for example. After developing the plugin there will be additional steps required if this is the case. Please configure this function exactly the same as other plugins. This will be reviewed and corrected if submitted incorrectly. From here use the details, if required, to perform the necessary search against the desired target, and from the result obtain a unique URL for the result, even if it means you have to craft it from something else, as well as a unique identifier such as a title. If the request is made via POST, it is acceptable to create a bogus URL to get around the unique link constraint; however, at the very least the bogus URL should contain the domain. Something such as: https://www.domain.com?UID.  
-Please refer to other plugins regarding any confusion regarding the above.
-8. If a Limit has been implemented Current_Step variables will need to be implemented to help count how many requests are being made; furthermore, a for loop should be used to iterate through results; furthermore, the for loop should verify whether the Current_Step is less than the Limit. If only one result is generated the for loop and limit parts can be omitted.
-9. Each result link should be requested and the response stored in an output file using the requests library.
-```
-Response = requests.get(URL).text
-```
-10. The response should be outputted to a local file to create a local copy of the link. This function will return the output file, which will be used later on.
-```
-Output_file = General.Create_Query_Results_Output_File(Directory, Query, Plugin_Name, Response, ID, The_File_Extension)
+Output_file = General.Create_Query_Results_Output_File(Directory, Query, Plugin_Name, Filtered_Response, Unique_Result_Identifier, The_File_Extension)
 ```
 11. If the Output_file is set, then the "General.Connections" class should be initialised and called as per below:
 ```
-Output_Connections = General.Connections(Query, Plugin_Name, "domain.com", "Exploit Kind", Task_ID, Plugin_Name.lower())
-Output_Connections.Output([Main_File, Output_file], URL, Title, Plugin_Name.lower())
+Output_Connections = General.Connections(Query, Plugin_Name, Domain, "Exploit Kind", Task_ID, Plugin_Name)
+Output_Connections.Output([Main_File, Output_file], URL, Title, Simplified_Plugin_Name)
 ```
 Please use one of the exploit kinds from the approved list, that can be viewed in main.py.
 12. Finally, if the Limit is implemented increase Current_Step by 1, also append the link to the Data_to_Cache list regardless of the limit.
 ```
 Data_to_Cache.append(URL)
+# If using the Current_Step iterator:
 Current_Step += 1
 ```
