@@ -19,7 +19,7 @@ user@linux:~$ cd Scrummage/installation
 DATABASE="scrummage"  
 USER="scrummage"  
 ```
-Furthermore, by default, an environment variable called "FLASK_ENV" is set to "development" as this variable is used by the web application to understand which environment it is running in. If the server is production change this variable to "production". To do this change the below line in the "install.sh" script:  
+Furthermore, by default, an environment variable called "FLASK_ENV" is set to "development" as this variable is used by the web application to understand which environment it is running in. If the server is production change this variable's value to "production". To do this change the below line in the "install.sh" script:  
 ```console
 FLASK_ENVIRONMENT="development"
 ```
@@ -32,16 +32,8 @@ user@linux:/<PATH-TO-SCRUMMAGE>/installation$ sudo bash install.sh
 ```console
 user@linux:/<PATH-TO-SCRUMMAGE>/installation$ python3 Create_User.py --username/-u Username --password/-p Password --admin/-a [True | False] --blocked/-b [True | False]
 ```
-5. Next, you will either need to provide certificates **or** generate a self-signed certificate to use. In either case, you will need to create a directory called "certs" in the root Scrummage directory:
-```console
-user@linux:/<PATH-TO-SCRUMMAGE>/installation$ cd ../
-user@linux:/<PATH-TO-SCRUMMAGE>$ mkdir certs && cd certs
-```
-6. After which, you will then need to either provide a .key and .crt file to that directory **or** create the certificates with the command below:
-```console
-user@linux:/<PATH-TO-SCRUMMAGE>/certs$ openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout privateKey.key -out certificate.crt
-```
-7. Next, navigate to "/lib/plugins/common/config", and verify the web application details are correct under "web-app". Ensure the certificates are set correctly. Using the path "../certs/*FILE*":
+5. If you have your own certificates that you would like to use over the default self-signed certificate, please move the .crt and .key pair to the <PATH-TO-SCRUMMAGE>/certs directory
+6. Next, navigate to "/lib/plugins/common/config", and verify the web application details are correct under "web-app". Ensure the certificates are set correctly. Using the path "../certs/*FILE*":
 *Please replace [vim/nano/gedit/leafpad] with your text editor of choice.*
 ```
 user@linux:/<PATH-TO-SCRUMMAGE>/lib/plugins/common/config$ [vim/emacs/nano/gedit/leafpad] config.json
@@ -59,15 +51,16 @@ user@linux:/<PATH-TO-SCRUMMAGE>/lib/plugins/common/config$ [vim/emacs/nano/gedit
     "api-period-in-seconds": 60
 },
 ```
-8. Next, ensure the path of both Google Chrome and Chromedriver are valid, without these installed, and listed in the config.json file, screenshot functionality won't work. Please also ensure the version of your Chromedriver is in line with your current version of Google Chrome. Requesting a screenshot will tell you if they aren't compatible.
+7. Next, ensure the path of both Google Chrome and Chromedriver are valid, without these installed and listed in the config.json file, screenshot functionality won't work. Please also ensure the version of your Chromedriver is in line with your current version of Google Chrome.
 ```
 "google-chrome": {
     "application-path": "/usr/bin/google-chrome",
     "chromedriver-path": "/usr/bin/chromedriver"
 },
 ```
+If you are facing ongoing issues with the screenshot functionality, please refer to the "Screenshot Troubleshooting" wiki page [here](https://github.com/matamorphosis/Scrummage/wiki/Screenshot-Troubleshooting) for troubleshooting steps, including a new automated troubleshooting tool.
 
-9. Lastly, navigate to the parent directory and then to the bin directory and start the server. You should be able to access it on https://[HOST]:[PORT], [HOST] and [PORT] should match the JSON attributes above.
+8. Lastly, navigate to the parent directory and then to the bin directory and start the server. You should be able to access it on https://[HOST]:[PORT], [HOST] and [PORT] should match the JSON attributes above.
 ```console
 user@linux:~$ cd /<PATH-TO-SCRUMMAGE>/lib
 user@linux:/<PATH-TO-SCRUMMAGE>/lib$ python3 Scrummage.py
@@ -81,3 +74,6 @@ Refer to the Wiki Page https://github.com/matamorphosis/Scrummage/wiki/Output-Op
 
 # Setting up Your First Task
 Refer to the Wiki Page https://github.com/matamorphosis/Scrummage/wiki/Getting-Started-after-Installation
+
+# Building Your First Custom Task (Developers Only)
+Refer to the Wiki Page https://github.com/matamorphosis/Scrummage/wiki/Plugin-Development-Guide
