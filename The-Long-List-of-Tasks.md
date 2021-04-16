@@ -200,6 +200,26 @@ This task requires an API key and works by performing an API search against the 
 
 ***
 
+**Email Reputation Search**
+This task requires and API key and works by performing an API search against the emailrep.io web application. Emailrep is a website used to advise whether an email address has been recorded as malicious. Registration is free and relatively easy. Once you have obtained the API key, add the relevant details to the config.json file, under "emailrep":
+
+    "emailrep": {
+        "api-key": "KEY GOES HERE"
+    },
+
+*Test query: <YOUR OWN EMAIL>*
+
+*API Registration and Information: https://emailrep.io/free*
+
+***
+
+**Email Verification Search**
+This task doesn't require an API key, and works by checking a queried email address against the verify-email.org, which verifies is an email is valid or not by connecting to the mail server.
+
+*Test query: <YOUR OWN EMAIL>*
+
+***
+
 **Flickr Search**
 This task requires an API key and works by performing an API search against the flickr.com website. Flickr is a website used by photographers to share photos. Registration for this API is free and easy. After obtaining the API key and secret, and the details to the relevant fields in the config.json file, under "flickr":
 
@@ -285,6 +305,15 @@ This task requires an API key and works by performing an API search against the 
 
 ***
 
+**IP Stack Search**  
+This task requires an API key and works by performing an API search against the ipstack.com website. IP Stack shows details related to a given IP, mainly location related. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under "ipstack":
+
+    "ipstack": {
+        "api_key": "KEY GOES HERE"
+    },
+
+***
+
 **Instagram Search**  
 This task requires no API keys and works by performing a search against the instagram.com site. There are 4 kinds of search options represented by four options in the web application:
 * User Search – Use this to search for an Instagram user.
@@ -295,12 +324,19 @@ This task requires no API keys and works by performing a search against the inst
 
 ***
 
-**IP Stack Search**  
-This task requires an API key and works by performing an API search against the ipstack.com website. IP Stack shows details related to a given IP, mainly location related. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under "ipstack":
+**IntelligenceX Search**
+This task requires an API key and works by performing an API search against the intelx.io site. IntelligenceX is an amazing data source for data leakage, it has documents such as pastes and code snippets. API registration is free but the free key has restricted access to the specific documents. However, this plugin will work no matter what your kind of key you have. After obtaining the API key, please add it to the config.json file, under "intelligencex":
 
     "ipstack": {
         "api_key": "KEY GOES HERE"
     },
+
+*Test query: <YOUR EMAIL ADDRESS / DOMAIN NAME>*
+
+***
+
+**Kik Search**
+Kik is an instant messaging app, but allows you to verify users online. This plugins doesn't require an API key and verifies users against the kik.me website. Please note that if you are searching for usernames in the Username Search plugin, that plugin will find Kik users as part of its search, so if you receive a log error about duplicate keys, that is because the result links have to be unique in the Scrummage database.
 
 ***
 
@@ -322,6 +358,34 @@ This task requires an API key and works by performing an API search against the 
 *Test query: test*
 
 *API Registration and Information: https://developers.naver.com/docs/common/openapiguide/*
+
+***
+
+**OK Search**
+This task requires an API key and works by performing a search against the ok.ru site. OK (or Odnoklassniki (Одноклассники in Russian)) is a Russian social media platform. This task provides the ability to search for users and groups based on their IDs. This plugin is fairly beta due to its usefulness, and in addition API registration is not the easiest. Once you have created an application and obtained your OAuth information, you need to request the "VALUABLE_ACCESS" scope, by sending an email to api-support@odnoklassniki.ru (How Pre-historic!). Once you have this you can obtain a valid access_token which can be used to run the plugin (You can still obtain one without this scope, but it won't work). Once you have a valid access_token, add it to the config.json file, along with your client details, under "ok".
+
+    "ok": {
+        "application_id": "",
+        "application_key": "",
+        "application_secret": "",
+        "access_token": "",
+        "session_secret": ""
+    },
+
+*Test User query: 580348713132*
+*Test Group query: 54234414579949*
+
+***
+
+**Phone Search**
+This task doesn't require an API but does have a daily limit of requests. Unfortunately, there isn't an easy way to get around this without logging in and establishing a session. This may call for future development later. This task has 5 search types.
+* Cell Phone Number Search (Test: <YOUR CELL PHONE NUMBER>)
+* SIM Search
+* IMEI Search
+* IMSI Search
+* ISPC Search
+
+(Refer to the website for other test searches)
 
 ***
 
@@ -398,6 +462,18 @@ This task requires no API keys; however, it does work by performing an API searc
 
 ***
 
+**Tumblr Search**
+This task requires an API key, and works by performing an API call to the Tumblr API to search for Tumblr pages. After obtaining the API key and other details, please add it to the config.json file, under "tumblr":
+
+    "tumblr": {
+        "consumer_key": "KEY GOES HERE",
+        "consumer_secret": "SECRET GOES HERE",
+        "oauth_token": "TOKEN GOES HERE",
+        "oauth_secret": "SECRET GOES HERE"
+    },
+
+***
+
 **Twitter Search**  
 This task requires an API key and works by performing an API search against the twitter.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under "twitter":
 
@@ -428,6 +504,21 @@ This task doesn't require any API keys and works by performing a search against 
 This task doesn't require any API keys and works by performing an API search against a publicly available car insurance site to obtain the details of the vehicle that matches the query provided which should be a valid registration plate number. The API requires a state to be provided; however, this plugin iterates through all 8 Australian States and Territories to avoid having to specify a state each search.
 
 *Test query: [any Australian license plate]*
+
+***
+
+**Virus Total Search**
+This task requires an API key and works by performing an API search against virustotal.com. Registration is free and easy. There are 4 kinds of searches provided by this task:
+* Domain Search
+* URL Search
+* IP Address Search
+* File Hash Search  
+
+After obtaining the API key and other details, please add it to the config.json file, under "virustotal":
+
+    "virustotal": {
+        "api-key": "",
+    },
 
 ***
 
