@@ -333,9 +333,9 @@ This task requires an API key and works by performing an API search against the 
         "api_key": "KEY GOES HERE"
     },
 
-*Test query: <YOUR EMAIL ADDRESS / DOMAIN NAME>*
-*API Registration: https://intelx.io/account?tab=developer*
-*API Info: https://github.com/IntelligenceX/SDK/blob/master/Intelligence%20X%20API.pdf*
+*Test query: <YOUR EMAIL ADDRESS / DOMAIN NAME>*  
+*API Registration: https://intelx.io/account?tab=developer*  
+*API Info: https://github.com/IntelligenceX/SDK/blob/master/Intelligence%20X%20API.pdf*  
 
 ***
 
