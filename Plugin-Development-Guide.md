@@ -114,7 +114,7 @@ This class removes the need for plugins and libraries to each import and manage 
 - [Inner Function] To_JSON_Loads(): Loads JSON to a Python Dict using the .loads method.
 - [Inner Function] Dump_JSON(Indentation=2, Sort=True): Uses the .dumps method used for outputting data in a JSON format. By default it beautifies the JSON with an indentation of two, and sorts keys in alphabetical and numerical order. (Indentation set to 0, will result in no indentation at all)
 
-**Request_Handler(URL, Method="GET", User_Agent=True, Application_JSON_CT=False, Accept_XML=False, Accept_Language_EN_US=False, Filter=False, Risky_Plugin=False, Full_Response=False, Host="", Data={}, Optional_Headers={}, Scrape_Regex_URL={})**
+**Request_Handler(URL, Method="GET", User_Agent=True, Application_JSON_CT=False, Accept_XML=False, Accept_Language_EN_US=False, Filter=False, Risky_Plugin=False, Full_Response=False, Host="", Data={}, Params={}, Optional_Headers={}, Scrape_Regex_URL={}, Proxies={})**
 This function removes the need for plugins and libraries to each import and manage the requests module. Additionally, this help with standardisation as the class has defaults that reflect Scrummage standards.
 - URL: This is a string with the URL to send the request to.
 - Method: Default Method is GET, but also supports POST. (Other methods can be added as required, with verification of the Scrummage team)
@@ -127,8 +127,18 @@ This function removes the need for plugins and libraries to each import and mana
 - Risky_Plugin: When True, this indicates that data returned in the response can contain malicious JavaScript code. Also to only be used in conjunction when the Filter parameter is set to True.
 - Full_Response: When True returns the full response, as by default this function normally only returns the response data.
 - Data: Optional field, to provide data to the HTTP request.
+- Params: Can be use to supply HTTP parameters.
+- JSON_Data: Can be used to supply a JSON data payload.
 - Optional_Headers: Allows the user to set custom headers. If the headers conflict with defaults, the custom headers will override the defaults.
 - Scrape_Regex_URL: Used to Scrape URLs from the response data and returns them.
+- Proxies: Can be used to provide a proxy server.
+
+**[CLASS] Configuration**
+- [Inner Function] __init__(Input=False, Output=False, Core=False): Specifies type of configuration to load
+- [Inner Function] Load_Keys(): Loads the keys for the specified configuration.
+- [Inner Function] Load_Values(Object=""): Loads the values for the specified configuration for an object within that configuration.
+- [Inner Function] Set_Field(Object="", Config={}): THERE IS NO NEED TO USE THIS FUNCTION AS A PLUGIN DEVELOPER, using it incorrectly can cause undoable damage to the configuration file.
+- [Inner Function] Load_Configuration(Location=False, Postgres_Database=False, Object="", Details_to_Load=[]): Can be used to load configuration from a plugin. Typically it would be used like Load_Configuration(Object="device", Details_to_Load=["api_key", "api_secret"]). Note the values in the list are in the order they are listed in the config.json file.
 
 **Response_Filter(Response, Host, Risky_Plugin=False)**
 This function goes through the Response data and converts any relative links to absolute links using the Host parameter's value. If Risky_Plugin is set to True, depending on the security settings you have configured in config.json for web scraping \([refer to the guide here](https://github.com/matamorphosis/Scrummage/wiki/Levels-of-Security)\), this may prevent the function from doing this, incase the data can be potentially malicious.
