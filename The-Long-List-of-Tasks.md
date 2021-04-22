@@ -10,6 +10,8 @@ Tasks are provided to allow users to search various corners of the web for a giv
 Multiple queries can be provided when creating a task, simply use a comma to separate the values.
 Any files, such as the config.json file referred to in this document, that need to be edited, can be found in the "lib/plugins/common/config" directory within the root Scrummage directory.
 
+**NOTE:** The references to config.json is now optional, admin users can configure all tasks via the "Edit Inputs" function on the Settings page.
+
 **GENERAL:**  
 Some of the plugins use location to assist in providing more relevant results, please ensure you set this in the config.json file, under "general":
 
