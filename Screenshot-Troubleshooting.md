@@ -4,16 +4,17 @@ There are two main reasons why the screenshot functionality can fail to work.
 
 1. An issue with Google Chrome/Chrome Driver:  
   a. Google Chrome is not installed.  
-  b. The ChromeDriver does not exist
+  b. The ChromeDriver does not exist.  
   c. The ChromeDriver does not match the version of Google Chrome installed. In this event running Scrummage.py (Version 2.7 and later) will tell you immediately:  
 ```Please run the "Fix_ChromeDriver.sh\ script in the installation directory to upgrade the Google Chrome Driver to be in-line with the current version of Google Chrome on this operating system, or replace it manually with the latest version from http://chromedriver.chromium.org/downloads that matches the version of Chrome installed on your system. The Chrome driver is located at /usr/bin/chromedriver. Screenshot functionality has been disabled in the meantime until this issue is resolved.```  
   d. The ChromeDriver and Google Chrome paths are not referenced correctly in the config.json file. Again by running Scrummage.py this will be indicated immediately:  
 ```
 One or more of the values provided to the google chrome configuration in the config.json file do not reflect real files. Screenshot functionality has been disabled in the meantime. To correct this please accurately fill out the following section in the config.json file (Example values included, please ensure these reflect real files on your system)
-
-"google-chrome": {
-    "application-path": "/usr/bin/google-chrome",
-    "chromedriver-path": "/usr/bin/chromedriver"
+```
+```
+"google_chrome": {
+    "application_path": "/usr/bin/google-chrome",
+    "chromedriver_path": "/usr/bin/chromedriver"
 },
 ```
 
@@ -36,9 +37,9 @@ One or more of the values provided to the google chrome configuration in the con
 &nbsp;&nbsp;&nbsp;&nbsp;1.2.3. Next in the terminal, move the extracted file to the /usr/bin directory `user@linux:/path/to/zip/file$ sudo mv ./chromedriver /usr/bin/chromedriver`  
 1.3 Lastly, ensure the parameters under "google-chrome" are set properly in the config.json file  
 ```
-"google-chrome": {
-    "application-path": "/usr/bin/google-chrome",
-    "chromedriver-path": "/usr/bin/chromedriver"
+"google_chrome": {
+    "application_path": "/usr/bin/google-chrome",
+    "chromedriver_path": "/usr/bin/chromedriver"
 },  
 ```
 
