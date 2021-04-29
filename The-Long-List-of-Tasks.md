@@ -21,11 +21,11 @@ Any files, such as the config.json file referred to in this document, that need 
 
 **GENERAL:**  
 Some of the plugins use location to assist in providing more relevant results, please ensure you set this in the config.json file, under "general":
-
-    "general": {
-          "location": "au"
-    },
-
+```json
+"general": {
+  "location": "au"
+}
+```
 
 ***
   
@@ -60,13 +60,11 @@ In total there are 10 options:
 
 Searching for Business Numbers will almost always provide details of a single result if the business number is valid. Searching for Business Names, or components of business names can potentially provide details of multiple businesses based on what is returned.
 
-~~~~
-"ukbusiness": [
-    {
-        "api_key": "KEY GOES HERE"
-    }
-],
-~~~~
+```json
+"ukbusiness": {
+  "api_key": "KEY GOES HERE"
+}
+```
 
 The format of the api_key field is the unencoded api_key followed by a colon (:). The plugin will take care of the rest
 
@@ -103,10 +101,11 @@ This task doesn't require an API and works by performing a search against builtw
 
 **Certificate Transparency - SSLMate**  
 This task doesn’t require an API key and works by performing a search against the sslmate.com website. Please configure whether or not to search for subdomains in the config.json file under "sslmate":
-
-    "sslmate": {
-          "search_subdomain": false
-    },
+```json
+"sslmate": {
+  "search_subdomain": false
+}
+```
 
 *Test query: google.com*
 
@@ -121,10 +120,11 @@ This task doesn’t require an API key and works by performing a search against 
 
 **Craigslist Search**  
 This task doesn’t require an API key and works by performing a search against the craigslist website. However, because Craigslist works based on a city location this will need to be prespecified in the configuration file.
-
-    "craigslist": {
-          "city": "Sydney"
-    },
+```json
+"craigslist": {
+  "city": "Sydney"
+}
+```
 
 *Test query: love*
 
@@ -198,10 +198,11 @@ This task requires no API keys and works by performing a search against the publ
 
 **Ebay Search**  
 This task requires an API key and works by performing an API search against the ebay.com website. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under "ebay". This task can be used to search for any item sold on Ebay:
-
-    "ebay": {
-          "access_key": "KEY GOES HERE"
-    },
+```json
+"ebay": {
+  "access_key": "KEY GOES HERE"
+}
+```
 
 *Test query: computer*
 
@@ -211,10 +212,11 @@ This task requires an API key and works by performing an API search against the 
 
 **Email Reputation Search**
 This task requires and API key and works by performing an API search against the emailrep.io web application. Emailrep is a website used to advise whether an email address has been recorded as malicious. Registration is free and relatively easy. Once you have obtained the API key, add the relevant details to the config.json file, under "emailrep":
-
-    "emailrep": {
-        "api-key": "KEY GOES HERE"
-    },
+```json
+"emailrep": {
+  "api_key": "KEY GOES HERE"
+}
+```
 
 *Test query: <YOUR OWN EMAIL>*
 
@@ -231,11 +233,12 @@ This task doesn't require an API key, and works by checking a queried email addr
 
 **Flickr Search**
 This task requires an API key and works by performing an API search against the flickr.com website. Flickr is a website used by photographers to share photos. Registration for this API is free and easy. After obtaining the API key and secret, and the details to the relevant fields in the config.json file, under "flickr":
-
-    "flickr": {
-        "api_key": "KEY GOES HERE",
-        "api_secret": "SECRET GOES HERE"
-    },
+```json
+"flickr": {
+  "api_key": "KEY GOES HERE",
+  "api_secret": "SECRET GOES HERE"
+}
+```
 
 Queries can either be a Flickr username or a user's email address and if the search is successful, it will return any found profile(s).  
 
@@ -254,13 +257,14 @@ This task requires no API keys and works by querying the play.google.com site. G
 
 **Google Search**  
 This task requires an API key and works by performing an API search against the google.com website. Registration is free and easy. After obtaining the API key and Custom Search Engine (CSE) details, please add it to the config.json file, under "google":
-
-    "google": {
-          "cx": "CX GOES HERE",
-          "application_name": "APP NAME GOES HERE",
-          "application_version": "APP VERSION GOES HERE",
-          "developer_key": "DEV KEY GOES HERE"
-    },
+```json
+"google": {
+  "cx": "CX GOES HERE",
+  "application_name": "APP NAME GOES HERE",
+  "application_version": "APP VERSION GOES HERE",
+  "developer_key": "DEV KEY GOES HERE"
+}
+```
 
 *Test query: chrome*
 
@@ -270,10 +274,11 @@ This task requires an API key and works by performing an API search against the 
 
 **Greynoise IP Search**
 This task performs an API query against the greynoise website to determine whether or not IP addresses are malicious or benign. There is currently a community API which doesn't require any authentication whatsoever; however, if you have an API key you would like to use add it to the config.json file, in the section under "greynoisesearch"
-
-    "greynoise": {
-          "api_key": "API KEY GOES HERE"
-    },
+```json
+"greynoise": {
+  "api_key": "API KEY GOES HERE"
+}
+```
 
 *Test query: 8.8.8.8"
 
@@ -294,10 +299,11 @@ There are 4 kinds of search options represented by four options in the web appli
 *Test query: password*
 
 Please configure the API key in the config.json file, under "haveibeenpwned".
-
-    "haveibeenpwned": {
-        "api_key": "KEY GOES HERE"
-    },
+```json
+"haveibeenpwned": {
+  "api_key": "KEY GOES HERE"
+}
+```
 
 *API Registration and Information: https://haveibeenpwned.com/API/Key*
 
@@ -305,10 +311,11 @@ Please configure the API key in the config.json file, under "haveibeenpwned".
 
 **Hunter Search**  
 This task requires an API key and works by performing an API search against the hunter.io website. Hunter allows you to find email addresses related to a provided domain. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under "hunter":
-
-    "hunter": {
-        "api_key": "KEY GOES HERE"
-    },
+```json
+"hunter": {
+  "api_key": "KEY GOES HERE"
+}
+```
 
 *API Registration and Information: https://hunter.io/api*
 
@@ -316,10 +323,11 @@ This task requires an API key and works by performing an API search against the 
 
 **IP Stack Search**  
 This task requires an API key and works by performing an API search against the ipstack.com website. IP Stack shows details related to a given IP, mainly location related. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under "ipstack":
-
-    "ipstack": {
-        "api_key": "KEY GOES HERE"
-    },
+```json
+"ipstack": {
+  "api_key": "KEY GOES HERE"
+}
+```
 
 ***
 
@@ -335,10 +343,11 @@ This task requires no API keys and works by performing a search against the inst
 
 **IntelligenceX Search**
 This task requires an API key and works by performing an API search against the intelx.io site. IntelligenceX is an amazing data source for data leakage, it has documents such as pastes and code snippets. API registration is free but the free key has restricted access to the specific documents. However, this plugin will work no matter what your kind of key you have. After obtaining the API key, please add it to the config.json file, under "intelligencex":
-
-    "ipstack": {
-        "api_key": "KEY GOES HERE"
-    },
+```json
+"intelligencex": {
+  "api_key": "KEY GOES HERE"
+}
+```
 
 *Test query: <YOUR EMAIL ADDRESS / DOMAIN NAME>*  
 *API Registration: https://intelx.io/account?tab=developer*  
@@ -360,11 +369,12 @@ Library Genesis is a website where people can download textbooks and other publi
 
 **Naver Search**
 This task requires an API key and works by performing an API search against the Korean search engine naver.com. Registration is free, but if you don't speak Korean, install the google translate extension to help. After obtaining the API key and other details, please add it to the config.json file, under "naver":
-
-    "naver": {
-        "client_id": "",
-        "client_secret": ""
-    },
+```json
+"naver": {
+  "client_id": "",
+  "client_secret": ""
+}
+```
 
 *Test query: test*
 
@@ -374,14 +384,15 @@ This task requires an API key and works by performing an API search against the 
 
 **OK Search**
 This task requires an API key and works by performing a search against the ok.ru site. OK (or Odnoklassniki (Одноклассники in Russian)) is a Russian social media platform. This task provides the ability to search for users and groups based on their IDs. This plugin is fairly beta due to its usefulness, and in addition API registration is not the easiest. Once you have created an application and obtained your OAuth information, you need to request the "VALUABLE_ACCESS" scope, by sending an email to api-support@odnoklassniki.ru (How Pre-historic!). Once you have this you can obtain a valid access_token which can be used to run the plugin (You can still obtain one without this scope, but it won't work). Once you have a valid access_token, add it to the config.json file, along with your client details, under "ok".
-
-    "ok": {
-        "application_id": "",
-        "application_key": "",
-        "application_secret": "",
-        "access_token": "",
-        "session_secret": ""
-    },
+```json
+"ok": {
+  "application_id": "",
+  "application_key": "",
+  "application_secret": "",
+  "access_token": "",
+  "session_secret": ""
+}
+```
 
 *Test User query: 580348713132*
 *Test Group query: 54234414579949*
@@ -410,11 +421,11 @@ This task requires an API key and works by performing a search against the pinte
 ***
 
 After obtaining the API details and OAuth token, please add the appropriate details to the config.json file, under "pinterest":
-  
-    "pinterest": {
-          "oauth_token": "OAUTH TOKEN GOES HERE"
-    },
-
+```json
+"pinterest": {
+  "oauth_token": "OAUTH TOKEN GOES HERE"
+}
+```
 
 *API Registration and Information: https://developers.pinterest.com/docs/api/overview/?*
 
@@ -429,15 +440,16 @@ This task requires no API keys, and works by performing a search against the phi
 
 **Reddit Search**  
 This task requires an API key and works by performing an API search against the reddit.com website. Reddit is an online forum for a huge plethora of things. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under "reddit":
-  
-    "reddit": {
-          "client_id": "ID GOES HERE",
-          "client_secret": "SECRET GOES HERE",
-          "user_agent": "USER AGENT  GOES HERE",
-          "username": "USERNAME GOES HERE",
-          "password": "PASSWORD GOES HERE",
-          "subreddits": "all"
-    },
+```json
+"reddit": {
+  "client_id": "ID GOES HERE",
+  "client_secret": "SECRET GOES HERE",
+  "user_agent": "USER AGENT  GOES HERE",
+  "username": "USERNAME GOES HERE",
+  "password": "PASSWORD GOES HERE",
+  "subreddits": "all"
+}
+```
 
 *Test query: cooking*
 
@@ -452,10 +464,11 @@ This task requires no API keys, and works by performing a search against a pre-s
 
 **Shodan Search**  
 This task requires an API key and works by performing an API search against the shodan.io website. Shodan is a powerful web application with port and service scanning results of publicly available servers around the globe. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under "shodan":
-
-    "shodan": {
-        "api_key": "KEY GOES HERE"
-    },
+```json
+"shodan": {
+  "api_key": "KEY GOES HERE"
+}
+```
 
 Queries for Shodan search can either be a general query or a specific host.
 
@@ -466,7 +479,7 @@ This task doesn't require an API key and works by performing a search against th
 
 ***
 
-**Torrent Search**  
+**Torrent Search** [CURRENTLY UNAVAILABLE]  
 This task requires no API keys; however, it does work by performing an API search against a replica of thepiratebay.org website. Torrents are a method of sharing files, typically used to share copyright files. Therefore, no details need to be added to the config.json file.
 
 *Test query: Modern Family*
@@ -475,25 +488,27 @@ This task requires no API keys; however, it does work by performing an API searc
 
 **Tumblr Search**
 This task requires an API key, and works by performing an API call to the Tumblr API to search for Tumblr pages. After obtaining the API key and other details, please add it to the config.json file, under "tumblr":
-
-    "tumblr": {
-        "consumer_key": "KEY GOES HERE",
-        "consumer_secret": "SECRET GOES HERE",
-        "oauth_token": "TOKEN GOES HERE",
-        "oauth_secret": "SECRET GOES HERE"
-    },
+```json
+"tumblr": {
+  "consumer_key": "KEY GOES HERE",
+  "consumer_secret": "SECRET GOES HERE",
+  "oauth_token": "TOKEN GOES HERE",
+  "oauth_secret": "SECRET GOES HERE"
+}
+```
 
 ***
 
 **Twitter Search**  
 This task requires an API key and works by performing an API search against the twitter.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under "twitter":
-
-    "twitter": {
-        "CONSUMER_KEY": "KEY GOES HERE",
-        "CONSUMER_SECRET": "SECRET GOES HERE",
-        "ACCESS_KEY": "KEY GOES HERE",
-        "ACCESS_SECRET": "SECRET GOES HERE"
-    },
+```json
+"twitter": {
+  "consumer_key": "KEY GOES HERE",
+  "consumer_secret": "SECRET GOES HERE",
+  "access_key": "KEY GOES HERE",
+  "access_secret": "SECRET GOES HERE"
+}
+```
 
 *Test query: BarackObama*
 
@@ -526,19 +541,21 @@ This task requires an API key and works by performing an API search against viru
 * File Hash Search  
 
 After obtaining the API key and other details, please add it to the config.json file, under "virustotal":
-
-    "virustotal": {
-        "api-key": "",
-    },
+```json
+"virustotal": {
+  "api_key": ""
+}
+```
 
 ***
 
-**VKontakte Search**
+**Vkontakte Search**
 This task requires an API key and works by performing an API search against the Russian social media site vk.com. Registration is free, but if you don't speak Russian, install the google translate extension to help with the registration process. After obtaining the API key and other details, please add it to the config.json file, under "vkontakte":
-
-    "vkontakte": {
-        "access_token": "access_token",
-    },
+```json
+"vkontakte": {
+  "access_token": "access_token"
+}
+```
 
 This search is split into two searchers, users and groups.  
 *Test user query: Vasya Babich*
@@ -547,10 +564,11 @@ This search is split into two searchers, users and groups.
 
 **Vulners Search**  
 This task requires an API and works by performing an API search against the vulners.com site, which uses the vulners database that contains exploits and vulnerabilities, to find such items that are similar to the provided query. After obtaining the API key and other details, please add it to the config.json file, under "vulners":
-
-    "vulners": {
-        "api_key": "KEY GOES HERE"
-    }
+```json
+"vulners": {
+  "api_key": "KEY GOES HERE"
+}
+```
 
 *Test query: hikvision*
 
@@ -567,11 +585,12 @@ This task requires no API keys and works by querying the microsoft.com site for 
 
 **Yandex Search**
 This task requires an API key and works by performing an API search against the Russian search engine yandex.ru. Registration is free, but if you don't speak Russian, install the google translate extension to help. After obtaining the API key and other details, please add it to the config.json file, under "yandex":
-
-    "yandex": {
-        "username": "username",
-        "api_key": "api-key"
-    },
+```json
+"yandex": {
+  "username": "username",
+  "api_key": "api_key"
+}
+```
 
 *Test query: test*
 
@@ -579,16 +598,15 @@ This task requires an API key and works by performing an API search against the 
 
 **YouTube Search**  
 This task requires an API key and works by performing an API search against the youtube.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under "youtube":
-
-    "youtube": {
-        "developer_key": "KEY GOES HERE",
-        "application_name": "APP NAME GOES HERE",
-        "application_version": "APP VERSION GOES HERE",
-        "location": "37.42307,-122.08427",
-        "location_radius": "5km"
-    },
+```json
+"youtube": {
+  "developer_key": "KEY GOES HERE",
+  "application_name": "APP NAME GOES HERE",
+  "application_version": "APP VERSION GOES HERE"
+}
+```
   
-*Test query: beauty*
+*Test query: Dua Lipa*
 
 *API Registration and Information: https://developers.google.com/youtube/v3/*
 
