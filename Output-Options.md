@@ -26,14 +26,14 @@ The Scrummage team is well aware another open-source tool called Scumblr, develo
 This option is provided as a lightweight data store, for all results. To enable this output mode, change the "use-csv" switch to true, under "csv" in the config.json file:
 
     "csv": {
-        "use-csv": true
+        "use_csv": true
     },
 
 **DOCX Output**  
 This option is provided as an easy way to export results into a document that can be used as part of a report. To enable this output mode, change the "use-docx" switch to true, under "docx-report" in the config.json file:
 
-    "docx-report": {
-        "use-docx": true
+    "docx_report": {
+        "use_docx": true
     },
 
 **DefectDojo Finding Output**  
@@ -44,10 +44,10 @@ Scrummage supports integration with the DefectDojo API to create findings. To en
         "api_key": "",
         "host": "",
         "user": "admin",
-        "engagement-id": 1,
-        "product-id": 1,
-        "test-id": 1,
-        "user-id": 1
+        "engagement_id": 1,
+        "product_id": 1,
+        "test_id": 1,
+        "user_id": 1
     },
 
 **Request Tracker for Incident Response (RTIR) Ticket Alert**  
@@ -67,7 +67,7 @@ Some teams that use RTIR use it’s SMTP functionality and for those teams, they
 **Atlassian JIRA Ticket Alert**  
 While JIRA is typically used for software development projects, for tracking bugs and tasks, in the event a user wishes to use it for tracking incidents, it is available. To enable this mode, enter the JIRA details into the config.json file, under “JIRA”:
 
-    "JIRA": {
+    "jira": {
         "project_key": "",
         "address": "",
         "username": "",
@@ -110,4 +110,4 @@ Slack channel notifications work by having a message sent to a Slack channel. To
 
 All output functions can be verified by using the "Verify Output" button at the bottom of the tasks page, which will perform a series of checks for all output options available:  
 
-![](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/verify_output.png)
+![verify](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/verify_output.png)
