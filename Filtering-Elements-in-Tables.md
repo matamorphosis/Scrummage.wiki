@@ -9,41 +9,49 @@ All filters are accessible by low privileged users and administrator users alike
 
 # Tasks
 The following options are available to filter results:
-- Task ID
-- Query
-- Plugin
-- Description
-- Frequency
-- Task Limit
-- Status
-- Created At
-- Updated At
+|Field Name|Value Type|
+|-|-|
+|Task ID|Integer|
+|Query|String|
+|Plugin|String|
+|Description|String|
+|Frequency|String|
+|Task Limit|String|
+|Status|String|
+|Created At|String|
+|Updated At|String|
 
 The following screenshot shows how this can be accessed on the /tasks endpoint:
 ![Filter](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Tasks_Filter.png?raw=true)
 
 # Results
 The following options are available to filter results:
-- Result ID
-- Task ID
-- Title
-- Plugin
-- Status
-- Domain
-- Link
-- Created At
-- Updated At
-- Result Type
+|Field Name|Value Type|
+|-|-|
+|Result ID|Integer|
+|Task ID|Integer|
+|Title|String|
+|Plugin|String|
+|Status|String|
+|Domain|String|
+|Link|String|
+|Created At|String|
+|Updated At|String|
+|Result Type|String|
 
 # Events
 The following options are available to filter results:
-- Event ID
-- Description
-- Created At
+|Field Name|Value Type|
+|-|-|
+|Event ID|Integer|
+|Description|String|
+|Created At|String|
 
-# Users/Accounts (Only available to administrative users)
+# Users/Accounts (Only available to administrative users within the Settings page)
 The following options are available to filter results:
-- User ID
-- Username
-- Blocked
-- Is Admin
+|Field Name|Value Type|
+|-|-|
+|User ID|Integer|
+|Username|String|
+|Blocked|Boolean|
+|Is Admin|Boolean|
