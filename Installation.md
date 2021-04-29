@@ -35,7 +35,7 @@ user@linux:/<PATH-TO-SCRUMMAGE>/installation$ python3 Create_User.py --username/
 5. If you have your own certificates that you would like to use over the default self-signed certificate, please move the .crt and .key pair to the <PATH-TO-SCRUMMAGE>/certs directory
 6. Next, navigate to "/lib/plugins/common/config", and verify the web application details are correct under "web-app". Ensure the certificates are set correctly. Using the path "../certs/*FILE*":
 *Please replace [vim/nano/gedit/leafpad] with your text editor of choice.*
-```
+```console
 user@linux:/<PATH-TO-SCRUMMAGE>/lib/plugins/common/config$ [vim/emacs/nano/gedit/leafpad] config.json
 ```
 ```
