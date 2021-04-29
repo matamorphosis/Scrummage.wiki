@@ -55,7 +55,7 @@ This function is helpful for when you have a link representing each result retur
 **Note:** JSON_Data is the data used to make the conversion, JSON_Data_Output is the data that is being output to a file, this is placed into a raw data text area in the created HTML file.
 In rare cases, your plugin will only be able to retrieve JSON data. This might be because you're calling an API that has no website for the same data. This option is provided to convert input JSON data to a more visually pleasing HTML report. For this to work you need to provide a JSON payload that starts with a list, then a dictionary, following by attributes. Similar to as follows:
 
-```
+```python
 [
   {
     "key1", "value1",
@@ -78,7 +78,7 @@ This class is responsible for outputting the final data to the configured format
 The initialisation of this class creates a set of variable that represent the data as it is outputted. This includes the Input (or Query) provided by the task, plugin name, the domain of the third party site, the type of result, task id (provided by the task), and the concatenated plugin name (Twitter would just be twitter, but something like NZ_Business_Search, would have a secondary plugin name for this called "nzbusiness").
 The type of result has to fit into a pre-defined list, that can be found towards the top of the main Scrummage.py file. They are listed below for convenience:
 
-```
+```python
 Finding_Types = ["Darkweb Link", "Company Details", "Blockchain - Address", "Blockchain - Transaction",
                          "BSB Details", "Certificate", "Search Result", "Credentials", "Domain Information",
                          "Social Media - Media", "Social Media - Page", "Social Media - Person", "Social Media - Group",
@@ -153,7 +153,7 @@ This function performs regular expressions against a given Query. Type can be us
 ## Breakdown of a Standard Plugin
 
 All plugins start with a standardised base template, which only ever needs to be slightly customised. It is even not too common to need to extend the imported modules. This is only needed if you require a custom library for accessing your plugins API, or the API returns data in a weird format that can only be converted with the help of another module.
-```
+```python
 import plugins.common.General as General, plugins.common.Common as Common, os, logging
 
 The_File_Extension = ".html"
@@ -196,7 +196,7 @@ def Search(Query_List, Task_ID):
 ```
 
 At this point, you are ready to begin the fun. Depending on if your plugin uses an API or not, you may be required to add a Load_Configuration option to import the details from the config.json file. This would look similar to the below example from the Twitter_Search plugin:
-```
+```python
 def Load_Configuration():
     logging.info(f"{Common.Date()} - {__name__.strip('plugins.')} - Loading configuration data.")
 
@@ -224,11 +224,11 @@ def Load_Configuration():
 After developing the plugin there will be additional steps required if this is the case. Please configure this function exactly the same as other plugins. This will be reviewed and corrected if submitted incorrectly. From here use the details, if required, to perform the necessary search against the desired target, and from the result obtain a unique URL for the result, even if it means you have to craft it from something else, as well as a unique identifier such as a title. If the request is made via POST, where the response is the stored result, it is acceptable to create a bogus URL to get around the unique link constraint; however, at the very least the bogus URL should contain the domain. Something such as: https://www.domain.com?UID. Please note this only occurs in rare circumstances.
 
 If a Limit has been implemented, unless your API allows you to set a limit field in the request to control the amount of results. Current_Step variables will need to be implemented to help count how many requests are being made; furthermore, a for loop should be used to iterate through results; furthermore, the for loop should verify whether the Current_Step is less than the Limit. If only one result is generated the for loop and limit parts can be omitted. Twitter_Search is an example where limit can be included, so the plugin permits the use of this in the line shown below
-```
+```python
 [Line 38] Latest_Tweets = API.user_timeline(screen_name=Handle, count=Limit)
 ```
 For other example the Current_Step iterator is used around the for loop controlling result output. For this take the following lines from Ahmia_Darkweb_Search as an example:
-```
+```python
 [Line 43] Current_Step = 0
 [Line 44] Output_Connections = General.Connections(Query, Tor_Plugin_Name, Domain, "Darkweb Link", Task_ID, Plugin_Name.lower())
 [Line 45]
@@ -242,22 +242,22 @@ For other example the Current_Step iterator is used around the for loop controll
 ```
 
 9. Almost any result link should be requested and the response stored in an output file using the Common.Request_Handler function, unless you are sure the HTML is going to rendered perfectly, a filtered response should be requested for best reporting. This is also used as a verification. If we refer back to Twitter_Search again for the below example (Note if the website contains www., be sure to have https://www. before the Domain variable in the Host parameter.):
-```
+```python
 [Line 69] Item_Responses = Common.Request_Handler(Link, Filter=True, Host=f"https://{Domain}")
 [Line 70] Item_Response = Item_Responses["Filtered"]
 ```
 10. The response should be outputted to a local file to create a local copy of the link. This function will return the output file, which will be used later on. Unique_Result_Identifier can be any text that makes your result unique that is not a Link.
-```
+```python
 Output_file = General.Create_Query_Results_Output_File(Directory, Query, Plugin_Name, Filtered_Response, Unique_Result_Identifier, The_File_Extension)
 ```
 11. If the Output_file is set, then the "General.Connections" class should be initialised and called as per below:
-```
+```python
 Output_Connections = General.Connections(Query, Plugin_Name, Domain, "Exploit Kind", Task_ID, Plugin_Name)
 Output_Connections.Output([Main_File, Output_file], URL, Title, Simplified_Plugin_Name)
 ```
 Please use one of the exploit kinds from the approved list, that can be viewed in main.py.
 12. Finally, if the Limit is implemented increase Current_Step by 1, also append the link to the Data_to_Cache list regardless of the limit.
-```
+```python
 Data_to_Cache.append(URL)
 # If using the Current_Step iterator:
 Current_Step += 1
