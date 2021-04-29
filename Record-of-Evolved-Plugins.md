@@ -3,9 +3,9 @@ This is a list of plugins that have had a noticeable change between their initia
 # Have I Been Pwned Search
 When Scrummage was initially developed, the popular data breach site [haveibeenpwned.com](https://haveibeenpwned.com/) didn't require an API key to use its API; however, shortly after being developed the site now requires users to purchase an API key. So the plugin was upgraded and now is in its second version. Once an API key has been provided the following details need to be filled out in the config.json file:
 
-```
+```json
 "haveibeenpwned": {
-    "api_key": "KEY GOES HERE"
+  "api_key": "KEY GOES HERE"
 },
 ```
 
