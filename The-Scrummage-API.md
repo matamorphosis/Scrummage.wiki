@@ -2,7 +2,7 @@ A new API has been developed for Scrummage (Effective since Version 2) which cur
 
 * /api/auth (Used to retrieve either an existing or new JSON Web Token.)
 To authenticate to this the following data needs to be supplied in the body of the POST request:  
-```
+```json
 {
   "Username": "YOUR USERNAME GOES HERE",
   "Password": "YOUR PASSWORD GOES HERE"
@@ -10,15 +10,15 @@ To authenticate to this the following data needs to be supplied in the body of t
 ```  
 You can also get your JWT by logging into Scrummage, going to the Account page, and selecting the copy to clipboard icon at the top of the screen, next to "Your API Key".  
 Following the /api/auth endpoint method, if the authentication is successful, you will receive a JWT in a format similar to below:  
-```
+```json
 {
   "API Key": "YOUR.JWT.TOKEN", 
   "Message": "Registration successful. Welcome [YOUR USERNAME]."
 }
 ```  
 
-For the rest of the endpoints, you will need to supply your JWT using the "Authorization" header in the request as per the following:
-```
+For the rest of the endpoints, you will need to supply your JWT using the "Authorization" header in any HTTP request as shown below:
+```http
 Authorization: Bearer YOUR.JWT.TOKEN
 ```
 
@@ -26,7 +26,7 @@ Authorization: Bearer YOUR.JWT.TOKEN
 
 The following JSON lists all endpoints and their relevant information:
 
-```
+```json
 {
     "Endpoints": {
         "API": {
@@ -147,6 +147,31 @@ The following JSON lists all endpoints and their relevant information:
                 }
             }
         },
+        "Settings": {
+            "GET": {
+                "Retrieve configuration data": {
+                    "Admin rights required": true,
+                    "Endpoint": "/api/settings/configurations/<type_of_configuration>"
+                }
+            },
+            "POST": {
+                "Update configuration": {
+                    "Admin rights required": true,
+                    "Endpoint": "/api/settings/configure/<type_of_configuration>",
+                    "Fields": {
+                        "data": {
+                            "Notes": "This data depends on the configuration you are updating.",
+                            "Required": true,
+                            "Type": "Dictionary"
+                        },
+                        "object": {
+                            "Required": true,
+                            "Type": "String"
+                        }
+                    }
+                }
+            }
+        },
         "Tasks": {
             "GET": {
                 "Retrieve account data": {
@@ -164,9 +189,13 @@ The following JSON lists all endpoints and their relevant information:
                         "Updated At": "String - Timestamp"
                     }
                 },
-                "Show which output options are enabled for receiving task results": {
+                "Shows which output options are enabled for tasks to export their results to": {
                     "Admin rights required": true,
-                    "Endpoint": "/api/tasks/output/options/verify"
+                    "Endpoint": "/api/tasks/outputs/check"
+                },
+                "Shows which task apis are configured": {
+                    "Admin rights required": true,
+                    "Endpoint": "/api/tasks/inputs/check"
                 }
             },
             "POST": {
@@ -326,23 +355,29 @@ a. If sensitive data is stored in the JWT this can be easily stolen. i.e. Passwo
 b. If nothing is added to stop enumeration, i.e. a random and unique field, fields such as user_id could be enumerated allowing end-users to enumerate other JWTs simply by changing their user_id.  
   
 Therefore all JWT payloads have been structured in the following way.
-```
-{'id': 1, 'name': 'admin', 'admin': True, 'time-created': 'Timestamp', 'nonce': 'RANDOM STRING'}
+```json
+{
+  "id": 1,
+  "name": "admin",
+  "admin": true,
+  "time-created": "Timestamp",
+  "nonce": "RANDOM STRING"
+}
 ```
 Both the timestamps and the nonce provide randomness to these tokens. Only the encoded JWT is stored in the database. The program finds the user based on the user_id in the JWT (If it can be decoded to begin with), where validation rules apply to verify the 'id' field is an integer. Then the JWT stored in the database is retrieved and checked against the supplied JWT. Only if they match will the API permit you the content you requested. Additionally, the only information in the JWT that is trusted is the "id" field. The rest simply assist in creating a long and unique JWT. Lastly, the nonce is generated using the secrets python3 library which is considered to be securely random.
 
 API expiry can be configured under the "web-app" section in the config.json file, under the "api-validity-minutes" field. Rate limiting can be controlled with the last two options. In the below case, rate-limiting will only allow 10 calls per/minute:
 
-```
-"web-app": {
+```json
+"web_app": {
     "debug": false,
     "host": "127.0.0.1",
     "port": 5000,
-    "certificate-file": "../certs/certificate.crt",
-    "key-file": "../certs/privateKey.key",
-    "api-secret": "SECRET",
-    "api-validity-minutes": 60,
-    "api-max-calls": 10,
-    "api-period-in-seconds": 60
-},
+    "certificate_file": "../certs/certificate.crt",
+    "key_file": "../certs/privateKey.key",
+    "api_secret": "SECRET",
+    "api_validity_minutes": 60,
+    "api_max_calls": 10,
+    "api_period_in_seconds": 60
+}
 ```
