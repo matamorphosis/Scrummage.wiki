@@ -9,11 +9,11 @@ _**Note:** This applies to both regular web application usage and API calls._
 Creating an admin user versus a non-admin user:
 
 *Admin User Creation:*
-```
+```console
 user@linux:~$ python3 Create_User.py --username/-u Username --password/-p Password --admin/-a True --blocked/-b False
 ```
 *Non-Admin User Creation:*
-```
+```console
 user@linux:~$ python3 Create_User.py --username/-u Username --password/-p Password --admin/-a False --blocked/-b False
 ```
 This functionality may or may not be upgraded in future depending on demand. Such as a user who can read and write but not execute, and a user who can read and execute but not write.
