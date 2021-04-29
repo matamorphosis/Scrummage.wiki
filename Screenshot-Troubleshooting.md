@@ -11,10 +11,10 @@ There are two main reasons why the screenshot functionality can fail to work.
 ```
 One or more of the values provided to the google chrome configuration in the config.json file do not reflect real files. Screenshot functionality has been disabled in the meantime. To correct this please accurately fill out the following section in the config.json file (Example values included, please ensure these reflect real files on your system)
 ```
-```
+```json
 "google_chrome": {
-    "application_path": "/usr/bin/google-chrome",
-    "chromedriver_path": "/usr/bin/chromedriver"
+  "application_path": "/usr/bin/google-chrome",
+  "chromedriver_path": "/usr/bin/chromedriver"
 },
 ```
 
@@ -36,10 +36,10 @@ One or more of the values provided to the google chrome configuration in the con
 &nbsp;&nbsp;&nbsp;&nbsp;1.2.2. Opening up a terminal/bash and unzip the file `user@linux:/path/to/zip/file$ unzip chromedriver_linux64.zip`  
 &nbsp;&nbsp;&nbsp;&nbsp;1.2.3. Next in the terminal, move the extracted file to the /usr/bin directory `user@linux:/path/to/zip/file$ sudo mv ./chromedriver /usr/bin/chromedriver`  
 1.3 Lastly, ensure the parameters under "google-chrome" are set properly in the config.json file  
-```
+```json
 "google_chrome": {
-    "application_path": "/usr/bin/google-chrome",
-    "chromedriver_path": "/usr/bin/chromedriver"
+  "application_path": "/usr/bin/google-chrome",
+  "chromedriver_path": "/usr/bin/chromedriver"
 },  
 ```
 
