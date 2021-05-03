@@ -42,7 +42,7 @@ This function is quite niche, and is currently used by only one plugin. But esse
 This function ultimately helps you better understand data.
 
 **Make_Directory(Plugin_Name)**
-This function is imperative to all plugins, as it creates the directory all plugin-specific data is stored in. For any new plugin it will create the following directory structure in the <SCRUMMAGE_DIR>/lib/static/protected/output directory:  
+This function is imperative to all plugins, as it creates the directory all plugin-specific data is stored in. For any new plugin it will create the following directory structure in the <SCRUMMAGE_DIR>/app/static/protected/output directory:  
 - {Plugin_Name}/{Year}/{Month}/{Day}  
   
 For example, running Twitter Search on the 01/01/2021, will firstly create if it doesn't already exist, and return "twitter/2021/01/01"
