@@ -10,7 +10,7 @@ Therefore, rolling upgrades are pretty easy, you can either pull the latest code
 
 1. Clone the latest repository to your machine.
 
-2. Copy your "protected" folder from your old directory to your new one. This folder is located at "<YOUR SCRUMMAGE DIRECTORY>/lib/static/protected" and contains all output data from running the plugins, including screenshots and local copies of discovered data.
+2. Copy your "protected" folder from your old directory to your new one. This folder is located at "<YOUR SCRUMMAGE DIRECTORY>/app/static/protected" and contains all output data from running the plugins, including screenshots and local copies of discovered data.
 
 3. Ensure any new plugins that require API keys or other configurations have an entry in the config.json file. The list of plugins and requirements can be seen [here](https://github.com/matamorphosis/Scrummage/wiki/The-Long-List-of-Tasks).
 
@@ -28,7 +28,7 @@ Follow the below instuctions to convert your existing config.json file to the ne
 
 1. Copy existing config.json file to the upgrade directory
 ```console
-user@linux:<SCRUMMAGE DIRECTORY>$ cp ./lib/plugins/common/config.json ./installation/3.4_to_3.5_upgrade/config.json
+user@linux:<SCRUMMAGE DIRECTORY>$ cp ./app/plugins/common/config.json ./installation/3.4_to_3.5_upgrade/config.json
 ```
 
 2. Navigate to the upgrade directory and Backup old config file
@@ -43,5 +43,5 @@ user@linux:<SCRUMMAGE DIRECTORY>/installation/3.4_to_3.5_upgrade$ python3 3.5_Up
 
 4. The utility will create a new file called config_new.json, move this to the config directory.
 ```console
-user@linux:<SCRUMMAGE DIRECTORY>/installation/3.4_to_3.5_upgrade$ cp ./config_new.json ../../lib/plugins/common/config/config.json
+user@linux:<SCRUMMAGE DIRECTORY>/installation/3.4_to_3.5_upgrade$ cp ./config_new.json ../../app/plugins/common/config/config.json
 ```
