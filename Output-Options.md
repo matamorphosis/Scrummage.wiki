@@ -24,7 +24,7 @@ The Scrummage team is well aware another open-source tool called Scumblr, develo
 ```
 
 **CSV Output**  
-This option is provided as a lightweight data store, for all results. To enable this output mode, change the "use-csv" switch to true, under "csv" in the config.json file:
+This option is provided as a lightweight data store, for all results. To enable this output mode, change the "use_csv" switch to true, under "csv" in the config.json file:
 ```json
 "csv": {
   "use_csv": true
@@ -32,7 +32,7 @@ This option is provided as a lightweight data store, for all results. To enable 
 ```
 
 **DOCX Output**  
-This option is provided as an easy way to export results into a document that can be used as part of a report. To enable this output mode, change the "use-docx" switch to true, under "docx-report" in the config.json file:
+This option is provided as an easy way to export results into a document that can be used as part of a report. To enable this output mode, change the "use-docx" switch to true, under "docx_report" in the config.json file:
 ```json
 "docx_report": {
   "use_docx": true
@@ -70,7 +70,7 @@ In the world of Incident Response, RTIR is a bit of a veteran program; therefore
 Some teams that use RTIR use it’s SMTP functionality and for those teams, they could leverage the email output functionality below to achieve the same result.
 
 **Atlassian JIRA Ticket Alert**  
-While JIRA is typically used for software development projects, for tracking bugs and tasks, in the event a user wishes to use it for tracking incidents, it is available. To enable this mode, enter the JIRA details into the config.json file, under “JIRA”:
+While JIRA is typically used for software development projects, for tracking bugs and tasks, in the event a user wishes to use it for tracking incidents, it is available. To enable this mode, enter the JIRA details into the config.json file, under “jira”:
 ```json
 "jira": {
   "project_key": "",
