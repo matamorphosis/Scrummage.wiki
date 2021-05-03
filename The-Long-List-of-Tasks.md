@@ -15,7 +15,7 @@ Each task has been provided with a test query to verify the plugin is working. A
 
 Tasks are provided to allow users to search various corners of the web for a given query.
 Multiple queries can be provided when creating a task, simply use a comma to separate the values.
-Any files, such as the config.json file referred to in this document, that need to be edited, can be found in the "lib/plugins/common/config" directory within the root Scrummage directory.
+Any files, such as the config.json file referred to in this document, that need to be edited, can be found in the "app/plugins/common/config" directory within the root Scrummage directory.
 
 **NOTE:** The references to config.json is now optional, admin users can configure all tasks via the "Edit Inputs" function on the Settings page.
 
