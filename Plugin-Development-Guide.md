@@ -181,18 +181,18 @@ class Plugin_Search:
         # Additionally, if your plugin has multiple tasks, such as the Instagram plugin having four separate tasks, you must add an argument for Type, and use conditional programming to behave according to the provided Type.
 
         try:
-            # In the following code, the term Simplified_Plugin_Name is a placeholder for Concat_Plugin_Name if available, otherwise Plugin_Name.lower().
+            # In the following code, the term self.Simplified_Plugin_Name is a placeholder for self.Concat_Plugin_Name if available, otherwise self.Plugin_Name.lower().
             Data_to_Cache = []
-            Directory = General.Make_Directory(Simplified_Plugin_Name)
+            Directory = General.Make_Directory(self.Simplified_Plugin_Name)
             logger = logging.getLogger()
             logger.setLevel(logging.INFO)
-            Log_File = General.Logging(Directory, Simplified_Plugin_Name)
+            Log_File = General.Logging(Directory, self.Simplified_Plugin_Name)
             handler = logging.FileHandler(os.path.join(Directory, Log_File), "w")
             handler.setLevel(logging.DEBUG)
             formatter = logging.Formatter("%(levelname)s - %(message)s")
             handler.setFormatter(formatter)
             logger.addHandler(handler)
-            Cached_Data_Object = General.Cache(Directory, Plugin_Name)
+            Cached_Data_Object = General.Cache(Directory, self.Plugin_Name)
             Cached_Data = Cached_Data_Object.Get_Cache()
 
             for Query in self.Query_List:
@@ -249,7 +249,7 @@ Output_file = General.Create_Query_Results_Output_File(Directory, Query, self.Pl
 11. If the Output_file is set, then the "General.Connections" class should be initialised and called as per below:
 ```python
 Output_Connections = General.Connections(Query, self.Plugin_Name, self.Domain, self.Result_Type, self.Task_ID, self.Plugin_Name)
-Output_Connections.Output([Main_File, Output_file], URL, Title, self.Plugin_Name.lower())
+Output_Connections.Output([Main_File, Output_file], URL, Title, self.Simplified_Plugin_Name)
 ```
 Please use one of the exploit kinds from the approved list, that can be viewed in main.py.
 12. Finally, if the Limit is implemented increase Current_Step by 1, also append the link to the Data_to_Cache list regardless of the limit.
