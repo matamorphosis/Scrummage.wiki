@@ -156,104 +156,100 @@ All plugins start with a standardised base template, which only ever needs to be
 ```python
 import plugins.common.General as General, plugins.common.Common as Common, os, logging
 
-The_File_Extension = ".html"
-# If your main file and your output files use different file extensions, the above would end up looking something more like:
-# The_File_Extensions = {"Main": ".json", "Query": ".html"}
-Plugin_Name = "Fake_Search_Engine"
-# When your Plugin_Name is longer than one word and uses _ to separate the words, a second variable needs to be set.
-Concat_Plugin_Name = "fakesearchengine"
-Domain = "fakesearchengine.com"
+class Plugin_Search:
+    # Note: DO NOT CHANGE THE NAME OF THE CLASS AS THIS IS A STANDARD ACROSS ALL PLUGINS.
 
-def Search(Query_List, Task_ID):
-    # If like most plugins, you will be returning more than one result related to the provided query you must add the argument Limit=10.
-    # Additionally, if your plugin has multiple tasks, such as the Instagram plugin having four separate tasks, you must add an argument for Type, and use conditional programming to behave according to the provided Type.
+    def __init__(self, Query_List, Task_ID, Type, Limit=10):
+        self.Plugin_Name = "Fake_Search_Engine"
+        # When your Plugin_Name is longer than one word and uses _ to separate the words, a second variable needs to be set.
+        self.Concat_Plugin_Name = "fakesearchengine"
+        self.Logging_Plugin_Name = General.Get_Plugin_Logging_Name(self.Plugin_Name)
+        self.Task_ID = Task_ID
+        self.Query_List = General.Convert_to_List(Query_List)
+        self.The_File_Extension = ".html"
+        # If your main file and your output files use different file extensions, the above would end up looking something more like:
+        # The_File_Extensions = {"Main": ".json", "Query": ".html"}
+        self.Domain = "fakesearchengine.com"
+        # ONLY ADD THE BELOW ITEMS IF THEY ARE NEEDED, IF THEY AREN'T, PLEASE REMOVE ARGUMENTS FROM __init__()
+        self.Type = Type
+        self.Limit = General.Get_Limit(Limit)
+        # The below should be added, unless your plugin has multiple search types where the results fall into different categories. (Such as Instagram search)
+        self.Result_Type = "Result type from predefined list in the Scrummage.py file."
 
-    try:
-        # In the following code, the term Simplified_Plugin_Name is a placeholder for Concat_Plugin_Name if available, otherwise Plugin_Name.lower().
-        Data_to_Cache = []
-        Directory = General.Make_Directory(Simplified_Plugin_Name)
-        logger = logging.getLogger()
-        logger.setLevel(logging.INFO)
-        Log_File = General.Logging(Directory, Simplified_Plugin_Name)
-        handler = logging.FileHandler(os.path.join(Directory, Log_File), "w")
-        handler.setLevel(logging.DEBUG)
-        formatter = logging.Formatter("%(levelname)s - %(message)s")
-        handler.setFormatter(formatter)
-        logger.addHandler(handler)
-        Cached_Data_Object = General.Cache(Directory, Plugin_Name)
-        Cached_Data = Cached_Data_Object.Get_Cache()
-        Query_List = General.Convert_to_List(Query_List)
-        # The below line of code only needs to be added when using the Limit argument:
-        Limit = General.Get_Limit(Limit)
+    def Search(self, Query_List, Task_ID):
+        # If like most plugins, you will be returning more than one result related to the provided query you must add the argument Limit=10.
+        # Additionally, if your plugin has multiple tasks, such as the Instagram plugin having four separate tasks, you must add an argument for Type, and use conditional programming to behave according to the provided Type.
 
-        for Query in Query_List:
-            <CUSTOMISED_CODE_GOES_HERE>
+        try:
+            # In the following code, the term Simplified_Plugin_Name is a placeholder for Concat_Plugin_Name if available, otherwise Plugin_Name.lower().
+            Data_to_Cache = []
+            Directory = General.Make_Directory(Simplified_Plugin_Name)
+            logger = logging.getLogger()
+            logger.setLevel(logging.INFO)
+            Log_File = General.Logging(Directory, Simplified_Plugin_Name)
+            handler = logging.FileHandler(os.path.join(Directory, Log_File), "w")
+            handler.setLevel(logging.DEBUG)
+            formatter = logging.Formatter("%(levelname)s - %(message)s")
+            handler.setFormatter(formatter)
+            logger.addHandler(handler)
+            Cached_Data_Object = General.Cache(Directory, Plugin_Name)
+            Cached_Data = Cached_Data_Object.Get_Cache()
 
-        Cached_Data_Object.Write_Cache(Data_to_Cache)
+            for Query in self.Query_List:
+                <CUSTOMISED_CODE_GOES_HERE>
 
-    except Exception as e:
-        logging.warning(f"{Common.Date()} - {__name__.strip('plugins.')} - {str(e)}")
+            Cached_Data_Object.Write_Cache(Data_to_Cache)
+
+        except Exception as e:
+            logging.warning(f"{Common.Date()} - {self.Logging_Plugin_Name} - {str(e)}")
 ```
 
-At this point, you are ready to begin the fun. Depending on if your plugin uses an API or not, you may be required to add a Load_Configuration option to import the details from the config.json file. This would look similar to the below example from the Twitter_Search plugin:
+At this point, you are ready to begin the fun. Depending on if your plugin uses an API or not, you may be required to add a Load_Configuration option to import the details from the config.json file. This would look similar to the below example from the Twitter_Search plugin (Note there is a lot of consistency with this function across all plugins. The main difference exists in the Details_to_Load parameter. Do note that the returned Result will be a list of the values in the order provided in this list):
 ```python
-def Load_Configuration():
-    logging.info(f"{Common.Date()} - {__name__.strip('plugins.')} - Loading configuration data.")
+    def Load_Configuration(self):
+        logging.info(f"{Common.Date()} - {self.Logging_Plugin_Name} - Loading configuration data.")
+        Result = Common.Configuration(Input=True).Load_Configuration(Object=self.Plugin_Name.lower(), Details_to_Load=["consumer_key", "consumer_secret", "access_key", "access_secret"])
 
-    try:
+        if Result:
+            return Result
 
-        with open(Common.Set_Configuration_File()) as JSON_File:  
-            JSON_Object = Common.JSON_Handler(JSON_File)
-            Configuration_Data = JSON_Object.To_JSON_Load()
-            Twitter_Details = Configuration_Data[Plugin_Name.lower()]
-            Consumer_Key = Twitter_Details['CONSUMER_KEY']
-            Consumer_Secret = Twitter_Details['CONSUMER_SECRET']
-            Access_Key = Twitter_Details['ACCESS_KEY']
-            Access_Secret = Twitter_Details['ACCESS_SECRET']
-
-            if Consumer_Key and Consumer_Secret and Access_Key and Access_Secret:
-                return [Consumer_Key, Consumer_Secret, Access_Key, Access_Secret]
-
-            else:
-                return None
-
-    except:
-        logging.warning(f"{Common.Date()} - {__name__.strip('plugins.')} - Failed to load Twitter details.")
+        else:
+            return None
 ```
 
 After developing the plugin there will be additional steps required if this is the case. Please configure this function exactly the same as other plugins. This will be reviewed and corrected if submitted incorrectly. From here use the details, if required, to perform the necessary search against the desired target, and from the result obtain a unique URL for the result, even if it means you have to craft it from something else, as well as a unique identifier such as a title. If the request is made via POST, where the response is the stored result, it is acceptable to create a bogus URL to get around the unique link constraint; however, at the very least the bogus URL should contain the domain. Something such as: https://www.domain.com?UID. Please note this only occurs in rare circumstances.
 
 If a Limit has been implemented, unless your API allows you to set a limit field in the request to control the amount of results. Current_Step variables will need to be implemented to help count how many requests are being made; furthermore, a for loop should be used to iterate through results; furthermore, the for loop should verify whether the Current_Step is less than the Limit. If only one result is generated the for loop and limit parts can be omitted. Twitter_Search is an example where limit can be included, so the plugin permits the use of this in the line shown below
 ```python
-[Line 38] Latest_Tweets = API.user_timeline(screen_name=Handle, count=Limit)
+[Line 33] Latest_Tweets = API.user_timeline(screen_name=Handle, count=self.Limit)
 ```
 For other example the Current_Step iterator is used around the for loop controlling result output. For this take the following lines from Ahmia_Darkweb_Search as an example:
 ```python
-[Line 43] Current_Step = 0
-[Line 44] Output_Connections = General.Connections(Query, Tor_Plugin_Name, Domain, "Darkweb Link", Task_ID, Plugin_Name.lower())
-[Line 45]
-[Line 46] for URL in Tor_Scrape_URLs:
-[Line 47]
-[Line 48]     if URL not in Cached_Data and URL not in Data_to_Cache and Current_Step < int(Limit):
-[Line 49]         Title = f"Ahmia Tor | {URL}" 
-[Line 50]         Output_Connections.Output([Output_file], URL, Title, Plugin_Name.lower())
-[Line 51]         Data_to_Cache.append(URL)
-[Line 52]         Current_Step += 1
+[Line 52] Current_Step = 0
+[Line 53] Output_Connections = General.Connections(Query, self.Tor_Plugin_Name, self.Domain, self.Result_Type, self.Task_ID, self.Plugin_Name.lower())
+[Line 54]
+[Line 55] for URL in Tor_Scrape_URLs:
+[Line 56]
+[Line 57]     if URL not in Cached_Data and URL not in Data_to_Cache and Current_Step < int(self.Limit):
+[Line 58]         Title = f"Ahmia Tor | {URL}" 
+[Line 59]         Output_Connections.Output([Output_file], URL, Title, self.Plugin_Name.lower())
+[Line 60]         Data_to_Cache.append(URL)
+[Line 61]         Current_Step += 1
 ```
 
 9. Almost any result link should be requested and the response stored in an output file using the Common.Request_Handler function, unless you are sure the HTML is going to rendered perfectly, a filtered response should be requested for best reporting. This is also used as a verification. If we refer back to Twitter_Search again for the below example (Note if the website contains www., be sure to have https://www. before the Domain variable in the Host parameter.):
 ```python
-[Line 69] Item_Responses = Common.Request_Handler(Link, Filter=True, Host=f"https://{Domain}")
-[Line 70] Item_Response = Item_Responses["Filtered"]
+[Line 63] Item_Responses = Common.Request_Handler(Link, Filter=True, Host=f"https://{self.Domain}")
+[Line 64] Item_Response = Item_Responses["Filtered"]
 ```
 10. The response should be outputted to a local file to create a local copy of the link. This function will return the output file, which will be used later on. Unique_Result_Identifier can be any text that makes your result unique that is not a Link.
 ```python
-Output_file = General.Create_Query_Results_Output_File(Directory, Query, Plugin_Name, Filtered_Response, Unique_Result_Identifier, The_File_Extension)
+Output_file = General.Create_Query_Results_Output_File(Directory, Query, self.Plugin_Name, Filtered_Response, Unique_Result_Identifier, self.The_File_Extension)
 ```
 11. If the Output_file is set, then the "General.Connections" class should be initialised and called as per below:
 ```python
-Output_Connections = General.Connections(Query, Plugin_Name, Domain, "Exploit Kind", Task_ID, Plugin_Name)
-Output_Connections.Output([Main_File, Output_file], URL, Title, Simplified_Plugin_Name)
+Output_Connections = General.Connections(Query, self.Plugin_Name, self.Domain, self.Result_Type, self.Task_ID, self.Plugin_Name)
+Output_Connections.Output([Main_File, Output_file], URL, Title, self.Plugin_Name.lower())
 ```
 Please use one of the exploit kinds from the approved list, that can be viewed in main.py.
 12. Finally, if the Limit is implemented increase Current_Step by 1, also append the link to the Data_to_Cache list regardless of the limit.
