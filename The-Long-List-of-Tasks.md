@@ -24,31 +24,25 @@ Any files, such as the config.json file referred to in this document, that need 
 
 **NOTE:** The references to config.json is now optional, admin users can configure all tasks via the "Edit Inputs" function on the Settings page.
 
-**GENERAL:**  
+## General Configuration
 Some of the plugins use location to assist in providing more relevant results, please ensure you set this in the config.json file, under "general":
 ```json
 "general": {
   "location": "au"
 }
 ```
-
-***
   
-**Ahmia Darkweb Search**  
+## Ahmia Darkweb Search
 Ahmia is a search engine for TOR .onion and I2P sites. This task requires no API keys and works by performing a search, supporting a search for both Tor and I2P searches on the provided query. This task will return .onion sites based on the query submitted.
 
 *Test query: test*
 
-***
-
-**Apple Store Search**  
+## Apple Store Search
 This task requires no API keys and works by performing a search against the itunes.apple.com site for music and apps available in the Apple store.
 
 *Test query: jack johnson*
 
-***
-
-**Business Search**  
+## Business Search
 This is a compilation of 5 tasks, each with 2 different options. Four of the five tasks don't require any API keys, but one does (Business Tasks for the UK). They all work similarly by performing a search against a public database for Business Numbers, or Business Central Index Keys (CIK) for businesses in the USA, as well as Company Names. Searching for a company name, will return a list of business numbers where the name is similar to the search, searching for a Business Number/CIK will return a single company name result, if available.  
 
 In total there are 10 options:
@@ -75,9 +69,7 @@ The format of the api_key field is the unencoded api_key followed by a colon (:)
 
 *API Registration and Information: https://developer.companieshouse.gov.uk*
 
-***
-
-**Cryptocurrency Blockchain Search**  
+## Cryptocurrency Blockchain Search
 This task doesn’t require an API key and contains 2 subtasks, 1 for searching blockchain addresses that returns transactions, and the other for searching transactions that return associated addresses. These tasks currently search for details for Bitcoin, Bitcoin Cash, and Ethereum cryptocurrencies. In addition, Monero is supported only for transaction searches as address searches are not available to the public. Therefore, there are 7 options for this search:
 * Blockchain Bitcoin Address Search
 * Blockchain Bitcoin Cash Address Search
@@ -87,24 +79,18 @@ This task doesn’t require an API key and contains 2 subtasks, 1 for searching 
 * Blockchain Ethereum Transaction Search
 * Blockchain Monero Transaction Search
 
-***
-
-**BSB Search**  
+## BSB Search
 *Note: Australian Bank Account BSBs only.*
 This task doesn't require an API and works by performing a search for a BSB against a database, and returns the associated financial institution if valid.
 
 *Test Query: Any Australian BSB.*
 
-***
-
-**Built With Search**  
+## Built With Search
 This task doesn't require an API and works by performing a search against builtwith.com for a given URL. A Builtwith search identifies technologies/web application stacks used to build a searched website.
 
 *Test Query: http://wordpress.com*
 
-***
-
-**Certificate Transparency - SSLMate**  
+## Certificate Transparency - SSLMate
 This task doesn’t require an API key and works by performing a search against the sslmate.com website. Please configure whether or not to search for subdomains in the config.json file under "sslmate":
 ```json
 "sslmate": {
@@ -114,16 +100,12 @@ This task doesn’t require an API key and works by performing a search against 
 
 *Test query: google.com*
 
-***
-
-**Certificate Transparency - CRT.sh**  
+## Certificate Transparency - CRT.sh
 This task doesn’t require an API key and works by performing a search against the crt.sh website:
 
 *Test query: google.com*
 
-***
-
-**Craigslist Search**  
+## Craigslist Search
 This task doesn’t require an API key and works by performing a search against the craigslist website. However, because Craigslist works based on a city location this will need to be prespecified in the configuration file.
 ```json
 "craigslist": {
@@ -133,23 +115,17 @@ This task doesn’t require an API key and works by performing a search against 
 
 *Test query: love*
 
-***
-
-**DNS Reconnaissance Search**
+## DNS Reconnaissance Search
 This task doesn't require an API key and works by obtaining DNS records for a provided domain, as well as lots of other information related to that domain.
 
 *Test query: google.com*
 
-***
-
-**Doing Business Search**
+## Doing Business Search
 This task doesn't require an API key and works by obtaining data related to a given economy in terms of doing business in that country. Both a .json and .html file are returned which can be accessed via the returned result.
 
 *Test query: united-states*
 
-***
-
-**Domain Fuzzer**  
+## Domain Fuzzer
 This task doesn’t require an API key and works by attempting to resolve a provided list of domains. There are 4 different domain fuzzer tasks within this tool:
 * *Domain Fuzzer - Punycode* – This unique plugin works by calling a custom library called "Rotor.py" and uses it to generate every possible combination of the given domain’s body using strings with mixed alphabets. For example, if your domain contains the letter "a", it will iterate through the word using a huge array of characters from the above alphabets that look like an "a" in the place of that letter. More details on this:  
   * a, а, à, á, â, ã, ä, å, ā, ă, ą - While the first 2 characters look the same, they have different Unicode values. Therefore a practical example of this is that you could have 2 domains that to the naked eye look like "facebook.com". However, one domain would have a different Unicode character that looks like an "a", which to anyone would make the domain look legitimate. While some of the other character examples are a lot more obvious, the program takes the liberty to check for them anyway. A practical example can be seen in the following screenshot:
@@ -192,16 +168,12 @@ This task doesn’t require an API key and works by attempting to resolve a prov
 
 *Test query for any domain fuzzing plugin: google.com*  
 
-***
-
-**DuckDuckGo Search**
+## DuckDuckGo Search
 This task requires no API keys and works by performing a search against the publicly available duckduckgo.com API. Duck Duck Go is a high-privacy search engine.
 
 *Test query: test*
 
-***
-
-**Ebay Search**  
+## Ebay Search
 This task requires an API key and works by performing an API search against the ebay.com website. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under "ebay". This task can be used to search for any item sold on Ebay:
 ```json
 "ebay": {
@@ -213,9 +185,7 @@ This task requires an API key and works by performing an API search against the 
 
 *API Registration and Information: https://developer.ebay.com/*
 
-***
-
-**Email Reputation Search**
+## Email Reputation Search
 This task requires and API key and works by performing an API search against the emailrep.io web application. Emailrep is a website used to advise whether an email address has been recorded as malicious. Registration is free and relatively easy. Once you have obtained the API key, add the relevant details to the config.json file, under "emailrep":
 ```json
 "emailrep": {
@@ -223,20 +193,16 @@ This task requires and API key and works by performing an API search against the
 }
 ```
 
-*Test query: <YOUR OWN EMAIL>*
+*Test query: \<YOUR OWN EMAIL\>*
 
 *API Registration and Information: https://emailrep.io/free*
 
-***
-
-**Email Verification Search**
+## Email Verification Search
 This task doesn't require an API key, and works by checking a queried email address against the verify-email.org, which verifies is an email is valid or not by connecting to the mail server.
 
-*Test query: <YOUR OWN EMAIL>*
+*Test query: \<YOUR OWN EMAIL\>*
 
-***
-
-**Flickr Search**
+## Flickr Search
 This task requires an API key and works by performing an API search against the flickr.com website. Flickr is a website used by photographers to share photos. Registration for this API is free and easy. After obtaining the API key and secret, and the details to the relevant fields in the config.json file, under "flickr":
 ```json
 "flickr": {
@@ -251,16 +217,12 @@ Queries can either be a Flickr username or a user's email address and if the sea
 
 *API Registration and Information: https://www.flickr.com/services/api/*
 
-***
-
-**Google Play Store Search**  
+## Google Play Store Search
 This task requires no API keys and works by querying the play.google.com site. Google Play Store has apps that can be installed on Android devices.
 
 *Test query: whatsapp*
 
-***
-
-**Google Search**  
+## Google Search
 This task requires an API key and works by performing an API search against the google.com website. Registration is free and easy. After obtaining the API key and Custom Search Engine (CSE) details, please add it to the config.json file, under "google":
 ```json
 "google": {
@@ -275,9 +237,7 @@ This task requires an API key and works by performing an API search against the 
 
 *API Registration and Informations: https://console.developers.google.com/apis/dashboard, https://developers.google.com/apis-explorer/#p/*
 
-***
-
-**Greynoise IP Search**
+## Greynoise IP Search
 This task performs an API query against the greynoise website to determine whether or not IP addresses are malicious or benign. There is currently a community API which doesn't require any authentication whatsoever; however, if you have an API key you would like to use add it to the config.json file, in the section under "greynoisesearch"
 ```json
 "greynoise": {
@@ -289,9 +249,8 @@ This task performs an API query against the greynoise website to determine wheth
 
 *API Registration and Information: https://developer.greynoise.io/reference/community-api*
 
-***
-
-**Have I Been Pwned Search (VERSION 2 - NOW REQUIRES API)**  
+## Have I Been Pwned Search
+**Note: This is the second version of this plugin which now required an API)**
 When Scrummage was first developed, this task did not originally require any API keys, but unfortunately now does. It now works by performing an API search against the haveibeenpwned.com site. Have I Been Pwned shows users if they have been identified in public data breaches.  
 
 There are 4 kinds of search options represented by four options in the web application:
@@ -312,9 +271,7 @@ Please configure the API key in the config.json file, under "haveibeenpwned".
 
 *API Registration and Information: https://haveibeenpwned.com/API/Key*
 
-***
-
-**Hunter Search**  
+## Hunter Search
 This task requires an API key and works by performing an API search against the hunter.io website. Hunter allows you to find email addresses related to a provided domain. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under "hunter":
 ```json
 "hunter": {
@@ -324,9 +281,7 @@ This task requires an API key and works by performing an API search against the 
 
 *API Registration and Information: https://hunter.io/api*
 
-***
-
-**IP Stack Search**  
+## IP Stack Search
 This task requires an API key and works by performing an API search against the ipstack.com website. IP Stack shows details related to a given IP, mainly location related. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under "ipstack":
 ```json
 "ipstack": {
@@ -334,9 +289,7 @@ This task requires an API key and works by performing an API search against the 
 }
 ```
 
-***
-
-**Instagram Search**  
+## Instagram Search
 This task requires no API keys and works by performing a search against the instagram.com site. There are 4 kinds of search options represented by four options in the web application:
 * User Search – Use this to search for an Instagram user.
 *Test query: [Your username]*
@@ -344,9 +297,7 @@ This task requires no API keys and works by performing a search against the inst
 *Test query: cat*
 * Post Search – Use this to search for a specific Instagram post.
 
-***
-
-**IntelligenceX Search**
+## IntelligenceX Search
 This task requires an API key and works by performing an API search against the intelx.io site. IntelligenceX is an amazing data source for data leakage, it has documents such as pastes and code snippets. API registration is free but the free key has restricted access to the specific documents. However, this plugin will work no matter what your kind of key you have. After obtaining the API key, please add it to the config.json file, under "intelligencex":
 ```json
 "intelligencex": {
@@ -358,21 +309,15 @@ This task requires an API key and works by performing an API search against the 
 *API Registration: https://intelx.io/account?tab=developer*  
 *API Info: https://github.com/IntelligenceX/SDK/blob/master/Intelligence%20X%20API.pdf*  
 
-***
-
-**Kik Search**
+## Kik Search
 Kik is an instant messaging app, but allows you to verify users online. This plugins doesn't require an API key and verifies users against the kik.me website. Please note that if you are searching for usernames in the Username Search plugin, that plugin will find Kik users as part of its search, so if you receive a log error about duplicate keys, that is because the result links have to be unique in the Scrummage database.
 
-***
-
-**Library Genesis Search**  
+## Library Genesis Search
 Library Genesis is a website where people can download textbooks and other publications free of charge. This plugin requires no API keys and works by performing a search against the http://gen.lib.rus.ec site.
 
 *Test query: python*
 
-***
-
-**Naver Search**
+## Naver Search
 This task requires an API key and works by performing an API search against the Korean search engine naver.com. Registration is free, but if you don't speak Korean, install the google translate extension to help. After obtaining the API key and other details, please add it to the config.json file, under "naver":
 ```json
 "naver": {
@@ -385,9 +330,7 @@ This task requires an API key and works by performing an API search against the 
 
 *API Registration and Information: https://developers.naver.com/docs/common/openapiguide/*
 
-***
-
-**OK Search**
+## OK Search
 This task requires an API key and works by performing a search against the ok.ru site. OK (or Odnoklassniki (Одноклассники in Russian)) is a Russian social media platform. This task provides the ability to search for users and groups based on their IDs. This plugin is fairly beta due to its usefulness, and in addition API registration is not the easiest. Once you have created an application and obtained your OAuth information, you need to request the "VALUABLE_ACCESS" scope, by sending an email to api-support@odnoklassniki.ru (How Pre-historic!). Once you have this you can obtain a valid access_token which can be used to run the plugin (You can still obtain one without this scope, but it won't work). Once you have a valid access_token, add it to the config.json file, along with your client details, under "ok".
 ```json
 "ok": {
@@ -399,12 +342,10 @@ This task requires an API key and works by performing a search against the ok.ru
 }
 ```
 
-*Test User query: 580348713132*
+*Test User query: 580348713132*  
 *Test Group query: 54234414579949*
 
-***
-
-**Phone Search**
+## Phone Search
 This task doesn't require an API but does have a daily limit of requests. Unfortunately, there isn't an easy way to get around this without logging in and establishing a session. This may call for future development later. This task has 5 search types.
 * Cell Phone Number Search (Test: <YOUR CELL PHONE NUMBER>)
 * SIM Search
@@ -414,16 +355,12 @@ This task doesn't require an API but does have a daily limit of requests. Unfort
 
 (Refer to the website for other test searches)
 
-***
-
-**Pinterest Search**  
+## Pinterest Search
 This task requires an API key and works by performing a search against the pinterest.com site. Pinterest is a social media site where people can share things in the form of images known as pins. There are 2 kinds of search options available, represented by 2 options in the web application:
 * Pin Search - Searches for a pin based on a given pin id.
 *Test query: 509258670361306287*
 * Board Search - Searches for pins on a board based on a given board id.
 *Test query: 509258739053404977*
-
-***
 
 After obtaining the API details and OAuth token, please add the appropriate details to the config.json file, under "pinterest":
 ```json
@@ -434,16 +371,12 @@ After obtaining the API details and OAuth token, please add the appropriate deta
 
 *API Registration and Information: https://developers.pinterest.com/docs/api/overview/?*
 
-***
-
-**Phishstats Search**  
+## Phishstats Search
 This task requires no API keys, and works by performing a search against the phishstats.info site, which is a database for known phishing attacks against a company.
 
 *Test query: apple*
 
-***
-
-**Reddit Search**  
+## Reddit Search
 This task requires an API key and works by performing an API search against the reddit.com website. Reddit is an online forum for a huge plethora of things. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under "reddit":
 ```json
 "reddit": {
@@ -460,14 +393,10 @@ This task requires an API key and works by performing an API search against the 
 
 *API Registration and Information: https://www.reddit.com/dev/api/*
 
-***
-
-**RSS Feed Search**  
+## RSS Feed Search
 This task requires no API keys, and works by performing a search against a pre-specified list of RSS feeds for a given query. To add or remove RSS feeds from this list you will need to edit the "RSS_Feeds.txt" file, in the config directory. The file by default contains 34 common, well-known RSS feeds.
 
-***
-
-**Shodan Search**  
+## Shodan Search
 This task requires an API key and works by performing an API search against the shodan.io website. Shodan is a powerful web application with port and service scanning results of publicly available servers around the globe. Registration is free and easy. After obtaining the API key, please add it to the config.json file, under "shodan":
 ```json
 "shodan": {
@@ -477,21 +406,21 @@ This task requires an API key and works by performing an API search against the 
 
 Queries for Shodan search can either be a general query or a specific host.
 
-***
+## Threat Crowd Search
+This task doesn't require an API key and works by performing a search against the threatcrowd.org website. Threat Crowd is a search engine for open-source threats. There are 5 kinds of of search options:
+- Email Search
+- Host Search
+- IP Address Search
+- Antivirus Search
+- Virus Report Search
 
-**Threat Crowd Search**  
-This task doesn't require an API key and works by performing a search against the threatcrowd.org website. Threat Crowd is a search engine for open-source threats. Queries for Threat Crowd search can either be an Email, Host, IP Address, Antivirus, or Virus Report.
-
-***
-
-**Torrent Search** [CURRENTLY UNAVAILABLE]  
+## Torrent Search
+**Note: This plugin is currently unavailable.**
 This task requires no API keys; however, it does work by performing an API search against a replica of thepiratebay.org website. Torrents are a method of sharing files, typically used to share copyright files. Therefore, no details need to be added to the config.json file.
 
 *Test query: Modern Family*
 
-***
-
-**Tumblr Search**
+## Tumblr Search
 This task requires an API key, and works by performing an API call to the Tumblr API to search for Tumblr pages. After obtaining the API key and other details, please add it to the config.json file, under "tumblr":
 ```json
 "tumblr": {
@@ -502,9 +431,7 @@ This task requires an API key, and works by performing an API call to the Tumblr
 }
 ```
 
-***
-
-**Twitter Search**  
+## Twitter Search
 This task requires an API key and works by performing an API search against the twitter.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under "twitter":
 ```json
 "twitter": {
@@ -519,16 +446,12 @@ This task requires an API key and works by performing an API search against the 
 
 *API Registration and Information: https://developer.twitter.com/en/docs.html*
 
-***
-
-**Username Search**
+## Username Search
 This task doesn't require any API keys and works by performing a search against the usersearch.org site to determine whether the given username is in use across a series of different social media sites.
 
 *Test query: [Your Username]*
 
-***
-
-**Vehicle Registration Search**  
+## Vehicle Registration Search
   
 *Note: This search only supports Australian registration numbers.*  
   
@@ -536,9 +459,7 @@ This task doesn't require any API keys and works by performing an API search aga
 
 *Test query: [any Australian license plate]*
 
-***
-
-**Virus Total Search**
+## Virus Total Search
 This task requires an API key and works by performing an API search against virustotal.com. Registration is free and easy. There are 4 kinds of searches provided by this task:
 * Domain Search
 * URL Search
@@ -552,9 +473,7 @@ After obtaining the API key and other details, please add it to the config.json 
 }
 ```
 
-***
-
-**Vkontakte Search**
+## Vkontakte Search
 This task requires an API key and works by performing an API search against the Russian social media site vk.com. Registration is free, but if you don't speak Russian, install the google translate extension to help with the registration process. After obtaining the API key and other details, please add it to the config.json file, under "vkontakte":
 ```json
 "vkontakte": {
@@ -565,9 +484,7 @@ This task requires an API key and works by performing an API search against the 
 This search is split into two searchers, users and groups.  
 *Test user query: Vasya Babich*
 
-***
-
-**Vulners Search**  
+## Vulners Search
 This task requires an API and works by performing an API search against the vulners.com site, which uses the vulners database that contains exploits and vulnerabilities, to find such items that are similar to the provided query. After obtaining the API key and other details, please add it to the config.json file, under "vulners":
 ```json
 "vulners": {
@@ -579,16 +496,12 @@ This task requires an API and works by performing an API search against the vuln
 
 *API Registration and Information: https://vulners.com*
 
-***
-
-**Windows Store Search**  
+## Windows Store Search
 This task requires no API keys and works by querying the microsoft.com site for apps, music, videos, etc. available on the Windows/Microsoft store.
 
 *Test query: david*
 
-***
-
-**Yandex Search**
+## Yandex Search
 This task requires an API key and works by performing an API search against the Russian search engine yandex.ru. Registration is free, but if you don't speak Russian, install the google translate extension to help. After obtaining the API key and other details, please add it to the config.json file, under "yandex":
 ```json
 "yandex": {
@@ -599,9 +512,7 @@ This task requires an API key and works by performing an API search against the 
 
 *Test query: test*
 
-***
-
-**YouTube Search**  
+## YouTube Search
 This task requires an API key and works by performing an API search against the youtube.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the config.json file, under "youtube":
 ```json
 "youtube": {
@@ -614,5 +525,3 @@ This task requires an API key and works by performing an API search against the 
 *Test query: Dua Lipa*
 
 *API Registration and Information: https://developers.google.com/youtube/v3/*
-
-FYI: Please use google maps or similar to get your location in a format similar to the location above; furthermore, feel free to change location_radius, but please remember to specify kilometres (km) after the supplied integer.
