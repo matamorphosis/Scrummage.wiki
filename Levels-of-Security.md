@@ -2,7 +2,7 @@ Currently Scrummage supports 2 simple levels of security using boolean values wh
 * Create, Run, Edit, Duplicate or Delete a task
 * Create, Edit or Delete a result
 * Generate screenshots for results
-* Verify output options.
+* Check or Edit task inputs, result outputs and core configurations.
 
 _**Note:** This applies to both regular web application usage and API calls._
 
