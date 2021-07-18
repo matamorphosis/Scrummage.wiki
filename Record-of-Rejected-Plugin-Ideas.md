@@ -10,7 +10,7 @@ Firstly, here is a list of common reasons why a third-party tool or API won't me
 5. EFFICIENCY - Not a very common issue, but if the third party site has significant delays in returning the data.
 6. REDUNDANCY - When an existing plugin provides sufficient pre-existing coverage that makes the plugin unnecessary.
 7. INSUFFICIENT PURPOSE - When the end result of the site is not worth correlating, or the user won't get value from its integration with Scrummage.
-8. OVER LOCALISED - When a site is too specific to a small geographic region.
+8. OVER LOCALISED - When a site is too specific to a small geographic region, or requires a great amount of detailed information.
 9. OVER SIMPLIFIED - When the results are from a pre-defined list, such as a predefined list of domains to check malicious activity for, in this case we'd want to be able to search for any domain.
 
 |Third-Party Tool/API|Primary Reason(s) for Rejection|
