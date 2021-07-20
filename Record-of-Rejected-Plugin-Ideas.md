@@ -22,6 +22,7 @@ Firstly, here is a list of common reasons why a third-party tool or API won't me
 |HoneyDB|COST and REDUNDANCY (Twitter can be used to get the necessary data)|
 |Google Maps|COST, other free map solutions often have INSUFFICIENT PURPOSE|
 |Bing|COST|
+|Censys|INSUFFICIENT PURPOSE and REDUNDANCY|
 |Yahoo|COST|
 |Orange Search Engine (France)|AVAILABILITY and COMPLEXITY (REGISTRATION)|
 |SunCalc|INSUFFICIENT PURPOSE|
