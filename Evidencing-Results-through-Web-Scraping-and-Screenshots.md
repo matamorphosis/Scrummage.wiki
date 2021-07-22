@@ -35,3 +35,5 @@ Since its origin, Scrummage has always incorporated screenshot functionality whe
     "risk_level": 3
 }
 ```
+
+In version 3.5, multiple screenshots were introduced, meaning even with the feature turned on, users can request an updated screenshot through the result details window for each result at a later date.
