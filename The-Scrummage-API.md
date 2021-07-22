@@ -1,6 +1,6 @@
 A new API has been developed for Scrummage (Effective since Version 2) which currently allows users to read information. This API uses JSON Web Tokens (JWTs) for authorisation for the API.
 
-* /api/auth (Used to retrieve either an existing or new JSON Web Token.)
+The `/api/auth` endpoint is used to retrieve either an existing or new JSON Web Token, that can be used for all other requests. JSON Web Tokens can be verified at [jwt.io](https://jwt.io/).    
 To authenticate to this the following data needs to be supplied in the body of the POST request:  
 ```json
 {
@@ -348,11 +348,11 @@ The following JSON lists all endpoints and their relevant information:
 ```
 
 **Security:**  
-API Security is a fairly young field; however, a few measures have been implemented by design.
+API Security is a fairly young area of Cybersecurity; however, a few measures have been implemented by design to ensure JWTs are secured.
 
-JWTs can easily be decoded online without the verification signature (Or API Secret used in the config.json file). Therefore if the information in the JWT is easily exposed this present two issues:  
+JWTs can easily be decoded online without the verification signature. Therefore if the information in the JWT is easily exposed this present two issues:  
 a. If sensitive data is stored in the JWT this can be easily stolen. i.e. Passwords  
-b. If nothing is added to stop enumeration, i.e. a random and unique field, fields such as user_id could be enumerated allowing end-users to enumerate other JWTs simply by changing their user_id.  
+b. If nothing is added to stop enumeration, i.e. a random and unique field, fields such as user_id could be altered allowing users to enumerate other JWTs simply by changing their user_id, resulting in them being able to hijack another user's API Key.  
   
 Therefore all JWT payloads have been structured in the following way.
 ```json
