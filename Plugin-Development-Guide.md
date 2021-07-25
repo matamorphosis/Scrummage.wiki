@@ -6,11 +6,10 @@ One of the goals of the Scrummage project is to be a framework in which members 
 1. Selecting new types of plugins, where one popular options is selected and implemented to increase coverage of the kinds of searches. For example adding Cryptocurrency searches we started with Bitcoin.
 2. Building new plugins that provide greater breadth to search types already implemented. For examples, adding searches for Ethereum and Monero to the cryptocurrencies supported for searches.
 
-If users of Scrummage find the included plugins don't suit all their needs, we highly encourage them to develop plugins for the gaps they can identify, and to share them back with others in the open-source community. Developers are free to develop plugins in their own forked repository and request to have it merged with the master branch subject to a revision process, before approving it and adding it to the list of plugins. The maintainers of the Scrummage project have a standard revision process, to ensure any newly developed plugin follows SSSC, which consists of:
+If users of Scrummage find the included plugins don't suit all their needs, we highly encourage them to develop plugins for the gaps they can identify, and to share them back with others in the open-source community. Developers are free to develop plugins in their own forked repository and request to have it merged with the master branch subject to a revision process, before approving it and adding it to the list of plugins. The maintainers of the Scrummage project have a standard revision process, to ensure any newly developed plugin follows SSI, which consists of:
 - Security: The code of the plugin does not put the platform at risk, and ensures all steps are taken to ensure secure programming choices are made.
-- Simplification: The code is simple and as efficient as possible. 
-- Standardisation: Following best practice and the plugin code format laid out below.
-- Centralisation: Central Scrummage libraries are used for API calls, regex pattern searches, log handling, etc. This in-turn helps with the other three items.
+- Simplicity: The code is simple and as efficient as possible. 
+- Integrity: Following best practice and the plugin code format laid out below, which can be fairly easily achieved using central Scrummage libraries for functionality like API calls, regex pattern searches, and log handling.
 
 This wiki page documents the available functions and classes and well as their default parameters, in the General.py and Common.py libraries as well as a breakdown of a standard plugin. We realise not all plugins fit into a standard set of requirements, hence we are expanding capability as required.
 
