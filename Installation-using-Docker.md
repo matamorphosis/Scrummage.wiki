@@ -32,7 +32,7 @@ This is the admin password, this will only be displayed on the first run of Scru
 -------------------
 ```
 
-3. Find your docker container's IP address through using either the `ifconfig` or `ipconfig` command. Then navigate to https://<DOCKER-IP-HERE>:5000, accept the certificate (if using self-signed), and log in with the password provided to you in the previous step.
+3. Find your docker container's IP address through using either the `ifconfig` or `ipconfig` command. Then navigate to https://<DOCKER-IP-HERE>:5000, accept the certificate (if using self-signed), and log in with the user `admin` and the password provided to you in the previous step.
 
 ## Option 2: Using the Dockerfile included in the repository
 
@@ -61,7 +61,7 @@ This is the admin password, this will only be displayed on the first run of Scru
 -------------------
 ```
 
-4. Find your docker container's IP address through using either the `ifconfig` or `ipconfig` command. Then navigate to https://<DOCKER-IP-HERE>:5000, accept the certificate (if using self-signed), and log in with the password provided to you in the previous step.
+4. Find your docker container's IP address through using either the `ifconfig` or `ipconfig` command. Then navigate to https://<DOCKER-IP-HERE>:5000, accept the certificate (if using self-signed), and log in with the user `admin` and the password provided to you in the previous step.
 
 # Tasks and APIs  
 Refer to the Wiki Page https://github.com/matamorphosis/Scrummage/wiki/The-Long-List-of-Tasks
