@@ -34,7 +34,30 @@ This is the admin password, this will only be displayed on the first run of Scru
 
 3. Find your docker container's IP address through using either the `ifconfig` or `ipconfig` command. Then navigate to https://<DOCKER-IP-HERE>:5000, accept the certificate (if using self-signed), and log in with the user `admin` and the password provided to you in the previous step.
 
-## Option 2: Using the Dockerfile included in the repository
+## Option 2: Using the docker-compose.yml file included in this repository
+1. If not done already, navigate to the Docker Installation directory
+```console
+user@linux:~$ cd Scrummage/installation/docker
+```
+
+2. Bring up container using the following command and take note of the admin password. (This password is randomly and automatically generated in a secure manner, it is only displayed on the first run of the container, after which is destroyed for obvious security reasons). This password can be changed via the settings page after logging in, but this step is not required.
+```console
+user@linux:/<PATH-TO-SCRUMMAGE>/installation/docker$ docker-compose up
+---EXAMPLE OUTPUT---
+ * Restarting PostgreSQL 12 database server
+   ...done.
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+This is the admin password, this will only be displayed on the first run of Scrummage:
+<PASSWORD WILL BE DISPLAYED HERE>
+...
+-------------------
+```
+
+3. Find your docker container's IP address through using either the `ifconfig` or `ipconfig` command. Then navigate to https://<DOCKER-IP-HERE>:5000, accept the certificate (if using self-signed), and log in with the user `admin` and the password provided to you in the previous step.
+
+## Option 3: Using the Dockerfile included in this repository
 
 1. If not done already, navigate to the Docker Installation directory
 ```console
