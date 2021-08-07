@@ -164,6 +164,8 @@ This task doesn’t require an API key and works by attempting to resolve a prov
 
 * *Domain Fuzzer - Global Suffixes* – This tool works by simply switching out the domain extension, or suffix, with the extension of every country. Such as .com.au, .co.nz, etc. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain.
 
+* *Domain Fuzzer - Expired Global Suffixes* – This tool works by simply switching out the domain extension, or suffix, with the extension of countries that no longer exist due to renaming, dissolution, or amalgamation. These include the Soviet Union (.su), East Germany (.dd), Yugoslavia (.yu), and more. .su has been mentioned as a haven for hackers. Using these suffixes, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain.
+
 * *Domain Fuzzer - All Suffixes* – This tool works by simply switching out the domain extension, or suffix, with the extension of every country for each regular extension. Such as .com.au, .net.au, .gov.au, etc. After this, the tool iterates through each generated domain and attempts to resolve it to an IP address, if it does a result is created for that domain. FYI this is a slow plugin due to the number of domains it attempts to resolve.
 
 *Test query for any domain fuzzing plugin: google.com*  
