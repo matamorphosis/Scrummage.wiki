@@ -20,6 +20,7 @@ Firstly, here is a list of common reasons why a third-party tool or API won't me
 |WikiLeaks|COMPLEXITY (INTEGRATION)|
 |Plugins requiring TOR proxy|COMPLEXITY (INTEGRATION) and EFFICIENCY|
 |HoneyDB|COST and REDUNDANCY (Twitter can be used to get the necessary data)|
+|BitBucket|AVAILABILITY (WORKSPACE REQUIRED)|
 |GitLab|COST|
 |Google Maps|COST, other free map solutions often have INSUFFICIENT PURPOSE|
 |Bing|COST|
