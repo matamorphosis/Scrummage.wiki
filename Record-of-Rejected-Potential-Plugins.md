@@ -35,6 +35,7 @@ Firstly, here is a list of common reasons why a third-party tool or API won't me
 |Ancestry|COST|
 |Public Records (For the most part)|OVER LOCALISED|
 |Baidu|OVER LOCALISED and AVAILABILITY|
+|Snopes|AVAILABILITY|
 |TikTok|OVER LOCALISED and AVAILABILITY|
 |Wayback Machine|OVER SIMPLIFIED and INSUFFICIENT PURPOSE|
 |Global Terrorism Database|AVAILABILITY|
