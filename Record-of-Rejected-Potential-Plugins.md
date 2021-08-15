@@ -27,7 +27,7 @@ Here is a list of common reasons why a third-party tool or API won't meet our re
 |[Censys](https://censys.io/)|INSUFFICIENT PURPOSE and REDUNDANCY|
 |[Yahoo](https://au.yahoo.com/)|COST|
 |[Orange Search Engine (France)](https://www.orange.fr/)|AVAILABILITY and COMPLEXITY (REGISTRATION)|
-|SunCalc|INSUFFICIENT PURPOSE|
+|[SunCalc](https://www.suncalc.org/)|INSUFFICIENT PURPOSE|
 |[Court Listener](https://www.courtlistener.com/recap/)|OVER LOCALISED|
 |[PhishTank](https://phishtank.org/)|OVER SIMPLIFIED|
 |[White/Yellow Pages](https://www.yellowpages.com.au/)|AVAILABILITY|
