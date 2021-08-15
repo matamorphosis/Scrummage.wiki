@@ -218,7 +218,7 @@ This task doesn't require an API key, and works by checking a queried email addr
 *Query type: Email.*
 
 ## Flickr Search
-This task requires an API key and works by performing an API search against the flickr.com website. Flickr is a website used by photographers to share photos. Registration for this API is free and easy. After obtaining the API key and secret, and the details to the relevant fields in the config.json file, under "flickr":
+This task requires an API key and works by performing an API search against the flickr.com website. Flickr is a website used by photographers to share photos. Registration for this API is free and easy. After obtaining the API key and secret, add the details to the relevant fields in the config.json file, under "flickr":
 ```json
 "flickr": {
   "api_key": "KEY GOES HERE",
@@ -232,6 +232,15 @@ Queries can either be a Flickr username or a user's email address and if the sea
 *Query type: Username.*
 
 *API Registration and Information: https://www.flickr.com/services/api/*
+
+## GitHub Search
+This task requires an API key and works by performing an API search against the github.com website. Registration for this API is free and easy. After obtaining the token, add the details to the relevant fields in the config.json file, under "github":
+```json
+"github": {
+  "username": "USERNAME GOES HERE",
+  "token": "TOKEN GOES HERE"
+}
+```
 
 ## Google Play Store Search
 This task requires no API keys and works by querying the play.google.com site. Google Play Store has apps that can be installed on Android devices.
