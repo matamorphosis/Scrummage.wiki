@@ -127,7 +127,7 @@ This task doesn’t require an API key and works by performing a search against 
 This task doesn't require an API key and works by obtaining DNS records for a provided domain, as well as lots of other information related to that domain.
 
 *Test query: google.com*  
-*Query type: Domain*
+*Query type: Domain.*
 
 ## Doing Business Search
 This task doesn't require an API key and works by obtaining data related to a given economy in terms of doing business in that country. Both a .json and .html file are returned which can be accessed via the returned result.
