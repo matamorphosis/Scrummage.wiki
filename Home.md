@@ -76,6 +76,20 @@ The account page looks as per below for non-administrative users:
 
 ![AccountLP](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Account_Low_Priv.png)
 
+## Identities
+This concept was introduced in v3.6 of the Scrummage platform, this page is not to be confused with the Account Settings page. Account Settings is for managing users of the Scrummage platform itself, identities, is an entirely optional feature, where if rows are present, the information within can be used when executing tasks.  
+This is the main page, depicting a table with a faux identity created for documentation purposes:  
+
+![Identities](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Identities.png)
+
+Identities can be created one of three ways:
+
+1. Individual creation (Use the "Create Identity" function.)
+![Identities1](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Identities_New.png)
+2. Bulk upload of identities (Use the "Bulk Upload" function.)
+![Identities1](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Identities_Upload.png)
+3. If you have an IDM system in place, you are welcome to onboard straight to the Scrummage database, under the `org_identities` table. This will help streamline and maintain your list of identities effectively.
+
 **Developer Information**  
 ***Contributions Welcome!!***  
 We welcome and encourage you to contribute to this project through creation of new plugins. If you are insterested please refer to the plugin development guide [here](https://github.com/matamorphosis/Scrummage/wiki/Plugin-Development-Guide), this will give you a run through of how to develop a Scrummage plugin, using the custom libraries provided.
