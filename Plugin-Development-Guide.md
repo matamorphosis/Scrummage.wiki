@@ -257,9 +257,17 @@ Output_Connections = General.Connections(Query, self.Plugin_Name, self.Domain, s
 Output_Connections.Output([Main_File, Output_file], URL, Title, self.Simplified_Plugin_Name)
 ```
 Please use one of the exploit kinds from the approved list, that can be viewed in main.py.
-12. Finally, if the Limit is implemented increase Current_Step by 1, also append the link to the Data_to_Cache list regardless of the limit.
+12. If the Limit is implemented increase Current_Step by 1, also append the link to the Data_to_Cache list regardless of the limit.
 ```python
 Data_to_Cache.append(URL)
 # If using the Current_Step iterator:
 Current_Step += 1
 ```
+13. Finally, for the plugin to be made available in the Scrummage platform, the file needs to be saved in the `plugins` directory. In addition, an entry needs to be created in the `plugins_definitions.py` file:
+```python
+Valid_Plugins = {'Ahmia I2P Darkweb Search': {'Requires_Configuration': False, 'Requires_Limit': True, 'Module': 'plugins.Ahmia_Darkweb_Search', 'Type': 'I2P'},
+...
+'Display Name of Plugin': {'Requires_Configuration': <True if plugin has an entry in then config.json file>, 'Requires_Limit': <True or False>, 'Module': 'plugins.<plugin file name without .py at the end>'),
+...
+```
+There are other attributes you can assign to the dictionary as required, such as `'Type'` if your plugin has multiple, sub-searches. Also `'Organisation_Presets'` if you would like to link pre-loaded identity information to the plugin, giving users the option to search using the pre-loaded identity information.
