@@ -13,29 +13,30 @@ Here is a list of common reasons why a third-party tool or API won't meet our re
 8. OVER LOCALISED - When a site is too specific to a small geographic region, or requires a great amount of detailed information.
 9. OVER SIMPLIFIED - When the results are from a pre-defined list, such as a predefined list of domains to check malicious activity for, in this case we'd want to be able to search for any domain.
 
-|Third-Party Tool/API|Primary Reason(s) for Rejection|
-|-|-|
-|[Facebook](https://www.facebook.com/) - Graph API|COMPLEXITY (REGISTRATION)|
-|[LinkedIn](https://www.linkedin.com/) - Graph API|COMPLEXITY (REGISTRATION)|
-|[WikiLeaks](https://wikileaks.org/)|COMPLEXITY (INTEGRATION)|
-|Plugins requiring TOR proxy|COMPLEXITY (INTEGRATION) and EFFICIENCY|
-|[HoneyDB](https://honeydb.io/)|COST and REDUNDANCY (Twitter can be used to get the necessary data)|
-|[BitBucket](https://bitbucket.org/)|AVAILABILITY (WORKSPACE REQUIRED)|
-|[GitLab](https://about.gitlab.com/)|COST|
-|[Google Maps](https://maps.google.com/)|COST, other free map solutions often have INSUFFICIENT PURPOSE|
-|[Bing](https://www.bing.com/)|COST|
-|[Censys](https://censys.io/)|INSUFFICIENT PURPOSE and REDUNDANCY|
-|[Yahoo](https://au.yahoo.com/)|COST|
-|[Orange Search Engine (France)](https://www.orange.fr/)|AVAILABILITY and COMPLEXITY (REGISTRATION)|
-|[SunCalc](https://www.suncalc.org/)|INSUFFICIENT PURPOSE|
-|[Court Listener](https://www.courtlistener.com/recap/)|OVER LOCALISED|
-|[PhishTank](https://phishtank.org/)|OVER SIMPLIFIED|
-|[White/Yellow Pages](https://www.yellowpages.com.au/)|AVAILABILITY|
-|[Been Verified](https://www.beenverified.com/)|AVAILABILITY|
-|[Ancestry](https://www.ancestry.com.au/)|COST|
-|Public Records (For the most part)|OVER LOCALISED|
-|[Baidu](https://www.baidu.com/)|OVER LOCALISED and AVAILABILITY|
-|[Snopes](https://www.snopes.com/)|AVAILABILITY|
-|[TikTok](https://www.tiktok.com/en/)|OVER LOCALISED, AVAILABILITY, also general privacy concerns.|
-|[Wayback Machine](https://archive.org/web/)|OVER SIMPLIFIED and INSUFFICIENT PURPOSE|
-|[Global Terrorism Database](https://www.start.umd.edu/gtd/)|AVAILABILITY|
+|Third-Party Tool/API|Primary Reason(s) for Rejection|Additional Notes|
+|-|-|-|
+|[Facebook](https://www.facebook.com/) - Graph API|COMPLEXITY (REGISTRATION)|N/A|
+|[LinkedIn](https://www.linkedin.com/) - Graph API|COMPLEXITY (REGISTRATION)|N/A|
+|[WikiLeaks](https://wikileaks.org/)|COMPLEXITY (INTEGRATION)|N/A|
+|Plugins requiring TOR proxy|COMPLEXITY (INTEGRATION) and EFFICIENCY|N/A|
+|[HoneyDB](https://honeydb.io/)|COST and REDUNDANCY (Twitter can be used to get the necessary data)|N/A|
+|[BitBucket](https://bitbucket.org/)|AVAILABILITY (WORKSPACE REQUIRED)|N/A|
+|[GitLab](https://about.gitlab.com/)|COST|N/A|
+|[Google Maps](https://maps.google.com/)|COST, other free map solutions often have INSUFFICIENT PURPOSE|N/A|
+|[Bing](https://www.bing.com/)|COST|N/A|
+|[Censys](https://censys.io/)|INSUFFICIENT PURPOSE and REDUNDANCY|N/A|
+|[Yahoo](https://au.yahoo.com/)|COST|N/A|
+|[Orange Search Engine (France)](https://www.orange.fr/)|AVAILABILITY and COMPLEXITY (REGISTRATION)|N/A|
+|[SunCalc](https://www.suncalc.org/)|INSUFFICIENT PURPOSE|N/A|
+|[Court Listener](https://www.courtlistener.com/recap/)|OVER LOCALISED|N/A|
+|[PhishTank](https://phishtank.org/)|OVER SIMPLIFIED|N/A|
+|[White/Yellow Pages](https://www.yellowpages.com.au/)|AVAILABILITY|N/A|
+|[Been Verified](https://www.beenverified.com/)|AVAILABILITY|N/A|
+|[Ancestry](https://www.ancestry.com.au/)|COST|N/A|
+|Public Records (For the most part)|OVER LOCALISED|N/A|
+|[Baidu](https://www.baidu.com/)|OVER LOCALISED and AVAILABILITY|N/A|
+|[Snopes](https://www.snopes.com/)|AVAILABILITY|N/A|
+|[TikTok](https://www.tiktok.com/en/)|OVER LOCALISED, AVAILABILITY, also general privacy concerns.|N/A|
+|[Wayback Machine](https://archive.org/web/)|OVER SIMPLIFIED and INSUFFICIENT PURPOSE|N/A|
+|[Global Terrorism Database](https://www.start.umd.edu/gtd/)|AVAILABILITY|N/A|
+|Bambenek Consulting C2 Tracker List|COST|If you have this list available and can host it on an internal URL, you can add the list to the RSS plugin, by editing the `RSS_Feeds.txt` file in the config directory.|
