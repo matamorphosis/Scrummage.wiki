@@ -55,3 +55,16 @@ The following options are available to filter results:
 |Username|String|
 |Blocked|Boolean|
 |Is Admin|Boolean|
+
+# Identities (Only available to administrative users)
+The following options are available to filter results:
+|Field Name|Value Type|
+|-|-|
+|Identity ID|Integer|
+|Firstname|String|
+|Middlename|String|
+|Surname|String|
+|Fullname|String|
+|Username|String|
+|Email|String|
+|Phone|String|
