@@ -84,12 +84,43 @@ The initialisation of this class creates a set of variable that represent the da
 The type of result has to fit into a pre-defined list, that can be found towards the top of the main Scrummage.py file. They are listed below for convenience:
 
 ```python
-Finding_Types = ["Darkweb Link", "Company Details", "Blockchain - Address", "Blockchain - Transaction",
-                         "BSB Details", "Certificate", "Search Result", "Credentials", "Domain Information",
-                         "Social Media - Media", "Social Media - Page", "Social Media - Person", "Social Media - Group",
-                         "Social Media - Place", "Application", "Account", "Account Source", "Publication", "Phishing",
-                         "Forum", "News Report", "Torrent", "Vehicle Details", "Domain Spoof", "Exploit",
-                         "Economic Details", "Virus", "Virus Report", "Web Application Architecture", "IP Address Information"]
+[
+  "Account",
+  "Account Source",
+  "Application",
+  "BSB Details",
+  "Blockchain - Address",
+  "Blockchain - Transaction",
+  "Certificate",
+  "Company Details",
+  "Credentials",
+  "Darkweb Link",
+  "Data Leakage",
+  "Domain Information",
+  "Domain Spoof",
+  "Economic Details",
+  "Email Information",
+  "Exploit",
+  "Forum",
+  "Hash",
+  "IP Address Information",
+  "Malware",
+  "Malware Report",
+  "News Report",
+  "Phishing",
+  "Phone DetailsRepository",
+  "Publication",
+  "Search Result",
+  "Social Media - Group",
+  "Social Media - Media",
+  "Social Media - Page",
+  "Social Media - Person",
+  "Social Media - Place",
+  "Torrent",
+  "Vehicle Details",
+  "Web Application Architecture",
+  "Wiki Page"
+]
 ```
 If you require this list to be extended a separate request would need to be made to the Scrummage team, otherwise altering this can cause issues for the Scrummage Dashboard.  
 Once initialised, the Output(self, Complete_File_List, Link, DB_Title, Directory_Plugin_Name, Dump_Types=[]) function can be called.
@@ -194,8 +225,7 @@ class Plugin_Search:
             Log_File = General.Logging(Directory, self.Simplified_Plugin_Name)
             handler = logging.FileHandler(os.path.join(Directory, Log_File), "w")
             handler.setLevel(logging.DEBUG)
-            formatter = logging.Formatter("%(levelname)s - %(message)s")
-            handler.setFormatter(formatter)
+            handler.setFormatter(logging.Formatter("%(levelname)s - %(message)s"))
             logger.addHandler(handler)
             Cached_Data_Object = General.Cache(Directory, self.Plugin_Name)
             Cached_Data = Cached_Data_Object.Get_Cache()
