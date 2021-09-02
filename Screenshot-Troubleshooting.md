@@ -1,4 +1,4 @@
-# Screenshot Issues
+# Understanding Screenshot Issues
 
 There are two main reasons why the screenshot functionality can fail to work.
 
@@ -22,7 +22,7 @@ One or more of the values provided to the google chrome configuration in the con
 
 2. Scrummage.py has been executed as `sudo`. This python program is intended to only be executed as a non-super user account.  
 
-# To Resolve Such Issues:
+# Resolving Screenshot Issues
 1. To resolve the former there is a script in the `/Scrummage/installation/support_files` directory called "Fix_ChromeDriver.sh". This automatically fixes the issue for the latest 3 versions of Google Chrome. Which can be run with the below command:
 ```console
 user@linux:/Scrummage/installation/support_files$ sudo bash ./Fix_ChromeDriver.sh
