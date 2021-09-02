@@ -19,13 +19,15 @@ Here is a list of common reasons why a third-party tool or API won't meet our re
 |[LinkedIn](https://www.linkedin.com/) - Graph API|COMPLEXITY (REGISTRATION)|N/A|
 |[WikiLeaks](https://wikileaks.org/)|COMPLEXITY (INTEGRATION)|N/A|
 |Plugins requiring TOR proxy|COMPLEXITY (INTEGRATION) and EFFICIENCY|N/A|
-|[HoneyDB](https://honeydb.io/)|COST and REDUNDANCY (Twitter can be used to get the necessary data)|N/A|
+|[HoneyDB](https://www.projecthoneypot.org/)|COST and REDUNDANCY (Twitter can be used to get the necessary data)|N/A|
+|[Project Honey Pot](https://honeydb.io/)|AVAILABILITY|N/A|
 |[BitBucket](https://bitbucket.org/)|AVAILABILITY (WORKSPACE REQUIRED)|N/A|
 |[GitLab](https://about.gitlab.com/)|COST|N/A|
 |[Google Maps](https://maps.google.com/)|COST, other free map solutions often have INSUFFICIENT PURPOSE|N/A|
 |[Bing](https://www.bing.com/)|COST|N/A|
 |[Censys](https://censys.io/)|INSUFFICIENT PURPOSE and REDUNDANCY|N/A|
 |[Yahoo](https://au.yahoo.com/)|COST|N/A|
+|[Onion Search Engine](https://onionsearchengine.com/)|AVAILABILITY AND REDUNDANCY||
 |[Orange Search Engine (France)](https://www.orange.fr/)|AVAILABILITY and COMPLEXITY (REGISTRATION)|N/A|
 |[SunCalc](https://www.suncalc.org/)|INSUFFICIENT PURPOSE|N/A|
 |[Court Listener](https://www.courtlistener.com/recap/)|OVER LOCALISED|N/A|
@@ -39,4 +41,10 @@ Here is a list of common reasons why a third-party tool or API won't meet our re
 |[TikTok](https://www.tiktok.com/en/)|OVER LOCALISED, AVAILABILITY, also general privacy concerns.|N/A|
 |[Wayback Machine](https://archive.org/web/)|OVER SIMPLIFIED and INSUFFICIENT PURPOSE|N/A|
 |[Global Terrorism Database](https://www.start.umd.edu/gtd/)|AVAILABILITY|N/A|
-|Bambenek Consulting C2 Tracker List|COST|If you have this list available and can host it on an internal URL, you can add the list to the RSS plugin, by editing the `RSS_Feeds.txt` file in the config directory.|
+|[Bambenek Consulting C2 Tracker List](https://bambenekconsulting.com/)|COST|If you have this list available and can host it on an internal URL, you can add the list to the RSS plugin, by editing the `RSS_Feeds.txt` file in the config directory.|
+|[Total Hash](https://totalhash.com/)|AVAILABILITY|DNS-Based API|
+|[Malware Domain List](https://malwaredomainlist.com/)|AVAILABILITY - RETIRED|N/A|
+|[Bambenek Consulting](https://bambenekconsulting.com/)|COST|N/A|
+|[Hacker Target](https://hackertarget.com/)|COST|N/A|
+|[Scylla API](https://www.scylladb.com/)|AVAILABILITY|N/A|
+|[ARIN](http://arin.net/)|AVAILABILITY|N/A|
