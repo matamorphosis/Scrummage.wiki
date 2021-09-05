@@ -526,6 +526,11 @@ This plugin doesn't require an API key; however, it does work by performing an A
 
 *Test query: Modern Family*
 
+## [Tor Whois Search](https://torwhois.com/)
+This plugin doesn't require an API and works by performing a search for a given valid .onion domain again the torwhois.com website, and returns the whois information of that domain.
+
+*Test Query: facebookcorewwwi.onion*
+
 ## [Trumail Search](https://www.spamcop.net/)
 This plugin doesn't require an API key, and works by performing a search against the trumail.io site for a given email address.
 
