@@ -78,6 +78,114 @@ The following JSON lists all endpoints and their relevant information:
                 }
             }
         },
+        "Identity Management": {
+            "GET": {
+                "POST": {
+                    "Create new identity": {
+                        "Admin rights required": true,
+                        "Endpoint": "/api/identity/new",
+                        "Fields": {
+                            "Email": {
+                                "Attributes": {
+                                    "Required": true,
+                                    "Type": "String"
+                                }
+                            },
+                            "First": {
+                                "Attributes": {
+                                    "Required": true,
+                                    "Type": "String"
+                                }
+                            },
+                            "Middle": {
+                                "Attributes": {
+                                    "Required": false,
+                                    "Type": "String"
+                                }
+                            },
+                            "Phone": {
+                                "Attributes": {
+                                    "Required": true,
+                                    "Type": "String"
+                                }
+                            },
+                            "Surname": {
+                                "Attributes": {
+                                    "Required": true,
+                                    "Type": "String"
+                                }
+                            },
+                            "Username": {
+                                "Attributes": {
+                                    "Required": false,
+                                    "Type": "String"
+                                }
+                            }
+                        }
+                    },
+                    "Delete identity": {
+                        "Admin rights required": true,
+                        "Endpoint": "/api/identity/delete/<identity_id>"
+                    },
+                    "Edit identity": {
+                        "Admin rights required": true,
+                        "Endpoint": "/api/identity/edit/<identity_id>",
+                        "Fields": {
+                            "Email": {
+                                "Attributes": {
+                                    "Required": true,
+                                    "Type": "String"
+                                }
+                            },
+                            "First": {
+                                "Attributes": {
+                                    "Required": true,
+                                    "Type": "String"
+                                }
+                            },
+                            "Middle": {
+                                "Attributes": {
+                                    "Required": false,
+                                    "Type": "String"
+                                }
+                            },
+                            "Phone": {
+                                "Attributes": {
+                                    "Required": true,
+                                    "Type": "String"
+                                }
+                            },
+                            "Surname": {
+                                "Attributes": {
+                                    "Required": true,
+                                    "Type": "String"
+                                }
+                            },
+                            "Username": {
+                                "Attributes": {
+                                    "Required": false,
+                                    "Type": "String"
+                                }
+                            }
+                        }
+                    }
+                },
+                "Retrieve identity data": {
+                    "Admin rights required": true,
+                    "Endpoint": "/api/identities",
+                    "Optional Search Filters": {
+                        "Email": "String",
+                        "Firstname": "String",
+                        "Fullname": "String",
+                        "Identity ID": "Integer",
+                        "Middlename": "String",
+                        "Phone": "String",
+                        "Surname": "String",
+                        "Username": "String"
+                    }
+                }
+            }
+        },
         "Results": {
             "GET": {
                 "Retrieve account data": {
