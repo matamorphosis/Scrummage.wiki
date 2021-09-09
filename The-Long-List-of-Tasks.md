@@ -148,6 +148,9 @@ This plugin doesn’t require an API key and works by performing a search agains
 
 *Test query: love*
 
+## [Cloud Storage Search](https://osint.sh/)
+Cloud Storage Search is a search engine for files stored in publicly-available cloud storage. There is just one search which returns storage for AWS S3 Buckets and Azure Blob storage. Unfortunately GCP is not currently supported. This plugin doesn't require an API key and works by performing a search against the osint.sh site
+
 ## [Darksearch Tor Search](https://darksearch.io/)
 Darksearch is a search engine for TOR .onion sites. This plugin doesn't require an API key and works by performing a search against the darksearch.io site. This plugin will return .onion sites based on the query submitted.
 
