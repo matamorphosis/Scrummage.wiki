@@ -5,10 +5,12 @@
 
 **Docker automates almost the entire installation process and doesn't give you the choice of OS, Ubuntu 20.04 is the current distribution used.**  
 **If you want a more in depth understanding of the installation steps, please check out the Wiki page [here](https://github.com/matamorphosis/Scrummage/blob/master/installation/Readme.md)**  
-**This guide assumes you have docker installed on your system already.**
+**This guide assumes you have docker installed on your system already and know the essentials of docker and how its virtualised environments work.**
 
-**NOTE: It is recommended that you change configuration for things like API keys, via the "Edit Inputs", "Edit Outputs", and "Edit Core" functions on the settings page.**  
-**TIP: For those that are new to docker, running "docker run..." creates a new container, so all changes will be lost after the build. Use "docker attach" to not overwrite changes.**
+## Notes
+1. It is recommended that you change configuration for things like API keys, via the "Edit Inputs", "Edit Outputs", and "Edit Core" functions on the settings page.
+2. For those that are new to docker, running "docker run..." creates a new container, so all changes will be lost after the build. Use "docker attach" to not overwrite changes.
+3. Unlike the regular installation of Scrummage, the IP address displayed on run is not the IP address you access Scrummage from. This is because Scrummage is running in a docker container on your host in a virtualised network. This network uses network address translation (NAT) and the docker run command below maps the internal port 5000 in your virtualised environment to port 5000 on your host so you can access it. You need to access Scrummage using the NAT IP address. If running docker on a Linux host you can use the `ifconfig` or the `ip addr` command to find the docker IP address on your host, that will be the IP address used to access Scrummage.
 
 ## Option 1: Using the package link
 
