@@ -28,10 +28,12 @@ user@linux:~$ docker run -p 5000:5000 ghcr.io/matamorphosis/scrummage:latest
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+
+----------------------------------------------------------------------------------------------------
 This is the admin password, this will only be displayed on the first run of Scrummage:
 <PASSWORD WILL BE DISPLAYED HERE>
+----------------------------------------------------------------------------------------------------
 ...
--------------------
 ```
 
 3. Find your docker container's IP address through using either the `ifconfig` or `ipconfig` command. Then navigate to https://<DOCKER-IP-HERE>:5000, accept the certificate (if using self-signed), and log in with the user `admin` and the password provided to you in the previous step.
@@ -51,10 +53,12 @@ user@linux:/<PATH-TO-SCRUMMAGE>/installation/docker$ docker-compose up
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+
+----------------------------------------------------------------------------------------------------
 This is the admin password, this will only be displayed on the first run of Scrummage:
 <PASSWORD WILL BE DISPLAYED HERE>
+----------------------------------------------------------------------------------------------------
 ...
--------------------
 ```
 
 3. Find your docker container's IP address through using either the `ifconfig` or `ipconfig` command. Then navigate to https://<DOCKER-IP-HERE>:5000, accept the certificate (if using self-signed), and log in with the user `admin` and the password provided to you in the previous step.
@@ -80,10 +84,12 @@ user@linux:~$ docker run -p 5000:5000 scrummage/latest
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+
+----------------------------------------------------------------------------------------------------
 This is the admin password, this will only be displayed on the first run of Scrummage:
 <PASSWORD WILL BE DISPLAYED HERE>
+----------------------------------------------------------------------------------------------------
 ...
--------------------
 ```
 
 4. Find your docker container's IP address through using either the `ifconfig` or `ipconfig` command. Then navigate to https://<DOCKER-IP-HERE>:5000, accept the certificate (if using self-signed), and log in with the user `admin` and the password provided to you in the previous step.
