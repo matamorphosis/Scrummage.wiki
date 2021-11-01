@@ -10,7 +10,7 @@
 ## Notes
 1. It is recommended that you change configuration for things like API keys, via the "Edit Inputs", "Edit Outputs", and "Edit Core" functions on the settings page.
 2. For those that are new to docker, running "docker run..." creates a new container, so all changes will be lost after the build. Use "docker attach" to not overwrite changes.
-3. Unlike the regular installation of Scrummage, the IP address displayed on run is not the IP address you access Scrummage from. This is because Scrummage is running in a docker container on your host in a virtualised network. This network uses network address translation (NAT) and the docker run command below maps the internal port 5000 in your virtualised environment to port 5000 on your host so you can access it. You need to access Scrummage using the NAT IP address. If running docker on a Linux host you can use the `ifconfig` or the `ip addr` command to find the docker IP address on your host, that will be the IP address used to access Scrummage.
+3. Unlike the regular installation of Scrummage, the IP address displayed on run is not the IP address you access Scrummage from. This is because Scrummage is running in a Docker container on your host in a virtualised network. This network uses network address translation (NAT) and the `docker run` command below maps the internal port 5000 in your virtualised environment to port 5000 on your host so you can access it. You need to access Scrummage using the NAT IP address. If running Docker on a Linux host you can use the `ifconfig` or the `ip addr` command to find the Docker IP address on your host, that will be the IP address used to access Scrummage.
 
 ## Option 1: Using the package link
 
