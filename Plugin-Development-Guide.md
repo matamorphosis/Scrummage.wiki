@@ -294,7 +294,7 @@ Data_to_Cache.append(URL)
 Current_Step += 1
 ```
 13. Finally, for the plugin to be made available in the Scrummage platform, the file needs to be saved in the `plugins` directory. In addition, an entry needs to be created in the `static/json/plugins_definitions.json` file:
-```json
+```python
 {'Ahmia I2P Darkweb Search': {'Requires_Configuration': false, 'Requires_Limit': true, 'Module': 'plugins.Ahmia_Darkweb_Search', 'Type': 'I2P'},
 ...
 'Display Name of Plugin': {'Requires_Configuration': <true if plugin has an entry in then config.json file>, 'Requires_Limit': <true or false>, 'Module': 'plugins.<plugin file name without .py at the end>'),
