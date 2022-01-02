@@ -246,6 +246,9 @@ This plugin doesn't require an API key, and works by checking a queried email ad
 *Test query: \<YOUR OWN EMAIL\>*  
 *Query type: Email.*
 
+## [Filesec Search](https://filesec.io/)
+This plugin doesn't require an API key, and works by searching the filesec.io site for legitimate file extensions used for malicious activity, for a given query.
+
 ## [Flickr Search](https://www.flickr.com/services/api/)
 This plugin requires an API key and works by performing an API search against the flickr.com website. Flickr is a website used by photographers to share photos. Registration for this API is free and easy. After obtaining the API key and secret, add the details to the relevant fields in the `config.json` file, under "flickr":
 ```json
@@ -406,6 +409,9 @@ This plugin doesn't require an API key, and works by searching the leakix.net si
 Library Genesis is a website where people can download textbooks and other publications. This plugin requires no API keys and works by performing a search against the site.
 
 *Test query: python*
+
+## [LOTS Search](https://lots-project.com/)
+This plugin doesn't require an API key, and works by searching the lots-project.com site for legitimate sites used for malicious activity, for a given query.
 
 ## [Malware Search](http://abuse.ch/)
 This plugin doesn't require an API key, and works by searching the abuse.ch site for malware related to a given query.
