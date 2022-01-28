@@ -1,3 +1,6 @@
+# Support
+Support for developing Scrummage plugins is provided for tier 3 and 4 monthly sponsors, and ad-hoc support is provided based on the relevant time-limit. For more details, you can contact us via the [sponsors](https://github.com/sponsors/matamorphosis) page.
+
 # **For Developers Only**
 
 **Note:** Please do not begin developing your plugin before checking your plugin idea is not in Scrummage's list of rejected plugins [here](https://github.com/matamorphosis/Scrummage/wiki/Record-of-Rejected-Plugin-Ideas).  
