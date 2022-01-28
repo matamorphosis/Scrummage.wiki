@@ -1,3 +1,9 @@
+# Administration
+There are several things you may choose to do after you have logged in for the first time. These include:
+1. Onboard users: If you are a small security team, go ahead and add each user manually, otherwise, consider integrating the backend PostgreSQL database with a central IAM platform which can be responsible for provisioning access. [Support](https://github.com/sponsors/matamorphosis) for such an integration is provided for tier 3 and 4 monthly sponsors, and ad-hoc support is provided based on the relevant time-limit. For more details, you can contact us via the [sponsors](https://github.com/sponsors/matamorphosis) page.
+2. Change the admin password: While the admin password is generated using a secure random generator, it is still a good idea to change the password after first login.
+3. Enable MFA: Multi-Factor authentication is available for both admin and non-admin users. In both cases go to "SETTINGS" in the menu at the top, and then select "Enable MFA", which for admin users is at the bottom of the list of functions on the left-hand side, and for non-admin users is in the toolbar above the password change form.
+
 # Setting up Your First Task
 
 **Limits**  
@@ -15,7 +21,6 @@ Most tasks have a limit option available, except for the following:
 * Have I Been Pwned - Email Search
 * Have I Been Pwned - Breach Search
 * Have I Been Pwned - Password Search
-* Instagram Media Search
 * Pinterest Pin Search
 * Vehicle Registration Search
 
