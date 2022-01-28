@@ -1,5 +1,5 @@
 # Support
-Support for Scrummage upgrades is provided for tier 3 and 4 monthly sponsors, and ad-hoc support is provided based on the relevant time-limit. For more details, you can contact us via the sponsors page.
+Support for Scrummage upgrades is provided for tier 3 and 4 monthly sponsors, and ad-hoc support is provided based on the relevant time-limit. For more details, you can contact us via the [sponsors](https://github.com/sponsors/matamorphosis) page.
 
 # General Upgrades
 
