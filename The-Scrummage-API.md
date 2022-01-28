@@ -1,3 +1,7 @@
+# Support
+Support for using and integrating with the Scrummage API is provided for tier 3 and 4 monthly sponsors, and ad-hoc support is provided based on the relevant time-limit. For more details, you can contact us via the [sponsors](https://github.com/sponsors/matamorphosis) page.
+
+# API Overview
 A new API has been developed for Scrummage (Effective since Version 2) which currently allows users to read information. This API uses JSON Web Tokens (JWTs) for authorisation for the API.
 
 The `/api/auth` endpoint is used to retrieve either an existing or new JSON Web Token, that can be used for all other requests. JSON Web Tokens can be verified at [jwt.io](https://jwt.io/).    
