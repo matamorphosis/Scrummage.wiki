@@ -1,4 +1,7 @@
-# Output Alert Options  
+# Support
+Support for exporting Scrummage is results is provided for tier 3 and 4 monthly sponsors, and ad-hoc support is provided based on the relevant time-limit. For more details, you can contact us via the [sponsors](https://github.com/sponsors/matamorphosis) page.
+
+# Results Output Alert Options  
 By default, Scrummage plugins individually store their output data in 1 of 4 main output formats:
 * .html
 * .json
