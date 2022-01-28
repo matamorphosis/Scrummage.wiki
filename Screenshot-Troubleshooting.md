@@ -1,3 +1,6 @@
+# Support
+Support for Scrummage troubleshooting is provided for tier 3 and 4 monthly sponsors, and ad-hoc support is provided based on the relevant time-limit. For more details, you can contact us via the [sponsors](https://github.com/sponsors/matamorphosis) page.
+
 # Understanding Screenshot Issues
 
 There are two main reasons why the screenshot functionality can fail to work.
