@@ -1,4 +1,4 @@
-[![Github Sponsorship](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/github_sponsor_btn.svg)](https://github.com/sponsors/matamorphosis)
+[![Github Sponsorship](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/github_sponsor_btn.svg)](https://github.com/sponsors/matamorphosis)
 
 # Scrummage  
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)  
@@ -36,7 +36,7 @@ Any feedback is welcome.
 ## Dashboard
 The dashboard is the home screen which the application directs a user to when they log in. It provides a high-level chart which shows the amount of each results based on their result type. It does this for each kind of finding. However, if a graph doesn’t load, this is most likely due to none of the results being in that category, I.e if there are no closed results, no graph will appear under “Overview of Closed Results”.  
 
-![Dashboard](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Dashboard.png)
+![Dashboard](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/Dashboard.png)
 
 
 ## Events
@@ -44,7 +44,7 @@ The events page shows anything that changes within the web application, from log
   
 *Note: This page only loads the latest 1000 events, for optimisation of the web application.*  
 
-![Events](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Events.png)
+![Events](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/Events.png)
 
 
 ## Results
@@ -52,48 +52,48 @@ The results page, simply shows results that have been created by a task. The res
   
 *Note: This page only loads the latest 1000 results, for optimisation of the web application.*  
 
-![Results](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Results.png)
+![Results](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/Results.png)
 
 For optimisation purposes, the results table only displays some of the general information regarding a result, to investigate a result further, the user should use the Details button. The details page allows the user to view the soft copy of the result's link and provides the ability for a user to generate a screenshot.  
   
-![Results](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Result_Details1.png)
+![Results](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/Result_Details1.png)
 
 ## Tasks  
 The tasks page shows all created task, and provides the ability for the user to run each task.
 This page doesn’t have a limit on tasks; however, don’t go crazy creating tasks, you can always add a list to a task, rather than having the same task created multiple times for one search. So really you shouldn’t have any more than 50 tasks.
 Tasks have caching and logging for each which can be found in the “protected/output” directory under the tasks name, ex. Google Search is called “google”. If you need to remove the cache, you can edit/delete the appropriate cache file.
   
-![Tasks](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Tasks.png)
+![Tasks](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/Tasks.png)
 
-All the plugins are open-source, free to individuals, just like the rest of the code. Furthermore, feel free to use the pre-existing libraries used in other plugins. If you are creating or editting a plugin, make sure to understand that when you run it for the first time, the web app may reload to reload the python cache. This is normal.
+All the plugins are open-source, free to individuals, just like the rest of the code. Furthermore, feel free to use the pre-existing libraries used in other plugins. If you are creating or editing a plugin, make sure to understand that when you run it for the first time, the web app may reload to reload the python cache. This is normal.
 
 ## Account Settings
 This page changes according to the user's privileges, if a user is an admin, they have the ability to change their password as well as other user's passwords, they can block and unblock users, demote and promote users' privileges, and of course create new users and delete existing users.  
 Additionally users with administrative privileges can check and edit input, output, and core configuration of the tool.  
 The account page looks as per below for administrative users:  
 
-![Account](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Account.png)
+![Account](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/Account.png)
 
 The account page looks as per below for non-administrative users:
 
-![AccountLP](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Account_Low_Priv.png)
+![AccountLP](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/Account_Low_Priv.png)
 
 ## Identities
 This concept was introduced in v3.6 of the Scrummage platform, this page is not to be confused with the Account Settings page. Account Settings is for managing users of the Scrummage platform itself, identities, is an entirely optional feature, where if rows are present, the information within can be used when executing tasks.  
 This is the main page, depicting a table with a faux identity created for documentation purposes:  
 
-![Identities](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Identities.png)
+![Identities](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/Identities.png)
 
 Identities can be created one of three ways:
 
 1. Individual creation (Use the "Create Identity" function.)
-![Identities1](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Identities_New.png)
+![Identities1](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/Identities_New.png)
 2. Bulk upload of identities (Use the "Bulk Upload" function.)
-![Identities1](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Identities_Upload.png)
+![Identities1](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/Identities_Upload.png)
 3. If you have an IDM system in place, you are welcome to onboard straight to the Scrummage database, under the `org_identities` table. This will help streamline and maintain your list of identities effectively.
 
 ****
 
 ## Developers
 ***Contributions Welcome!!***  
-We welcome and encourage you to contribute to this project through creation of new plugins. If you are insterested please refer to the plugin development guide [here](https://github.com/matamorphosis/Scrummage/wiki/Plugin-Development-Guide), this will give you a run through of how to develop a Scrummage plugin, using the custom libraries provided.
+We welcome and encourage you to contribute to this project through creation of new plugins. If you are interested please refer to the plugin development guide [here](https://github.com/matamorphosis/Scrummage/wiki/Plugin-Development-Guide), this will give you a run through of how to develop a Scrummage plugin, using the custom libraries provided.
