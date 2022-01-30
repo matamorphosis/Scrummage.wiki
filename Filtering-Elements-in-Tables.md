@@ -23,7 +23,7 @@ The following options are available to filter results:
 |Created At|String|
 |Updated At|String|
 
-The following screenshot shows how this can be accessed on the /tasks endpoint:
+The following screenshot shows how this can be accessed on the `/tasks` endpoint:
 ![Filter](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Tasks_Filter.png?raw=true)
 
 # Results
