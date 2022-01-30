@@ -43,6 +43,6 @@ Verifying the cronjob has been created:
 
 
 **API Verification**  
-This simple feature displays either a green tick or a red cross when creating a task that relies on an API. It is verifying that the user has provided API information to the config.json file. An error will appear if you attempt to run the plugin without fulfilling the API requirements:
+This simple feature displays either a green tick or a red cross when creating a task that relies on an API. It is verifying that the user has provided API information to the `config.json` file. An error will appear if you attempt to run the plugin without fulfilling the API requirements:
 
 ![](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/task_6.png)
