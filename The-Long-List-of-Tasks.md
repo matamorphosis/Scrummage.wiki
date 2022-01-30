@@ -3,7 +3,7 @@ The term plugin, module, and task are somewhat interchangeable terms, below is a
 - Plugin: This refers to a python object that extends the functionality of Scrummage, which almost always relates to a single third-party website/API. This terms is interchangeable with module, which is the term used in many other OSINT platforms.
 - Task: A task is a function within the plugin that produces results in the Scrummage platform. A plugin can have multiple tasks within it; however, most Scrummage plugins only have a single task.
 
-# Configuration File Security Note ("config.json")
+# Configuration File Security Note (`config.json`)
 Typically secure coding practices would advise against storing secrets in a plaintext file, so why on earth would we go against that? In this case it is tricky because there really is no **"secure way"** to prevent an attacker from accessing secrets stored on a web server. The only secure way would be to not store them at all, but then users have to supply API keys as part of their usage, every time they create a session their secrets would be wiped which is problematic. Still don't agree? Consider the following alternatives:
 - **Symmetric Encryption:** This option sounds good initially as secrets are stored in ciphertext. But a decent attacker would be able to break the encryption one way or another, and the easiest way of going about it would be to look at the source code of the web application to identify which encryption algorithm it uses, and the keys needed to perform the action would have to be stored somewhere else, which would almost certainly be accessible by the attacker, so it is therefore not secure but would add a minimal level of complexity. Additionally, for developers to contribute to this platform, they would need to ensure their plugins handle secrets correctly, which causes additional work on their part and the platform team.
 - **Environment Variables:** This option is widely revered as a best "secure coding practice". But in reality it only adds a small layer of complexity that would only weed out script kiddies. Again any decent attacker with appropriate access would be able to dump a list of environment variables and steal secrets that way. Additionally, all process ids on the system, regardless of the user they are running as, can read the Environment variables.
@@ -30,7 +30,7 @@ Any files, such as the `config.json` file referred to in this document, that nee
 **NOTE:** The references to editing the `config.json` file is now optional, admin users can configure all tasks via the "Edit Inputs" function on the Settings page.
 
 ## General Configuration
-Some of the plugins use location to assist in providing more relevant results, please ensure you set this in the `config.json` file, under "general":
+Some of the plugins use location to assist in providing more relevant results, please ensure you set this in the `config.json` file, under `"general`":
 ```json
 "general": {
   "location": "au"
@@ -83,12 +83,12 @@ Searching for Business Numbers will almost always provide details of a single re
 }
 ```
 
-The format of the api_key field is the unencoded api_key followed by a colon (:). The plugin will take care of the rest
+The format of the `api_key` field is the unencoded API key followed by a colon (:). The plugin will take care of the rest
 
 *Query type: Either a Business name or number, depending on the plugin selected.*  
 
 ## Blockchain Search for Various Cryptocurrencies
-This plugin doesn’t require an API key and contains 2 subtasks, 1 for searching blockchain addresses that returns transactions, and the other for searching transactions that return associated addresses. These tasks currently search for details for Bitcoin, Bitcoin Cash, and Ethereum cryptocurrencies. In addition, Monero is supported only for transaction searches as address searches are not available to the public.  The Bitcoin Abuse Search requires an API key, please add the API key in the `config.json` file, under "bitcoinabuse":
+This plugin doesn’t require an API key and contains 2 subtasks, 1 for searching blockchain addresses that returns transactions, and the other for searching transactions that return associated addresses. These tasks currently search for details for Bitcoin, Bitcoin Cash, and Ethereum cryptocurrencies. In addition, Monero is supported only for transaction searches as address searches are not available to the public.  The Bitcoin Abuse Search requires an API key, please add the API key in the `config.json` file, under `"bitcoinabuse`":
 * [Blockchain Bitcoin Address Search](https://www.blockchain.com/)
 * [Blockchain Bitcoin Cash Address Search](https://www.blockchain.com/)
 * [Blockchain Bitcoin Abuse Search](https://bitcoinabuse.com)
@@ -122,7 +122,7 @@ This plugin doesn't require an API and works by performing a search against buil
 This plugin doesn't require an API key and works by performing a search against the callername.com site for a given US phone number to get information for it.  
 
 ## [Certificate Transparency - SSLMate](https://sslmate.com/)
-This plugin doesn’t require an API key and works by performing a search against the sslmate.com website. Please configure whether or not to search for subdomains in the `config.json` file under "sslmate":
+This plugin doesn’t require an API key and works by performing a search against the sslmate.com website. Please configure whether or not to search for subdomains in the `config.json` file under `"sslmate"`:
 ```json
 "sslmate": {
   "search_subdomain": false
@@ -163,7 +163,7 @@ This plugin doesn't require an API key and works by obtaining DNS records for a 
 *Query type: Domain.*
 
 ## [Doing Business Search](doingbusiness.org/en/doingbusiness)
-This plugin doesn't require an API key and works by obtaining data related to a given economy in terms of doing business in that country. Both a .json and .html file are returned which can be accessed via the returned result.
+This plugin doesn't require an API key and works by obtaining data related to a given economy in terms of doing business in that country. Both a `.json` and `.html` file are returned which can be accessed via the returned result.
 
 *Test query: united-states*  
 *Query type: Name of Country.*
@@ -220,7 +220,7 @@ This plugin doesn't require an API key and works by performing a search against 
 *Test query: test*
 
 ## [Ebay Search](https://developer.ebay.com/)
-This plugin requires an API key and works by performing an API search against the ebay.com website. Registration is free and easy. After obtaining the API key, please add it to the `config.json` file, under "ebay". This plugin can be used to search for any item sold on Ebay:
+This plugin requires an API key and works by performing an API search against the ebay.com website. Registration is free and easy. After obtaining the API key, please add it to the `config.json` file, under `"ebay"`. This plugin can be used to search for any item sold on Ebay:
 ```json
 "ebay": {
   "access_key": "KEY GOES HERE"
@@ -230,7 +230,7 @@ This plugin requires an API key and works by performing an API search against th
 *Test query: computer*  
 
 ## [Email Reputation Search](https://emailrep.io/free)
-This plugin requires and API key and works by performing an API search against the emailrep.io web application. Emailrep is a website used to advise whether an email address has been recorded as malicious. Registration is free and relatively easy. Once you have obtained the API key, add the relevant details to the `config.json` file, under "emailrep":
+This plugin requires and API key and works by performing an API search against the emailrep.io web application. Emailrep is a website used to advise whether an email address has been recorded as malicious. Registration is free and relatively easy. Once you have obtained the API key, add the relevant details to the `config.json` file, under `"emailrep"`:
 ```json
 "emailrep": {
   "api_key": "API KEY GOES HERE"
@@ -250,7 +250,7 @@ This plugin doesn't require an API key, and works by checking a queried email ad
 This plugin doesn't require an API key, and works by searching the filesec.io site for legitimate file extensions used for malicious activity, for a given query.
 
 ## [Flickr Search](https://www.flickr.com/services/api/)
-This plugin requires an API key and works by performing an API search against the flickr.com website. Flickr is a website used by photographers to share photos. Registration for this API is free and easy. After obtaining the API key and secret, add the details to the relevant fields in the `config.json` file, under "flickr":
+This plugin requires an API key and works by performing an API search against the flickr.com website. Flickr is a website used by photographers to share photos. Registration for this API is free and easy. After obtaining the API key and secret, add the details to the relevant fields in the `config.json` file, under `"flickr"`:
 ```json
 "flickr": {
   "api_key": "KEY GOES HERE",
@@ -267,7 +267,7 @@ Queries can either be a Flickr username or a user's email address and if the sea
 This plugin doesn't require an API key, and works by searching for a given domain against the fringeproject.com site.
 
 ## [GitHub Search](https://github.com/)
-This plugin requires an API key and works by performing an API search against the github.com website. Registration for this API is free and easy. After obtaining the token, add the details to the relevant fields in the `config.json` file, under "github":
+This plugin requires an API key and works by performing an API search against the github.com website. Registration for this API is free and easy. After obtaining the token, add the details to the relevant fields in the `config.json` file, under `"github"`:
 ```json
 "github": {
   "username": "USERNAME GOES HERE",
@@ -281,7 +281,7 @@ This plugin doesn't require an API key and works by querying the play.google.com
 *Test query: whatsapp*
 
 ## [Google Search](https://developers.google.com/apis-explorer/#p/)
-This plugin requires an API key and works by performing an API search against the google.com website. Registration is free and easy. After obtaining the API key and Custom Search Engine (CSE) details, please add it to the `config.json` file, under "google":
+This plugin requires an API key and works by performing an API search against the google.com website. Registration is free and easy. After obtaining the API key and Custom Search Engine (CSE) details, please add it to the `config.json` file, under `"google"`:
 ```json
 "google": {
   "cx": "CX GOES HERE",
@@ -297,7 +297,7 @@ This plugin requires an API key and works by performing an API search against th
 This plugin doesn't require an API key, and works by searching for a given email address against the gravatar.com site. By default all emails have a gravatar, so this plugin verifies the associated avatar and only creates a result if that avatar differs from the default avatar.
 
 ## [Greynoise IP Search](https://developer.greynoise.io/reference/community-api)
-This plugin performs an API query against the greynoise website to determine whether or not IP addresses are malicious or not. There is currently a community API which doesn't require any authentication whatsoever; however, if you have an API key you would like to use add it to the `config.json` file, in the section under "greynoisesearch"
+This plugin performs an API query against the greynoise website to determine whether or not IP addresses are malicious or not. There is currently a community API which doesn't require any authentication whatsoever; however, if you have an API key you would like to use add it to the `config.json` file, in the section under `"greynoisesearch"`:
 ```json
 "greynoise": {
   "api_key": "API KEY GOES HERE"
@@ -320,7 +320,7 @@ There are 4 kinds of search options represented by four options in the web appli
 * Password Search – Use this to see if your password has been found in any data breaches.
 *Test query: password*
 
-Please configure the API key in the `config.json` file, under "haveibeenpwned".
+Please configure the API key in the `config.json` file, under `"haveibeenpwned"`.
 ```json
 "haveibeenpwned": {
   "api_key": "API KEY GOES HERE"
@@ -328,7 +328,7 @@ Please configure the API key in the `config.json` file, under "haveibeenpwned".
 ```
 
 ## [Hunter Search](https://hunter.io/api)
-This plugin requires an API key and works by performing an API search against the hunter.io website. Hunter allows you to find email addresses related to a provided domain. Registration is free and easy. After obtaining the API key, please add it to the `config.json` file, under "hunter":
+This plugin requires an API key and works by performing an API search against the hunter.io website. Hunter allows you to find email addresses related to a provided domain. Registration is free and easy. After obtaining the API key, please add it to the `config.json` file, under `"hunter"`:
 ```json
 "hunter": {
   "api_key": "API KEY GOES HERE"
@@ -338,7 +338,7 @@ This plugin requires an API key and works by performing an API search against th
 *Query type: Email.*
 
 ## [Hybrid-Analysis Search](https://www.hybrid-analysis.com/)
-This plugin performs an API query against the hybrid-analysis website to determine whether or not a given domain is malicious or not. After obtaining the API key, please add it to the `config.json` file, under "hybridanalysis":
+This plugin performs an API query against the hybrid-analysis website to determine whether or not a given domain is malicious or not. After obtaining the API key, please add it to the `config.json` file, under `"hybridanalysis"`:
 ```json
 "hybridanalysis": {
   "api_key": "API KEY GOES HERE"
@@ -346,7 +346,7 @@ This plugin performs an API query against the hybrid-analysis website to determi
 ```
 
 ## [IP Stack Search](https://ipstack.com/)
-This plugin requires an API key and works by performing an API search against the ipstack.com website. IP Stack shows details related to a given IP, mainly location related. Registration is free and easy. After obtaining the API key, please add it to the `config.json` file, under "ipstack":
+This plugin requires an API key and works by performing an API search against the ipstack.com website. IP Stack shows details related to a given IP, mainly location related. Registration is free and easy. After obtaining the API key, please add it to the `config.json` file, under `"ipstack"`:
 ```json
 "ipstack": {
   "api_key": "API KEY GOES HERE"
@@ -366,7 +366,7 @@ This plugin doesn't require an API key and works by performing a search against 
 *Query type: Username.*
 
 ## [IntelligenceX Search](https://intelx.io/account?tab=developer)
-This plugin requires an API key and works by performing an API search against the intelx.io site. IntelligenceX is an amazing data source for data leakage, it has documents such as pastes and code snippets. API registration is free but the free key has restricted access to the specific documents. However, this plugin will work no matter what your kind of key you have. After obtaining the API key, please add it to the `config.json` file, under "intelligencex":
+This plugin requires an API key and works by performing an API search against the intelx.io site. IntelligenceX is an amazing data source for data leakage, it has documents such as pastes and code snippets. API registration is free but the free key has restricted access to the specific documents. However, this plugin will work no matter what your kind of key you have. After obtaining the API key, please add it to the `config.json` file, under `"intelligencex"`:
 ```json
 "intelligencex": {
   "api_key": "KEY GOES HERE"
@@ -395,7 +395,7 @@ This plugin requires an API key and works by performing an API search against th
 - Email address search
 - Domain search
 - Hash search
-After obtaining the API key, please add it to the `config.json` file, under "leaklookup":
+After obtaining the API key, please add it to the `config.json` file, under `"leaklookup"`:
 ```json
 "leaklookup": {
   "api_key": "KEY GOES HERE"
@@ -417,7 +417,7 @@ This plugin doesn't require an API key, and works by searching the lots-project.
 This plugin doesn't require an API key, and works by searching the abuse.ch site for malware related to a given query.
 
 ## [Naver Search](https://developers.naver.com/docs/common/openapiguide/)
-This plugin requires an API key and works by performing an API search against the Korean search engine naver.com. Registration is free, but if you don't speak Korean, install the google translate extension to help. After obtaining the API key and other details, please add it to the `config.json` file, under "naver":
+This plugin requires an API key and works by performing an API search against the Korean search engine naver.com. Registration is free, but if you don't speak Korean, install the google translate extension to help. After obtaining the API key and other details, please add it to the `config.json` file, under `"naver"`:
 ```json
 "naver": {
   "client_id": "",
@@ -428,7 +428,7 @@ This plugin requires an API key and works by performing an API search against th
 *Test query: test*  
 
 ## [OK Search](https://ok.ru/)
-This plugin requires an API key and works by performing a search against the ok.ru site. OK (or Odnoklassniki (Одноклассники in Russian)) is a Russian social media platform. This plugin provides the ability to search for users and groups based on their IDs. This plugin is fairly beta due to its usefulness, and in addition API registration is not the easiest. Once you have created an application and obtained your OAuth information, you need to request the "VALUABLE_ACCESS" scope, by sending an email to api-support@odnoklassniki.ru (How Pre-historic!). Once you have this you can obtain a valid access_token which can be used to run the plugin (You can still obtain one without this scope, but it won't work). Once you have a valid access_token, add it to the `config.json` file, along with your client details, under "ok".
+This plugin requires an API key and works by performing a search against the ok.ru site. OK (or Odnoklassniki (Одноклассники in Russian)) is a Russian social media platform. This plugin provides the ability to search for users and groups based on their IDs. This plugin is fairly beta due to its usefulness, and in addition API registration is not the easiest. Once you have created an application and obtained your OAuth information, you need to request the "VALUABLE_ACCESS" scope, by sending an email to api-support@odnoklassniki.ru (How Pre-historic!). Once you have this you can obtain a valid access_token which can be used to run the plugin (You can still obtain one without this scope, but it won't work). Once you have a valid `access_token`, add it to the `config.json` file, along with your client details, under `"ok"`.
 ```json
 "ok": {
   "application_id": "",
@@ -467,7 +467,7 @@ This plugin requires an API key and works by performing a search against the pin
 * Board Search - Searches for pins on a board based on a given board id.
 *Test query: 509258739053404977*
 
-After obtaining the API details and OAuth token, please add the appropriate details to the `config.json` file, under "pinterest":
+After obtaining the API details and OAuth token, please add the appropriate details to the `config.json` file, under `"pinterest"`:
 ```json
 "pinterest": {
   "oauth_token": "OAUTH TOKEN GOES HERE"
@@ -475,7 +475,7 @@ After obtaining the API details and OAuth token, please add the appropriate deta
 ```
 
 ## [PSBDump Search](https://psbdmp.cc/)
-This plugin requires an API key and works by performing an API search against the psbdmp.cc site. Registration is free and easy. After obtaining the API key and other details, please add it to the `config.json` file, under "psbdmp":
+This plugin requires an API key and works by performing an API search against the psbdmp.cc site. Registration is free and easy. After obtaining the API key and other details, please add it to the `config.json` file, under `"psbdmp"`:
 ```json
 "psbdmp": {
   "api_key": "API KEY GOES HERE"
@@ -483,7 +483,7 @@ This plugin requires an API key and works by performing an API search against th
 ```
 
 ## [Pulsedive Search](https://pulsedive.com/)
-This plugin requires an API key and works by performing an API search against the pulsedive.com site to get domain information for a given domain name. Registration is free and easy. After obtaining the API key and other details, please add it to the `config.json` file, under "pulsedive":
+This plugin requires an API key and works by performing an API search against the pulsedive.com site to get domain information for a given domain name. Registration is free and easy. After obtaining the API key and other details, please add it to the `config.json` file, under `"pulsedive"`:
 ```json
 "pulsedive": {
   "api_key": "API KEY GOES HERE"
@@ -491,7 +491,7 @@ This plugin requires an API key and works by performing an API search against th
 ```
 
 ## [Reddit Search](https://www.reddit.com/dev/api/)
-This plugin requires an API key and works by performing an API search against the reddit.com website. Reddit is an online forum for a huge plethora of things. Registration is free and easy. After obtaining the API key and other details, please add it to the `config.json` file, under "reddit":
+This plugin requires an API key and works by performing an API search against the reddit.com website. Reddit is an online forum for a huge plethora of things. Registration is free and easy. After obtaining the API key and other details, please add it to the `config.json` file, under `"reddit"`:
 ```json
 "reddit": {
   "client_id": "ID GOES HERE",
@@ -509,7 +509,7 @@ This plugin requires an API key and works by performing an API search against th
 This plugin doesn't require an API key, and works by performing a search against a pre-specified list of RSS feeds for a given query. To add or remove RSS feeds from this list you will need to edit the "RSS_Feeds.txt" file, in the config directory. The file by default contains 34 common, well-known RSS feeds.
 
 ## [Shodan Search](https://www.shodan.io/)
-This plugin requires an API key and works by performing an API search against the shodan.io website. Shodan is a powerful web application with port and service scanning results of publicly available servers around the globe. Registration is free and easy. After obtaining the API key, please add it to the `config.json` file, under "shodan":
+This plugin requires an API key and works by performing an API search against the shodan.io website. Shodan is a powerful web application with port and service scanning results of publicly available servers around the globe. Registration is free and easy. After obtaining the API key, please add it to the `config.json` file, under `"shodan"`:
 ```json
 "shodan": {
   "api_key": "KEY GOES HERE"
@@ -544,7 +544,7 @@ This plugin doesn't require an API and works by performing a search for a given 
 This plugin doesn't require an API key, and works by performing a search against the trumail.io site for a given email address.
 
 ## [Tumblr Search](https://tumblr.com/)
-This plugin requires an API key, and works by performing an API call to the Tumblr API to search for Tumblr pages. After obtaining the API key and other details, please add it to the `config.json` file, under "tumblr":
+This plugin requires an API key, and works by performing an API call to the Tumblr API to search for Tumblr pages. After obtaining the API key and other details, please add it to the `config.json` file, under `"tumblr"`:
 ```json
 "tumblr": {
   "consumer_key": "KEY GOES HERE",
@@ -557,7 +557,7 @@ This plugin requires an API key, and works by performing an API call to the Tumb
 *Query type: Username.*
 
 ## [Twitter Search](https://developer.twitter.com/en/docs.html)
-This plugin requires an API key and works by performing an API search against the twitter.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the `config.json` file, under "twitter":
+This plugin requires an API key and works by performing an API search against the twitter.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the `config.json` file, under `"twitter"`:
 ```json
 "twitter": {
   "consumer_key": "KEY GOES HERE",
@@ -571,7 +571,7 @@ This plugin requires an API key and works by performing an API search against th
 *Query type: Username.*  
 
 ## [URLScan Search](https://urlscan.io/)
-This plugin requires an API key, and works by performing an API call to the URLScan API to search for a given domain name. After obtaining the API key and other details, please add it to the `config.json` file, under "urlscan":
+This plugin requires an API key, and works by performing an API call to the URLScan API to search for a given domain name. After obtaining the API key and other details, please add it to the `config.json` file, under `"urlscan"`:
 ```json
 "urlscan": {
   "api_key": "API KEY GOES HERE"
@@ -607,7 +607,7 @@ This plugin requires an API key and works by performing an API search against vi
 * IP Address Search
 * File Hash Search  
 
-After obtaining the API key and other details, please add it to the `config.json` file, under "virustotal":
+After obtaining the API key and other details, please add it to the `config.json` file, under `"virustotal"`:
 ```json
 "virustotal": {
   "api_key": ""
@@ -615,7 +615,7 @@ After obtaining the API key and other details, please add it to the `config.json
 ```
 
 ## [Vkontakte Search](https://vk.com/)
-This plugin requires an API key and works by performing an API search against the Russian social media site vk.com. Registration is free, but if you don't speak Russian, install the google translate extension to help with the registration process. After obtaining the API key and other details, please add it to the `config.json` file, under "vkontakte":
+This plugin requires an API key and works by performing an API search against the Russian social media site vk.com. Registration is free, but if you don't speak Russian, install the google translate extension to help with the registration process. After obtaining the API key and other details, please add it to the `config.json` file, under `"vkontakte"`:
 ```json
 "vkontakte": {
   "access_token": "access_token"
@@ -628,7 +628,7 @@ This search is split into two searchers, users and groups.
 *Test user query: Vasya Babich*
 
 ## [Vulners Search](https://vulners.com/)
-This plugin requires an API and works by performing an API search against the vulners.com site, which uses the vulners database that contains exploits and vulnerabilities, to find such items that are similar to the provided query. After obtaining the API key and other details, please add it to the `config.json` file, under "vulners":
+This plugin requires an API and works by performing an API search against the vulners.com site, which uses the vulners database that contains exploits and vulnerabilities, to find such items that are similar to the provided query. After obtaining the API key and other details, please add it to the `config.json` file, under `"vulners"`:
 ```json
 "vulners": {
   "api_key": "KEY GOES HERE"
@@ -638,7 +638,7 @@ This plugin requires an API and works by performing an API search against the vu
 *Test query: hikvision*  
 
 ## [WhatCMS Search](https://whatcms.org/)
-This plugin requires an API key and works by performing an API search against the whatcms.org API. Registration is free and easy. After obtaining the API key and other details, please add it to the `config.json` file, under "whatcms":
+This plugin requires an API key and works by performing an API search against the whatcms.org API. Registration is free and easy. After obtaining the API key and other details, please add it to the `config.json` file, under `"whatcms"`:
 ```json
 "vkontakte": {
   "api_key": "API KEY GOES HERE"
@@ -651,7 +651,7 @@ This plugin doesn't require an API key and works by querying the microsoft.com s
 *Test query: david*
 
 ## [Yandex Search](https://yandex.ru/)
-This plugin requires an API key and works by performing an API search against the Russian search engine yandex.ru. Registration is free, but if you don't speak Russian, install the google translate extension to help. After obtaining the API key and other details, please add it to the `config.json` file, under "yandex":
+This plugin requires an API key and works by performing an API search against the Russian search engine yandex.ru. Registration is free, but if you don't speak Russian, install the google translate extension to help. After obtaining the API key and other details, please add it to the `config.json` file, under `"yandex"`:
 ```json
 "yandex": {
   "username": "username",
@@ -662,7 +662,7 @@ This plugin requires an API key and works by performing an API search against th
 *Test query: test*  
 
 ## [YouTube Search](https://developers.google.com/youtube/v3/)
-This plugin requires an API key and works by performing an API search against the youtube.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the `config.json` file, under "youtube":
+This plugin requires an API key and works by performing an API search against the youtube.com website. Registration is free and easy. After obtaining the API key and other details, please add it to the `config.json` file, under `"youtube"`:
 ```json
 "youtube": {
   "developer_key": "KEY GOES HERE",
