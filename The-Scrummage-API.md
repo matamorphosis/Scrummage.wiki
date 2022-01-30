@@ -5,7 +5,7 @@ Support for using and integrating with the Scrummage API is provided for tier 3 
 A new API has been developed for Scrummage (Effective since Version 2) which currently allows users to read information. This API uses JSON Web Tokens (JWTs) for authorisation for the API.
 
 The `/api/auth` endpoint is used to retrieve either an existing or new JSON Web Token, that can be used for all other requests. JSON Web Tokens can be verified at [jwt.io](https://jwt.io/).    
-To authenticate to this the following data needs to be supplied in the body of the POST request:  
+To authenticate to this the following data needs to be supplied in the body of the `POST` request:  
 ```json
 {
   "Username": "YOUR USERNAME GOES HERE",
@@ -460,11 +460,9 @@ The following JSON lists all endpoints and their relevant information:
 ```
 
 **Security:**  
-API Security is a fairly young area of Cybersecurity; however, a few measures have been implemented by design to ensure JWTs are secured.
-
 JWTs can easily be decoded online without the verification signature. Therefore if the information in the JWT is easily exposed this present two issues:  
 a. If sensitive data is stored in the JWT this can be easily stolen. i.e. Passwords  
-b. If nothing is added to stop enumeration, i.e. a random and unique field, fields such as user_id could be altered allowing users to enumerate other JWTs simply by changing their user_id, resulting in them being able to hijack another user's API Key.  
+b. If nothing is added to stop enumeration, i.e. a random and unique field, fields such as `user_id` could be altered allowing users to enumerate other JWTs simply by changing their `user_id`, resulting in them being able to hijack another user's API Key.  
   
 Therefore all JWT payloads have been structured in the following way.
 ```json
@@ -476,9 +474,9 @@ Therefore all JWT payloads have been structured in the following way.
   "nonce": "RANDOM STRING"
 }
 ```
-Both the timestamps and the nonce provide randomness to these tokens. Only the encoded JWT is stored in the database. The program finds the user based on the user_id in the JWT (If it can be decoded to begin with), where validation rules apply to verify the 'id' field is an integer. Then the JWT stored in the database is retrieved and checked against the supplied JWT. Only if they match will the API permit you the content you requested. Additionally, the only information in the JWT that is trusted is the "id" field. The rest simply assist in creating a long and unique JWT. Lastly, the nonce is generated using the secrets python3 library which is considered to be securely random.
+Both the timestamps and the nonce provide randomness to these tokens. Only the encoded JWT is stored in the database. The program finds the user based on the `user_id` in the JWT (If it can be decoded to begin with), where validation rules apply to verify the `id` field is an integer. Then the JWT stored in the database is retrieved and checked against the supplied JWT. Only if they match will the API permit you the content you requested. Additionally, the only information in the JWT that is trusted is the `id` field. The rest simply assist in creating a long and unique JWT. Lastly, the nonce is generated using the secrets python3 library which is considered to be securely random.
 
-API expiry can be configured under the "web_app" section in the config.json file, under the "api_validity_minutes" field. Rate limiting can be controlled with the last two options. In the below case, rate-limiting will only allow 10 calls per/minute:
+API expiry can be configured under the `"web_app"` section in the `config.json` file, under the `"api_validity_minutes"` field. Rate limiting can be controlled with the last two options. In the below case, rate-limiting will only allow 10 calls per/minute:
 
 ```json
 "web_app": {
