@@ -10,11 +10,11 @@ There are two main reasons why the screenshot functionality can fail to work.
   b. The ChromeDriver does not exist.  
   c. The ChromeDriver does not match the version of Google Chrome installed. In this event running Scrummage.py (Version 2.7 and later) will tell you immediately:  
 ```console
-Please run the "Fix_ChromeDriver.sh\ script in the installation directory to upgrade the Google Chrome Driver to be in-line with the current version of Google Chrome on this operating system, or replace it manually with the latest version from http://chromedriver.chromium.org/downloads that matches the version of Chrome installed on your system. The Chrome driver is located at /usr/bin/chromedriver. Screenshot functionality has been disabled in the meantime until this issue is resolved.
+Please run the "Fix_ChromeDriver.sh\ script in the installation directory to upgrade the Google Chrome Driver to be in-line with the current version of Google Chrome on this operating system, or replace it manually with the latest version from http://chromedriver.chromium.org/downloads that matches the version of Chrome installed on your system. The Chrome driver is located at `/usr/bin/chromedriver`. Screenshot functionality has been disabled in the meantime until this issue is resolved.
 ```
-  d. The ChromeDriver and Google Chrome paths are not referenced correctly in the config.json file. Again by running Scrummage.py this will be indicated immediately:  
+  d. The ChromeDriver and Google Chrome paths are not referenced correctly in the `config.json` file. Again by running Scrummage.py this will be indicated immediately:  
 ```
-One or more of the values provided to the google chrome configuration in the config.json file do not reflect real files. Screenshot functionality has been disabled in the meantime. To correct this please accurately fill out the following section in the config.json file (Example values included, please ensure these reflect real files on your system)
+One or more of the values provided to the google chrome configuration in the `config.json` file do not reflect real files. Screenshot functionality has been disabled in the meantime. To correct this please accurately fill out the following section in the `config.json` file (Example values included, please ensure these reflect real files on your system)
 ```
 ```json
 "google_chrome": {
@@ -39,11 +39,11 @@ user@linux:~$ google-chrome --product version
 ```
 1.2. Next, to ensure your version of ChromeDriver is in line with your version of Google Chrome:  
 &nbsp;&nbsp;&nbsp;&nbsp;1.2.1. Navigate to http://chromedriver.chromium.org/downloads and find the version of ChromeDriver that links to the version of Google Chrome that you found in the steps under 1.1.  
-&nbsp;&nbsp;&nbsp;&nbsp;![Downloads](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Downloads.png?raw=true)  
+&nbsp;&nbsp;&nbsp;&nbsp;![Downloads](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/Downloads.png?raw=true)  
 &nbsp;&nbsp;&nbsp;&nbsp;  
 &nbsp;&nbsp;&nbsp;&nbsp;and be sure to download the `chromedriver_linux64.zip` file  
 &nbsp;&nbsp;&nbsp;&nbsp;  
-&nbsp;&nbsp;&nbsp;&nbsp;![Downloads2](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/Downloads_2.png?raw=true)  
+&nbsp;&nbsp;&nbsp;&nbsp;![Downloads2](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/Downloads_2.png?raw=true)  
 &nbsp;&nbsp;&nbsp;&nbsp;  
 &nbsp;&nbsp;&nbsp;&nbsp;1.2.2. Opening up a terminal/bash and unzip the file
 ```console
