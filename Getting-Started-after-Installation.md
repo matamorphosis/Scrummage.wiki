@@ -33,16 +33,16 @@ Frequency has been provided as an option when creating a task. The syntax for fr
 Please note as part of the release of version 3.6, an efficiency checker has been included for cron jobs. This is to increase they efficiency of cron jobs used by the Scrummage platform. For example, if a user supplies the cron job `*/5 1-2,3-4 * * *`, the cron checker will merge the 2 hour segments (separated by a comma), as this will run every hour between hours 1 and 4. The output will look like `*/5 1-4 * * *`.
 Creating a task with a frequency:  
   
-![](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/task_1.png)
+![](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/task_1.png)
 
 Verifying the task has been created: 
-![](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/task_2.png)
+![](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/task_2.png)
 
 Verifying the cronjob has been created:  
-![](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/task_3.png)
+![](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/task_3.png)
 
 
 **API Verification**  
 This simple feature displays either a green tick or a red cross when creating a task that relies on an API. It is verifying that the user has provided API information to the config.json file. An error will appear if you attempt to run the plugin without fulfilling the API requirements:
 
-![](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/task_6.png)
+![](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/task_6.png)
