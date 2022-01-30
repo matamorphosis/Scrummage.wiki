@@ -16,23 +16,23 @@ If users of Scrummage find the included plugins don't suit all their needs, we h
 - Simplicity: The code is as simple and efficient as possible. 
 - Compliance: The code is following best practices according to the Scrummage framework, the format of which is laid out below. This is achieved using central Scrummage libraries for functionality like API calls, regex pattern searches, and log handling.
 
-This wiki page documents the available functions and classes and well as their default parameters, in the General.py and Common.py libraries as well as a breakdown of a standard plugin. We realise not all plugins fit into a standard set of requirements, hence we are expanding our frameworks capabilities as required.
+This wiki page documents the available functions and classes and well as their default parameters, in the `General.py` and `Common.py` libraries as well as a breakdown of a standard plugin. We realise not all plugins fit into a standard set of requirements, hence we are expanding our frameworks capabilities as required.
 
 ## The Libraries
-Both `General.py` and `Common.py` are a collection of classes and functions for broad use. The reason there are two files is due to increasing concerns in functions and classes used by the libraries in the plugins/common directory that existed before the creation of `Common.py`. For example, the function used to set the date needs to be accessed by all plugins, libraries, as well as the core Scrummage.py file. And it is not a good idea for two libraries to be co-dependent. Libraries can be dependent on other libraries, but if it goes both ways there is the potential for infinite loops. Therefore, the `Common.py` file has function that are used in both the General.py and the `Connectors.py` libraries, as the `General.py` library has dependencies on `Common.py`, it's functions are kept separate so they can safely access both. The Connectors.py library only has a dependency on Common.py, meaning there is a finite end to library imports. This wiki page doesn't cover the functions and classes in the Connectors.py file because none of these functions are called within any plugins directly. Outputs are fed into the `General.py` library, which in a controlled manner, outputs the data via the Connectors.py library. This will be discussed more in detail below.  
+Both `General.py` and `Common.py` are a collection of classes and functions for broad use. The reason there are two files is due to increasing concerns in functions and classes used by the libraries in the plugins/common directory that existed before the creation of `Common.py`. For example, the function used to set the date needs to be accessed by all plugins, libraries, as well as the core Scrummage.py file. And it is not a good idea for two libraries to be co-dependent. Libraries can be dependent on other libraries, but if it goes both ways there is the potential for infinite loops. Therefore, the `Common.py` file has functionality that is used in the `General.py` library; thus, the `General.py` library has dependencies on `Common.py`.  
 ***
 ### `General.py`
 **Selenium()**
 This function is a dependency for the Screenshot class below, and is not a function the user needs to call, unless using selenium will help them scrape data better than the provided Request_Handler() function in the `Common.py` library.
   
 **[CLASS] Screenshot()**  
-This class is only called by the General.py Output class and the main `Scrummage.py` file, so it will not be covered in this document as it doesn't impact plugin development.  
+This class is only called by the `General.py` Output class and the main `Scrummage.py` file, so it will not be covered in this document as it doesn't impact plugin development.  
   
 **Get_Limit(Limit)**  
 This function receives the Limit argument fed into the plugin. This function checks if a limit has been provided and is in the correct format. If any of these conditions is not met, it uses the default limit of 10, and returns that value. Otherwise, it returns the limit in the filtered format, required by the plugin.  
   
 **Logging(Directory, Plugin_Name)**  
-Unfortunately, logging has to be done in the plugin file itself, otherwise, the log file would reflect actions in the General.py library. This function receives a given directory, and the plugin's name. It uses this to construct the name of a log file in a location specific to the plugin. This file name is returned and used as the location to log events from the plugin.  
+Unfortunately, logging has to be done in the plugin file itself, otherwise, the log file would reflect actions in the `General.py` library. This function receives a given directory, and the plugin's name. It uses this to construct the name of a log file in a location specific to the plugin. This file name is returned and used as the location to log events from the plugin.  
   
 **Get_Plugin_Logging_Name(Plugin_Name)**
 This function provides formatting rules for the name of a plugin used for logging purposes.
@@ -41,7 +41,7 @@ This function provides formatting rules for the name of a plugin used for loggin
 Cache files are used to mitigate the risk of plugins overwriting output files, and attempting to add items to the database that already exist. Similarly to the Logging() function described above, this class has an __init__ function that constructs a file in the same directory, based on the required parameters; however, it is a text file for caching, and not a log file. After this the Get_Cache() function can be called to receive Cached Data, and the Write_Cache(Current_Cached_Data, Data_to_Cache) function can be called to update the cached data, or create if no data currently exists. With the required inputs.
 
 **Convert_to_List(String)**
-This function simply converts a string with Comma-Separated Values (CSV) to a list format. The primary use of this is to split a task's query into a list of queries, if the query has multiple items in in. For example, a query for the Twitter Search containing "JoeBiden, BarackObama".
+This function simply converts a string with Comma-Separated Values (CSV) to a list format. The primary use of this is to split a task's query into a list of queries, if the query has multiple items in in. For example, a query for the `Twitter_Search` containing "JoeBiden, BarackObama".
   
 **[CLASS] Connections(Input, Plugin_Name, Domain, Result_Type, Task_ID, Concat_Plugin_Name)**
 This class is responsible for outputting the final data to the configured formats, such as the main DB, CSV and DOCX reports, and other configured systems like Elasticsearch, JIRA, RTIR, etc.
@@ -102,7 +102,7 @@ Once initialised, the Output(self, Complete_File_List, Link, DB_Title, Directory
 This function is responsible for creating the main file for a plugin, the main file usually represents the first data retrieved from the 3rd part site that the plugin leverages. For example, in Twitter Search, this file is a JSON file that is returned as a result of searching Twitter for the given query. The `Main` file doesn't always exist in plugins, but does in most.
 
 **Create_Query_Results_Output_File(Directory, Query, Plugin_Name, Output_Data, Query_Result_Name, The_File_Extension)**
-This function is responsible for creating files for each result. For example if we follow the Twitter example, let's say we search for "JoeBiden", with a provided limit of 5. The main file will be the returned JSON data with the last 5 tweets from the account \@JoeBiden. The plugin then iterates through the results and makes an HTTP request (*using the Request_Handler() function from the Common.py library*) for each tweet's link. The returns HTML data is then stored in a query file. As part of this process HTML filtering is leveraged for the best results, which is explained more in depth on the wiki page [here](https://github.com/matamorphosis/Scrummage/wiki/Evidencing-Results-through-Web-Scraping-and-Screenshots).
+This function is responsible for creating files for each result. For example if we follow the Twitter example, let's say we search for "JoeBiden", with a provided limit of 5. The main file will be the returned JSON data with the last 5 tweets from the account \@JoeBiden. The plugin then iterates through the results and makes an HTTP request (*using the Request_Handler() function from the `Common.py` library*) for each tweet's link. The returns HTML data is then stored in a query file. As part of this process HTML filtering is leveraged for the best results, which is explained more in depth on the wiki page [here](https://github.com/matamorphosis/Scrummage/wiki/Evidencing-Results-through-Web-Scraping-and-Screenshots).
 
 **Data_Type_Discovery(Data_to_Search)**
 This function is quite niche, and is currently used by only one plugin. But essentially it's for any plugin that works by scraping data. This is the process of obtaining data, and iterating through it to understand what is there. The Data_Type_Discovery() function returns a list of discovered content, which can include:
@@ -119,10 +119,10 @@ This function is used to create output files for each identified result produced
 This function is imperative to all plugins, as it creates the directory all plugin-specific data is stored in. For any new plugin it will create the following directory structure in the <SCRUMMAGE_DIR>/app/static/protected/output directory:  
 - {Plugin_Name}/{Year}/{Month}/{Day}  
   
-For example, running Twitter Search on the 01/01/2021, will firstly create if it doesn't already exist, and return "twitter/2021/01/01"
+For example, running `Twitter_Search` on the 01/01/2021, will firstly create if it doesn't already exist, and return "twitter/2021/01/01"
 
 **Get_Title(URL, Requests=False)**
-This function is helpful for when you have a link representing each result returned in a plugin. Let's say you have the 5 latest tweets from the Twitter account @JoeBiden, and when creating each result, we want the title from each link. While some API's will return this in the original data, most won't so that's where this function comes into play. This function will send an HTTP request to the desired link, and returned the title of it using the BeautifulSoup web scraping library. The option Requests, when set to True will leverage the Requests_Handler() function from the Common.py library, but sometimes it is preferable to use the `urllib` library, rather than the requests library leveraged by Requests_Handler(). There is no correct answer, as results vary on a case-by-case basis.  
+This function is helpful for when you have a link representing each result returned in a plugin. Let's say you have the 5 latest tweets from the Twitter account @JoeBiden, and when creating each result, we want the title from each link. While some API's will return this in the original data, most won't so that's where this function comes into play. This function will send an HTTP request to the desired link, and returned the title of it using the BeautifulSoup web scraping library. The option Requests, when set to True will leverage the Requests_Handler() function from the `Common.py` library, but sometimes it is preferable to use the `urllib` library, rather than the requests library leveraged by Requests_Handler(). There is no correct answer, as results vary on a case-by-case basis.  
 **Note:** If you have the choice, you should always use the option with the least load, if you are able to get the title via the initial API request, that would be the preferred option over this function.
 
 **JSONDict_to_HTML(JSON_Data, JSON_Data_Output, Title)**
