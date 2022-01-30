@@ -122,4 +122,4 @@ Slack channel notifications work by having a message sent to a Slack channel. To
 
 All output functions can be verified by using the "Verify Output" button at the bottom of the tasks page, which will perform a series of checks for all output options available:  
 
-![verify](https://github.com/matamorphosis/Scrummage/blob/master/installation/images_dark_theme/verify_output.png)
+![verify](https://github.com/matamorphosis/Scrummage/blob/main/installation/images_dark_theme/verify_output.png)
