@@ -8,7 +8,7 @@ There are two main reasons why the screenshot functionality can fail to work.
 1. An issue with Google Chrome/Chrome Driver:  
   a. Google Chrome is not installed.  
   b. The ChromeDriver does not exist.  
-  c. The ChromeDriver does not match the version of Google Chrome installed. In this event running `Scrummage.py` (Version 2.7 and later) will tell you immediately:  
+  c. The ChromeDriver does not match the version of Google Chrome installed. In this event running `Scrummage.py` (Version `2.7` and later) will tell you immediately:  
 ```console
 Please run the "Fix_ChromeDriver.sh\ script in the installation directory to upgrade the Google Chrome Driver to be in-line with the current version of Google Chrome on this operating system, or replace it manually with the latest version from http://chromedriver.chromium.org/downloads that matches the version of Chrome installed on your system. The Chrome driver is located at `/usr/bin/chromedriver`. Screenshot functionality has been disabled in the meantime until this issue is resolved.
 ```
