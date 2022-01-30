@@ -147,7 +147,7 @@ Same concept as the above function but for CSV data. The raw data is not include
 **CSV_to_JSON(Query, CSV_Data)**
 Again, currently only used by the `Domain_Fuzzer`, but this should be used when your only true data is in a CSV format, as JSON is more versatile.
 
-### Common.py
+### `Common.py`
 **Set_Configuration_File()**
 This function, returns the absolute path of the config.json file, used to access API secrets, as well as other configuration information.
 
