@@ -17,12 +17,12 @@ user@linux:~$ git clone https://github.com/matamorphosis/Scrummage
 ```console
 user@linux:~$ cd Scrummage/installation
 ```
-3. Run the install.sh bash script with root privileges, to install all necessary dependencies. As part of this script, it will install all python dependencies in the `python_requirements.txt` file and run the `Create_Tables.py` script to create all necessary tables in the back-end database. If you want to change the default username and database, which are both set to “scrummage” by default, change the following lines in the "install.sh" script:  
+3. Run the `install.sh` bash script with root privileges, to install all necessary dependencies. As part of this script, it will install all python dependencies in the `python_requirements.txt` file and run the `Create_Tables.py` script to create all necessary tables in the back-end database. If you want to change the default username and database, which are both set to “scrummage” by default, change the following lines in the `install.sh` script:  
 ```console
 DATABASE="scrummage"  
 USER="scrummage"  
 ```
-Furthermore, by default, an environment variable called `FLASK_ENVIRONMENT` is set to "development" as this variable is used by the web application to understand which environment it is running in. If the server is production change this variable's value to "production". To do this change the below line in the "install.sh" script:  
+Furthermore, by default, an environment variable called `FLASK_ENVIRONMENT` is set to `"development"` as this variable is used by the web application to understand which environment it is running in. If the server is production change this variable's value to `"production"`. To do this change the below line in the `install.sh` script:  
 ```console
 FLASK_ENVIRONMENT="development"
 ```
