@@ -3,10 +3,10 @@ Support for exporting Scrummage is results is provided for tier 3 and 4 monthly 
 
 # Results Output Alert Options  
 By default, Scrummage plugins individually store their output data in 1 of 4 main output formats:
-* .html
-* .json
-* .csv
-* .docx
+* `.html`
+* `.json`
+* `.csv`
+* `.docx`
 
 When Scrummage creates a result it creates references to the result link, domain, and output file; furthermore, functionality is provided to create a screenshot for a result, through the link. So essentially you will most of the time end up with an output file and a screenshot that acts as evidence.  
 
