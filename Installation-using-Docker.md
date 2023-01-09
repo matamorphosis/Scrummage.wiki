@@ -75,7 +75,7 @@ user@linux:~$ cd Scrummage/installation/docker
 
 2. Build the docker image
 ```console
-user@linux:/<PATH-TO-SCRUMMAGE>/installation/docker$ docker build -t scrummage/latest .
+user@linux:/<PATH-TO-SCRUMMAGE>$ docker build -t scrummage:latest .
 ```
 
 3. Run the container and take note of the admin password. (This password is randomly and automatically generated in a secure manner, it is only displayed on the first run of the container, after which is destroyed for obvious security reasons). This password can be changed via the settings page after logging in, but this step is not required.
